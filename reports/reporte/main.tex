@@ -1,0 +1,40 @@
+%!TEX program = tectonic
+\documentclass[11pt,letterpaper,oneside]{report}
+\usepackage{../anahuac}
+\materia{Inteligencia Artificial}
+\sesion{1}{Moka: emociones en la cara de mis perros}
+\subtitulo{Práctica 1, red convolucional propia}
+\begin{document}
+\portada
+\setcounter{chapter}{0}
+
+\chapter{Moka}
+
+\section{El caso y el costo de cada error}
+% Decisión de uso: ¿atender al perro porque parece frustrado?
+% Falso negativo = 3, falso positivo = 1. Por qué esos valores.
+
+\section{Datos y etiquetado}
+% Protocolo (docs/protocolo.md), perros, sesiones, fechas.
+% Quién etiquetó, cuánto tomó, kappa del segundo etiquetador.
+% Límite: el contexto busca provocar la emoción, no la garantiza.
+
+\section{Decisiones y alternativas descartadas}
+% Recorte manual contra detector preentrenado.
+% CNN propia contra MobileNet preentrenada (solo comparación).
+% Temperatura contra calibración isotónica.
+
+\section{Evaluación}
+% Baseline, matrices de confusión, barrido de umbral, costo por cada 1000 casos,
+% curva de fiabilidad y ECE antes y después, resultado de prueba (corrida única).
+
+\section{Análisis de errores}
+% Los 20 errores agrupados por tipo de falla, con hipótesis y Grad-CAM.
+
+\section{Fuera de dominio}
+% Las 10 entradas: qué responde la aplicación y qué debería responder.
+
+\section{Bienestar animal, límites y cuándo no usar la aplicación}
+% Qué invalidaría la aplicación en producción.
+
+\end{document}

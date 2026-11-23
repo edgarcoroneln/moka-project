@@ -1,0 +1,37 @@
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.gradio/
+
+# Secretos y credenciales
+.env
+.env.*
+!.env.example
+
+# Videos y cuadros crudos: pueden mostrar la casa, personas o voces
+data/raw/
+data/interim/
+
+# Recortes etiquetados, partición y sellos de la prueba (se regeneran con los scripts)
+data/processed/
+data/sintetico/
+data/ood/*
+!data/ood/ood_plantilla.csv
+!data/ood/ood.csv
+!data/ood/fuentes.md
+!data/ood/ood_*.jpg
+
+# Modelos entrenados
+models/*
+!models/.gitkeep
+
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
