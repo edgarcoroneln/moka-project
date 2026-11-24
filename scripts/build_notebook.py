@@ -114,8 +114,13 @@ display(pd.crosstab(part["conjunto"], part["clase"], margins=True))
 display(pd.crosstab(part["perro"], part["conjunto"]))
 
 rec = pd.read_csv(DATOS / "recortes.csv")
-print(f"\nEtiquetado: una persona revisó {len(rec)} cuadros y descartó {int(rec['descartado'].sum())}.")
-if "segundos" in rec.columns:
+if "metodo" in rec.columns and (rec["metodo"] == "cajas_a_mano_y_seguimiento").any():
+    print(f"\nRecorte: {len(rec)} cuadros con cajas puestas a mano al inicio de cada ventana y donde el seguimiento "
+          f"se perdía, seguimiento por correlación de plantillas entre ellas (sin aprendizaje) y revisión visual; "
+          f"se descartaron {int(rec['descartado'].sum())}.")
+else:
+    print(f"\nEtiquetado: una persona revisó {len(rec)} cuadros y descartó {int(rec['descartado'].sum())}.")
+if "segundos" in rec.columns and pd.to_numeric(rec["segundos"], errors="coerce").notna().any():
     print(f"Tiempo de recorte manual: {rec['segundos'].sum() / 3600:.1f} h ({rec['segundos'].median():.1f} s por cuadro, mediana)")
 seg_csv = DATOS / "segundo_etiquetador.csv"
 if seg_csv.exists():

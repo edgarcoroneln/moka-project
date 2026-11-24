@@ -1,6 +1,6 @@
 # Fuentes de las entradas fuera de dominio
 
-Todas vienen de Wikimedia Commons, con la licencia que indica la página de cada archivo (revisada el 22 de noviembre de 2026). Cambios hechos aquí: reducidas a un máximo de 960 px por lado, convertidas a JPEG y sin metadatos. Las de CC BY-SA siguen bajo CC BY-SA 4.0.
+Todas salvo `ood_07.jpg` vienen de Wikimedia Commons, con la licencia que indica la página de cada archivo (revisada el 22 de noviembre de 2026). Cambios hechos aquí: reducidas a un máximo de 960 px por lado, convertidas a JPEG y sin metadatos. Las de CC BY-SA siguen bajo CC BY-SA 4.0.
 
 | Archivo | Qué es | Original | Autor | Licencia |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Todas vienen de Wikimedia Commons, con la licencia que indica la página de cada
 | `ood_04.jpg` | foto de un perro en una pantalla | Pendiente: la toma el autor | | |
 | `ood_05.jpg` | una persona (de espaldas) | [Man sitting on a park bench, Passeio do Tejo, Lisbon](https://commons.wikimedia.org/wiki/File:Man_sitting_on_a_park_bench_with_the_Tagus_River_in_the_background,_Passeio_do_Tejo,_Lisbon,_Portugal_julesvernex2.jpg) | Jules Verne Times Two | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `ood_06.jpg` | perro dormido | [Dog sleeping on dog bed](https://commons.wikimedia.org/wiki/File:Dog_sleeping_on_dog_bed.jpg) | Nicole Qowens | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `ood_07.jpg` | perro de espaldas | Pendiente: la toma el autor | | |
+| `ood_07.jpg` | perro de espaldas | Cuadro del video del iPad de `S01_teo` (23 de noviembre de 2026, segundo 32.0), recortado al perro (660 x 660 px, sin metadatos) | El autor | Propia; Teo no aparece de espaldas en los recortes de entrenamiento porque esos cuadros se descartaron |
 | `ood_08.jpg` | foto muy oscura | [Brown and white dog with eyes reflecting light at night, Bangladesh](https://commons.wikimedia.org/wiki/File:Brown_and_white_dog_with_eyes_reflecting_light_at_night,_Bangladesh.jpg) | A S M Jobaer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `ood_09.jpg` | dos perros juntos | [Two dogs sitting outdoors](https://commons.wikimedia.org/wiki/File:Two_dogs_sitting_outdoors.jpg) | Sanskritidubey | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `ood_10.jpg` | dibujo de un perro | [Newfoundland Dog Drawing](https://commons.wikimedia.org/wiki/File:Newfoundland_Dog_Drawing.jpg) | Desconocido (posiblemente Thomas Hill) | Dominio público |

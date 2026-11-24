@@ -11,30 +11,63 @@
 \chapter{Moka}
 
 \section{El caso y el costo de cada error}
-% Decisión de uso: ¿atender al perro porque parece frustrado?
-% Falso negativo = 3, falso positivo = 1. Por qué esos valores.
+
+La decisión de uso es: \emph{¿está frustrado el perro y conviene atenderlo?} La aplicación recibe un recorte de la cara de uno de los cinco Shih Tzu (Moka, Inés, Patricio, Teo y Miguel) y devuelve si muestra anticipación positiva, frustración o estado neutral. El caso de uso más crítico es detectar frustración para intervenir y evitar que el perro se quede esperando un premio que no llega.
+
+Dos tipos de error tienen distinto costo:
+
+\begin{itemize}
+\item \textbf{Falso negativo (costo 3):} la aplicación dice que no hay frustración cuando el perro está frustrado. Queda sin atención y prolonga la espera inútilmente. Es el error más grave por bienestar animal.
+\item \textbf{Falso positivo (costo 1):} la aplicación dice que hay frustración cuando no la hay. Se atiende al perro sin necesidad, lo que es una molestia menor.
+\end{itemize}
+
+Se eligió falso negativo tres veces más costoso que falso positivo porque, en este contexto, es preferible atender al perro de más que dejarlo frustrado sin atender. La muestra sintética confirmó que la función de predicción rechaza casos dudosos en lugar de arriesgar un falso negativo.
 
 \section{Datos y etiquetado}
-% Protocolo (docs/protocolo.md), perros, sesiones, fechas.
-% Quién etiquetó, cuánto tomó, kappa del segundo etiquetador.
-% Límite: el contexto busca provocar la emoción, no la garantiza.
+
+El protocolo está en \texttt{docs/protocolo.md} y se resume en la bitácora (\texttt{reports/bitacora.md}). Se graban sesiones por perro, con preentrenamiento, ocho ensayos intercalados de anticipación y frustración, y un ensayo neutral al final. La etiqueta sale del contexto provocado en cada sesión, siguiendo el protocolo de Haifa y Lincoln (Scientific Reports, 2022), adaptado del experimento de Bremhorst y colaboradores (2019): la frustración dura unos 10 segundos (de t0 + 5 a t0 + 15) y cada ensayo termina con el premio.
+
+Cada cuadro se etiqueta con la emoción del contexto que lo generó. La partición es temporal por sesión, nunca por cuadro: los cuadros de un mismo video son casi idénticos, así que no pueden ir a la vez en entrenamiento y prueba. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
+
+La sección de etiquetado y el kappa del segundo etiquetador se completan cuando existan datos reales (\texttt{data/eventos.csv} aún está vacío: ninguna sesión S grabada todavía).
 
 \section{Decisiones y alternativas descartadas}
-% Recorte manual contra detector preentrenado.
-% CNN propia contra MobileNet preentrenada (solo comparación).
-% Temperatura contra calibración isotónica.
+
+\subsection*{Recorte manual de la cara contra detector preentrenado}
+
+El recorte de la cara es manual (\texttt{scripts/recortar.py}), sin detector preentrenado. La rúbrica exige una red convolucional propia y datos del entorno del estudiante; un detector preentrenado solo puede aparecer como comparación, no como parte del modelo entregado.
+
+\subsection*{CNN propia contra MobileNet preentrenada (solo comparación)}
+
+El modelo entregado es una CNN propia entrenada desde cero (\texttt{MokaCNN}), como exige la rúbrica. Una red preentrenada (por ejemplo MobileNet) solo puede usarse como comparación, nunca como modelo entregado. Preentrenar la CNN con datos ajenos se acerca a esa regla, por lo que no se hace en el modelo final.
+
+\subsection*{Temperatura contra calibración isotónica}
+
+Ambas calibraciones se prueban en el notebook (\texttt{comun/prediccion.py}) y se elige la mejor en validación. La función de predicción es la misma en el notebook y en la app Gradio, con las mismas reglas de rechazo, para evitar duplicar lógica.
 
 \section{Evaluación}
-% Baseline, matrices de confusión, barrido de umbral, costo por cada 1000 casos,
-% curva de fiabilidad y ECE antes y después, resultado de prueba (corrida única).
+
+Se completa con datos reales: baseline, matrices de confusión, barrido de umbral, costo por cada 1000 casos, curva de fiabilidad y ECE antes y después de la calibración, y el resultado de la prueba (corrida única). La prueba se toca una sola vez con la variable \texttt{MOKA\_PRUEBA=1}.
 
 \section{Análisis de errores}
-% Los 20 errores agrupados por tipo de falla, con hipótesis y Grad-CAM.
+
+Se completa con los 20 errores exportados por el notebook, agrupados por tipo de falla, con hipótesis y mapas de calor Grad-CAM que prueban si la red se apoya en ojos y boca (señales esperadas en Shih Tzu) o en orejas (señal de Bremhorst, menos visible en esta raza).
 
 \section{Fuera de dominio}
-% Las 10 entradas: qué responde la aplicación y qué debería responder.
+
+Se completan las 10 entradas fuera de dominio: 8 de Wikimedia Commons con licencia verificada (CC0, dominio público, CC BY 4.0 y CC BY-SA 4.0) en \texttt{data/ood/} y 2 tomadas por el autor. Cada una indica qué responde la aplicación y qué debería responder.
 
 \section{Bienestar animal, límites y cuándo no usar la aplicación}
-% Qué invalidaría la aplicación en producción.
+
+El protocolo prioriza el bienestar animal: la frustración es leve (unos 10 segundos) y cada ensayo termina con el premio. La correa no se suelta durante la sesión; su largo se ajusta una vez por perro de modo que el plato baje a una marca de cinta dentro de su alcance y el banco quede de 30 a 40 cm fuera de él.
+
+La aplicación no debe usarse en producción con:
+\begin{itemize}
+\item perros de otras razas que no sean Shih Tzu (los datos de entrenamiento son solo de estos cinco perros),
+\item imágenes con iluminación, fondo o calidad muy distintos a los de las sesiones,
+\item contextos que no sigan el protocolo grabado (sin preentrenamiento, sin la persona detrás del cartón, sin el plato a la vista).
+\end{itemize}
+
+El diseño no responde cuánto se pierde por la cara chata frente a perros de hocico normal; esa comparación se declara como límite del trabajo.
 
 \end{document}
