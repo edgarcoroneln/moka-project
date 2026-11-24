@@ -99,14 +99,14 @@ Por eso **no hay que esperar 89%**: ellos usaron redes preentrenadas y una raza 
 
 ## 4. Borrador de correo a los autores (para que lo envíes tú)
 
-Para: la autora de correspondencia del artículo de 2022 (Anna Zamansky, Universidad de Haifa). El correo aparece en el artículo.
+Para: Prof. Anna Zamansky, autora de correspondencia del artículo de 2022 (Departamento de Sistemas de Información, Universidad de Haifa), `annazam@is.haifa.ac.il` (es la que da en su artículo de PLOS ONE de 2024; su página del departamento da también `annazam@gmail.com`).
 
 ```text
 Subject: Data request: anticipation/frustration dog face videos (Sci Rep 2022), student project
 
 Dear Dr. Zamansky,
 
-I am a [undergraduate/graduate] student at Universidad Anáhuac (Mexico), taking a course
+I am a graduate student at Universidad Anáhuac (Mexico), taking a course
 in Artificial Intelligence. For my course project I am training a small convolutional
 network from scratch to tell positive anticipation from frustration in my own five dogs,
 all Shih Tzus (a brachycephalic breed). I record them with a protocol adapted from Bremhorst et al.
@@ -126,19 +126,49 @@ request should go to Dr. Bremhorst instead, I would be grateful for a pointer.
 Thank you very much for your time.
 
 Kind regards,
-[Tu nombre]
-Universidad Anáhuac, Mexico
+Edgar Coronel
+Graduate Program in Information Technology, Universidad Anáhuac, Mexico
 ```
 
 Cambios respecto al primer borrador (revisión del 22 de noviembre):
 
-- **"graduate student" se cambió por un hueco**: confirma si eres de licenciatura o de posgrado antes de enviarlo.
+- **"graduate student"**: el estilo del curso (`anahuac.sty`) es del Posgrado en Tecnologías de la Información.
 - **"replicating" se cambió por "main reference"**: Moka no replica el estudio (3 clases, CNN desde cero, otra raza, protocolo adaptado), y decir "replicar" invita a que te pidan seguir su protocolo al pie de la letra.
 - **Se menciona que los cinco son Shih Tzu, de cara chata**: es la pregunta de investigación y conecta con el trabajo de su laboratorio (Martvel y colaboradores, 2025), así que hace la solicitud más interesante para ellos.
 - **Se ofrece firmar un acuerdo de uso de datos**: suele ser lo que piden para videos de animales con dueños.
 - **Se menciona a Bremhorst**: los videos son de su experimento de 2019 (Lincoln y Berna), y puede que Haifa necesite su permiso para compartirlos.
 - **"and the reverse"**: el experimento de generalización funciona en las dos direcciones.
 - **Envíalo desde tu correo institucional** y, si puedes, con copia al profesor de la materia: las solicitudes de estudiantes se atienden más cuando se ve quién las respalda.
+
+### 4.1 Correo al profesor
+
+```text
+Asunto: Práctica 1 (Moka): ¿puedo usar datos externos como comparación?
+
+Profesor:
+
+Le escribo sobre mi Práctica 1. Mi proyecto, Moka, entrena una red convolucional
+propia, desde cero, para distinguir anticipación positiva, frustración y estado neutral
+en la cara de mis cinco perros (Shih Tzu), con un protocolo adaptado de Bremhorst y
+colaboradores (2019). El entrenamiento y la evaluación del modelo entregado usan solo
+mis propios videos.
+
+Tengo dos preguntas:
+
+1. Pedí a la Universidad de Haifa los datos de su estudio con Labradores (Scientific
+   Reports, 2022). Si llegan a tiempo, ¿puedo usarlos solo como experimento de
+   comparación, para ver si lo que aprende el modelo con mis perros se transfiere a otra
+   raza? No entrarían al entrenamiento del modelo entregado.
+
+2. Para las 10 entradas fuera de dominio uso 8 fotos de Wikimedia Commons con licencia
+   libre (CC0, dominio público, CC BY y CC BY-SA), con sus créditos, y 2 fotos tomadas
+   por mí. ¿Le parece adecuado?
+
+Gracias de antemano.
+
+Saludos,
+Edgar Coronel
+```
 
 ## 5. Ajustes al protocolo que sugiere el estudio original
 

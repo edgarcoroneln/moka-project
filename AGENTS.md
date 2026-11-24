@@ -20,9 +20,11 @@ El contexto de investigación (estudios de Lincoln, Berna, Haifa y Praga, dispon
 uv sync
 uv run python scripts/extraer_cuadros.py        # videos + data/eventos.csv -> data/interim/cuadros/
 uv run python scripts/recortar.py               # recorte manual de la cara -> data/processed/recortes/
+uv run python scripts/recortar_seguimiento.py   # alternativa: cajas a mano en data/recorte_claves.json + seguimiento clásico
 uv run python scripts/hacer_particion.py        # partición temporal por sesión -> data/processed/particion.csv
 uv run python scripts/segundo_etiquetador.py    # 150 recortes a ciegas -> kappa de Cohen
-uv run python scripts/hoja_sesion.py --sesion P01 --perro Moka Miguel Teo Patricio   # registro del día (CSV) con orden sorteado
+uv run python scripts/hoja_sesion.py --sesion S02 --perro Moka Ines Miguel Teo Patricio --fecha 2026-11-24   # registro del día (CSV, una fila por cámara) con orden sorteado
+uv run python scripts/sincronizar.py data/hojas/<fecha>.csv                           # copia los tiempos de una cámara a la otra (desfase por audio)
 uv run python scripts/registro_a_eventos.py data/hojas/<fecha>.csv                    # registro lleno -> eventos.csv o eventos_piloto.csv
 uv run python scripts/build_notebook.py         # regenera notebooks/01_moka_emociones.ipynb
 uv run jupyter lab
@@ -46,7 +48,7 @@ MOKA_DATOS=data/sintetico MOKA_EPOCAS=2 MOKA_LODO=0 MOKA_PRUEBA=1 uv run jupyter
   MOKA_PRUEBA=1 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/01_moka_emociones.ipynb
   ``` Cualquier ajuste posterior invalida ese resultado y se reporta el anterior con la corrección declarada (regla dura de la rúbrica).
 - **Partición temporal por sesión**, nunca por cuadro: cuadros del mismo video son casi idénticos. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
-- **Sin modelos preentrenados en el modelo entregado.** El recorte de la cara es manual (`scripts/recortar.py`), sin detector preentrenado. Una red preentrenada solo puede aparecer como comparación.
+- **Sin modelos preentrenados en el modelo entregado.** El recorte de la cara es manual (`scripts/recortar.py`, o cajas puestas a mano y seguimiento por correlación de plantillas con `scripts/recortar_seguimiento.py`), sin detector preentrenado. Una red preentrenada solo puede aparecer como comparación.
 - **`data/raw/` y `data/interim/` están gitignored**: los videos pueden mostrar la casa, personas o voces. Al repo solo van scripts, plantillas y, si acaso, una muestra de recortes de caras de perro.
 - **Bienestar animal**: frustración leve (unos 10 s) y cada ensayo termina con el premio. Ver `docs/protocolo.md`.
 - **Cómputo**: el entrenamiento debe tardar menos de 20 minutos (regla dura). El notebook mide el tiempo.

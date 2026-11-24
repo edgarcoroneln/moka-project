@@ -19,7 +19,7 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 SALIDA = REPO / "data" / "sintetico"
-PERROS = ["Moka", "Inés", "Patricio", "Teo", "Miguel"]
+PERROS = ["Moka", "Ines", "Patricio", "Teo", "Miguel"]
 CLASES = ["anticipacion", "frustracion", "neutral"]
 FECHAS = pd.date_range("2026-11-22", periods=6).strftime("%Y-%m-%d").tolist()
 POR_SESION = 12

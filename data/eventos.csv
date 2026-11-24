@@ -1,1 +1,67 @@
 sesion,fecha,perro,video,bloque,ensayo,inicio_s,fin_s,valido,notas
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,1,1.6,6.6,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,1,0.0,2.89,1,"t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); el plato ya estaba arriba al empezar el video, la ventana se corta en 0 s; iPad = iPhone -3.71 s (sincronizado por audio)"
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,2,31.2,36.2,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,2,27.49,32.49,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); iPad = iPhone -3.71 s (sincronizado por audio)
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,3,63.8,68.8,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,3,60.09,65.09,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); iPad = iPhone -3.71 s (sincronizado por audio)
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,4,86.3,91.3,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,4,82.59,87.59,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); iPad = iPhone -3.71 s (sincronizado por audio)
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,5,113.5,118.5,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,5,109.79,114.79,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); iPad = iPhone -3.71 s (sincronizado por audio)
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,6,143.2,148.2,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara)
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,6,139.49,144.49,1,t0 inferido como t_mano - 10 s (espera promedio de 10 s reportada por quien grabó; t0 no se ve en ninguna cámara); iPad = iPhone -3.71 s (sincronizado por audio)
+S01_ines,2026-11-23,Ines,Ines_Iphone_23 Nov.MOV,frustracion,7,173.0,177.9,1,espera medida 9.9 s; tiempos medidos con iPhone e iPad
+S01_ines,2026-11-23,Ines,Ines_Ipad_23 Nov.MOV,frustracion,7,169.29,174.19,1,espera medida 9.9 s; tiempos medidos con iPhone e iPad; iPad = iPhone -3.71 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,anticipacion,1,9.5,14.2,1,espera medida 4.7 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,anticipacion,1,6.91,11.61,1,espera medida 4.7 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,anticipacion,2,27.2,33.3,1,espera medida 6.1 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,anticipacion,2,24.61,30.71,1,espera medida 6.1 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,frustracion,1,50.4,58.4,1,espera medida 13.0 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,frustracion,1,47.81,55.81,1,espera medida 13.0 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,frustracion,2,80.5,85.5,1,espera medida 10.0 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,frustracion,2,77.91,82.91,1,espera medida 10.0 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,frustracion,3,109.5,114.5,1,espera medida 10.0 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,frustracion,3,106.91,111.91,1,espera medida 10.0 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,frustracion,4,132.8,141.7,1,espera medida 13.9 s; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,frustracion,4,130.21,139.11,1,espera medida 13.9 s; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_moka,2026-11-23,Moka,Moka_Iphone_23 Nov.MOV,frustracion,5,159.5,164.5,1,espera medida 10.0 s; la mano espera junto al plato de 164.5 a 169.5; tiempos medidos con iPhone
+S01_moka,2026-11-23,Moka,Moka_Ipad_23 Nov.MOV,frustracion,5,156.91,161.91,1,espera medida 10.0 s; la mano espera junto al plato de 164.5 a 169.5; tiempos medidos con iPhone; iPad = iPhone -2.59 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,anticipacion,1,6.1,10.6,1,espera medida 4.5 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,anticipacion,1,6.71,11.21,1,espera medida 4.5 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,anticipacion,2,27.7,32.7,1,espera medida 5.0 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,anticipacion,2,28.31,33.31,1,espera medida 5.0 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,frustracion,1,56.9,64.9,1,espera medida 13.0 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,frustracion,1,57.51,65.51,1,espera medida 13.0 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,frustracion,2,92.3,101.0,1,espera medida 13.7 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,frustracion,2,92.91,101.61,1,espera medida 13.7 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,anticipacion,3,121.7,126.0,1,espera medida 4.3 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,anticipacion,3,122.31,126.61,1,espera medida 4.3 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_miguel,2026-11-23,Miguel,Miguel_Iphone_23 Nov.MOV,frustracion,3,153.0,164.8,1,espera medida 16.8 s; tiempos medidos con iPad
+S01_miguel,2026-11-23,Miguel,Miguel_Ipad_23 Nov.MOV,frustracion,3,153.61,165.41,1,espera medida 16.8 s; tiempos medidos con iPad; iPad = iPhone +0.61 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,anticipacion,1,5.47,9.72,1,espera medida 4.3 s; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,anticipacion,1,7.0,11.25,1,espera medida 4.3 s; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,frustracion,1,29.47,33.97,1,espera medida 9.5 s; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,frustracion,1,31.0,35.5,1,espera medida 9.5 s; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,anticipacion,2,55.47,59.97,1,espera medida 4.5 s; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,anticipacion,2,57.0,61.5,1,espera medida 4.5 s; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,frustracion,2,74.97,83.97,1,espera medida 14.0 s; t0 inferido: el plato vuelve al banco y no se ve otra mano; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,frustracion,2,76.5,85.5,1,espera medida 14.0 s; t0 inferido: el plato vuelve al banco y no se ve otra mano; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,anticipacion,3,108.47,112.97,1,espera medida 4.5 s; la mano queda junto al plato de 111 a 112.5 (iPad); tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,anticipacion,3,110.0,114.5,1,espera medida 4.5 s; la mano queda junto al plato de 111 a 112.5 (iPad); tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,frustracion,3,133.47,141.47,1,espera medida 13.0 s; plato fuera de cuadro; t0 = la mano sale tras ponerlo; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,frustracion,3,135.0,143.0,1,espera medida 13.0 s; plato fuera de cuadro; t0 = la mano sale tras ponerlo; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_teo,2026-11-23,Teo,Teo_Iphone_23 Nov.MOV,anticipacion,4,155.47,161.97,1,espera medida 6.5 s; tiempos medidos con iPad
+S01_teo,2026-11-23,Teo,Teo_Ipad_23 Nov.MOV,anticipacion,4,157.0,163.5,1,espera medida 6.5 s; tiempos medidos con iPad; iPad = iPhone +1.53 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,anticipacion,1,6.81,11.01,1,espera medida 4.2 s; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,anticipacion,1,8.8,13.0,1,espera medida 4.2 s; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,1,35.01,43.71,1,espera medida 13.7 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,1,37.0,45.7,1,espera medida 13.7 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,2,68.11,73.61,1,espera medida 10.5 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,2,70.1,75.6,1,espera medida 10.5 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,3,95.61,103.81,1,espera medida 13.2 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,3,97.6,105.8,1,espera medida 13.2 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,4,126.31,134.41,1,espera medida 13.1 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,4,128.3,136.4,1,espera medida 13.1 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,5,155.01,164.81,1,espera medida 14.8 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
+S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,5,157.0,166.8,1,espera medida 14.8 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)

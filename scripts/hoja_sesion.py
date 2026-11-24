@@ -5,16 +5,20 @@ sesión, si el bloque neutral va antes o después y el orden de los 5 ensayos de
 anticipación y los 3 de frustración (empezando con anticipación y sin dos
 frustraciones seguidas). La misma sesión siempre da el mismo orden.
 
+Con dos cámaras (por defecto iPhone e iPad) hay una fila por ensayo y por cámara, con el
+nombre del video como lo deja AirDrop renombrado: `Moka_Iphone_24 Nov.MOV`. Basta llenar
+los tiempos de una cámara; scripts/sincronizar.py llena la otra con el desfase del audio.
+
 Escribe:
-    data/hojas/<fecha>.csv   una fila por ensayo; solo se llenan t0, t_mano y, si hace falta, valido y notas
+    data/hojas/<fecha>.csv   una fila por ensayo y cámara; solo se llenan t0, t_mano y, si hace falta, valido y notas
     data/hojas/<fecha>.md    tarjeta para tener a la mano: procedimiento y orden de cada perro
 
 Si el CSV del día ya existe, reemplaza solo las filas de las sesiones que se piden.
 Después de llenarlo: uv run python scripts/registro_a_eventos.py data/hojas/<fecha>.csv
 
 Uso:
-    uv run python scripts/hoja_sesion.py --sesion P01 --perro Moka Miguel Teo Patricio
-    uv run python scripts/hoja_sesion.py --sesion S01 --perro Ines --fecha 2026-11-23
+    uv run python scripts/hoja_sesion.py --sesion S02 --perro Moka Ines Miguel Teo Patricio --fecha 2026-11-24
+    uv run python scripts/hoja_sesion.py --sesion P01 --perro Moka --camaras Iphone   # una sola cámara
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ SEED = 42
 N_ANTICIPACION = 5
 N_FRUSTRACION = 3
 ESPERA = {"anticipacion": 5, "frustracion": 15}
+MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 COLUMNAS = ["fecha", "sesion", "perro", "video", "orden", "bloque", "ensayo", "bajar_plato_s",
             "t0", "t_mano", "valido", "notas"]
 
@@ -54,9 +59,23 @@ def slug(nombre: str) -> str:
     return sin_acentos.lower().replace(" ", "")
 
 
-def filas_de_sesion(fecha: str, sesion: str, perro: str, piloto: bool) -> list[dict]:
+def nombre_video(perro: str, camara: str, fecha: str) -> str:
+    """Como se nombraron los videos de S01: Moka_Iphone_23 Nov.MOV."""
+    d = date.fromisoformat(fecha)
+    return f"{slug(perro).capitalize()}_{camara}_{d.day} {MESES[d.month - 1]}.MOV"
+
+
+def filas_de_sesion(fecha: str, sesion: str, perro: str, piloto: bool, camaras: list[str]) -> list[dict]:
+    filas = []
+    for i, camara in enumerate(camaras):
+        video = nombre_video(perro, camara, fecha) if camaras != ["-"] else f"{sesion}.mov"
+        filas += [f for f in filas_de_una_camara(fecha, sesion, perro, piloto, video) if i == 0 or f["orden"] > 0]
+    return sorted(filas, key=lambda f: f["orden"])
+
+
+def filas_de_una_camara(fecha: str, sesion: str, perro: str, piloto: bool, video: str) -> list[dict]:
     neutral_primero, ensayos = sortear(sesion)
-    base = {"fecha": fecha, "sesion": sesion, "perro": perro, "video": f"{sesion}.mov",
+    base = {"fecha": fecha, "sesion": sesion, "perro": perro, "video": video,
             "t0": "", "t_mano": "", "valido": "", "notas": ""}
     previo = {**base, "bloque": "preentrenamiento" if piloto else "calentamiento", "ensayo": "", "bajar_plato_s": "",
               "notas": "valido=1 si pasó; anota cuántas repeticiones" if piloto else ""}
@@ -71,7 +90,7 @@ def filas_de_sesion(fecha: str, sesion: str, perro: str, piloto: bool) -> list[d
 
 def resumen_orden(df: pd.DataFrame) -> str:
     pasos = []
-    for f in df[df["orden"] > 0].itertuples():
+    for f in df[df["orden"] > 0].drop_duplicates("orden").itertuples():
         if f.bloque == "neutral":
             pasos.append("**N** 60 s")
         else:
@@ -88,6 +107,8 @@ def tarjeta(dia: pd.DataFrame, fecha: str) -> str:
         "Otros perros fuera · arnés y correa corta atada atrás · plato junto al tripié, fuera de su alcance y en una esquina del cuadro ·",
         "**iPhone horizontal, fijo (nunca en la mano) y a la altura de su cabeza** · **Video HDR apagado** · dedo sobre su cara para fijar exposición ·",
         "premios en trozos de media lenteja · **graba y da una palmada**.",
+        "**Dos cámaras:** arranca las dos antes de la palmada, para que las dos la oigan, y no las detengas hasta terminar el perro.",
+        "Al menos una debe ver el plato levantado (para `t0`) y la otra, la cara de frente.",
         "",
         "**Quien da el premio** se sienta detrás de un cartón junto al celular: el perro solo ve el plato y la mano.",
         "**Ayudante** atrás, fuera de la vista del perro: graba, palmada, cronómetro sin sonido, toque en el hombro a los 5 o 15 s, sigue el orden y anota.",
@@ -126,8 +147,10 @@ def tarjeta(dia: pd.DataFrame, fecha: str) -> str:
         "## Al terminar",
         "",
         "1. Pasa los videos a la Mac (AirDrop), renómbralos como la columna `video` y cópialos a `data/raw/videos/`.",
-        f"2. Con cada video abierto en QuickTime, llena `t0` y `t_mano` en `data/hojas/{fecha}.csv` (segundos con decimales).",
-        f"3. `uv run python scripts/registro_a_eventos.py data/hojas/{fecha}.csv`",
+        f"2. Con el video abierto en QuickTime, llena `t0` y `t_mano` en `data/hojas/{fecha}.csv` (segundos con decimales)",
+        "   en las filas de **una** cámara: la que deje ver el plato levantado. En el neutral, `t0` es el inicio del minuto.",
+        f"3. `uv run python scripts/sincronizar.py data/hojas/{fecha}.csv` llena la otra cámara con el desfase del audio.",
+        f"4. `uv run python scripts/registro_a_eventos.py data/hojas/{fecha}.csv`",
         "",
     ]
     return "\n".join(lineas)
@@ -138,6 +161,8 @@ def main() -> None:
     ap.add_argument("--perro", nargs="+", required=True, help="uno o varios, tal como aparecen en data/perros.csv")
     ap.add_argument("--sesion", required=True, help="prefijo: P01 para la piloto, S01, S02... para las grabadas")
     ap.add_argument("--fecha", default=date.today().isoformat())
+    ap.add_argument("--camaras", nargs="+", default=["Iphone", "Ipad"],
+                    help="cámaras de la sesión, como van en el nombre del video; '-' para un solo video <sesion>.mov")
     ap.add_argument("--salida", type=Path, default=REPO / "data" / "hojas")
     args = ap.parse_args()
 
@@ -149,7 +174,7 @@ def main() -> None:
     piloto = prefijo.startswith("P")
 
     nuevas = pd.DataFrame(
-        [f for p in args.perro for f in filas_de_sesion(args.fecha, f"{prefijo}_{slug(p)}", p, piloto)],
+        [f for p in args.perro for f in filas_de_sesion(args.fecha, f"{prefijo}_{slug(p)}", p, piloto, args.camaras)],
         columns=COLUMNAS,
     )
     args.salida.mkdir(parents=True, exist_ok=True)

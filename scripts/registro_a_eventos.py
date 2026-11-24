@@ -71,7 +71,8 @@ def main() -> None:
             t_mano = t0 + esperado
         elif abs((t_mano - t0) - esperado) > TOLERANCIA_S:
             avisos.append(f"{f.sesion} {f.bloque} {f.ensayo}: duró {t_mano - t0:.1f} s y se esperaban {esperado:.0f} s; revísalo")
-        inicio = t0 + 5.0 if f.bloque == "frustracion" else t0
+        # t0 puede ser negativo si el premio se puso antes de empezar a grabar: la ventana se corta en 0 s
+        inicio = max(0.0, t0 + 5.0 if f.bloque == "frustracion" else t0)
         if t_mano <= inicio:
             avisos.append(f"{f.sesion} {f.bloque} {f.ensayo}: la ventana queda vacía (t_mano antes del inicio), se omite")
             continue

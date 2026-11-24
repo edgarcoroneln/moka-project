@@ -1,13 +1,18 @@
 """Extrae cuadros de los videos dentro de las ventanas registradas en data/eventos.csv.
 
 Para cada ensayo válido toma `--fps` cuadros por segundo entre `inicio_s` y `fin_s`,
-descarta los borrosos (varianza del laplaciano baja) y los casi repetidos
-(distancia de Hamming pequeña entre hashes de diferencia), y guarda los JPG en
+descarta los borrosos (varianza del laplaciano baja) y guarda los JPG en
 data/interim/cuadros/<sesion>/<bloque>/ junto con un manifiesto CSV.
+
+El filtro de casi repetidos (distancia de Hamming entre hashes de diferencia) viene
+apagado: el hash compara la escena completa y, con la cámara fija, marcaba como
+repetidos entre 85 y 95 % de los cuadros aunque el perro moviera la cara (S01, 23 de
+noviembre). Los cuadros parecidos del mismo ensayo no contaminan la prueba porque la
+partición es por sesión.
 
 Uso:
     uv run python scripts/extraer_cuadros.py
-    uv run python scripts/extraer_cuadros.py --fps 2 --nitidez-min 40
+    uv run python scripts/extraer_cuadros.py --fps 3 --hamming-min 6   # con el filtro de repetidos
 """
 
 from __future__ import annotations
@@ -24,6 +29,15 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 BLOQUES = {"neutral", "anticipacion", "frustracion"}
 COLUMNAS = ["sesion", "fecha", "perro", "video", "bloque", "ensayo", "inicio_s", "fin_s", "valido"]
+
+
+def camara(video: str) -> str:
+    """Etiqueta corta de la cámara para el nombre del cuadro (el mismo ensayo puede grabarse con dos)."""
+    tallo = Path(video).stem.lower()
+    for marca in ("iphone", "ipad"):
+        if marca in tallo:
+            return marca
+    return tallo.replace(" ", "-")
 
 
 def dhash(gris: np.ndarray) -> int:
@@ -71,9 +85,9 @@ def main() -> None:
     ap.add_argument("--eventos", type=Path, default=REPO / "data" / "eventos.csv")
     ap.add_argument("--videos", type=Path, default=REPO / "data" / "raw" / "videos")
     ap.add_argument("--salida", type=Path, default=REPO / "data" / "interim" / "cuadros")
-    ap.add_argument("--fps", type=float, default=3.0, help="cuadros por segundo dentro de cada ventana")
+    ap.add_argument("--fps", type=float, default=2.0, help="cuadros por segundo dentro de cada ventana")
     ap.add_argument("--nitidez-min", type=float, default=60.0, help="varianza mínima del laplaciano")
-    ap.add_argument("--hamming-min", type=int, default=6, help="distancia mínima entre cuadros guardados")
+    ap.add_argument("--hamming-min", type=int, default=0, help="distancia mínima entre cuadros guardados (0 = sin filtro de repetidos)")
     args = ap.parse_args()
 
     eventos = validar(pd.read_csv(args.eventos), args.videos)
@@ -103,11 +117,11 @@ def main() -> None:
             if nitidez < args.nitidez_min or (ultimo_hash is not None and hamming(h, ultimo_hash) < args.hamming_min):
                 descartados += 1
             else:
-                nombre = f"{ev.sesion}_{ev.bloque}_{ev.ensayo:02d}_{t:07.2f}.jpg"
+                nombre = f"{ev.sesion}_{camara(ev.video)}_{ev.bloque}_{ev.ensayo:02d}_{t:07.2f}.jpg"
                 cv2.imwrite(str(destino / nombre), cuadro, [cv2.IMWRITE_JPEG_QUALITY, 92])
                 filas.append({
                     "archivo": corta(destino / nombre),
-                    "sesion": ev.sesion, "fecha": ev.fecha, "perro": ev.perro,
+                    "sesion": ev.sesion, "fecha": ev.fecha, "perro": ev.perro, "video": ev.video,
                     "bloque": ev.bloque, "ensayo": ev.ensayo, "t_s": round(t, 2),
                     "nitidez": round(nitidez, 1),
                 })
@@ -115,7 +129,7 @@ def main() -> None:
                 guardados += 1
             t += 1.0 / args.fps
         cap.release()
-        print(f"{ev.sesion} {ev.bloque} ensayo {ev.ensayo}: {guardados} guardados, {descartados} descartados")
+        print(f"{ev.sesion} {camara(ev.video)} {ev.bloque} ensayo {ev.ensayo}: {guardados} guardados, {descartados} descartados")
 
     manifiesto = args.salida.parent / "cuadros.csv"
     pd.DataFrame(filas).to_csv(manifiesto, index=False)
