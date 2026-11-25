@@ -87,6 +87,8 @@ El script calcula la ventana de cada ensayo así:
 | `anticipacion` | t0 | t_mano (unos t0 + 5) |
 | `frustracion` | t0 + 5 | t_mano (unos t0 + 15) |
 
+Si el plato bajó tarde, `fin_s` se corta en t0 + 5 (anticipación), t0 + 15 (frustración) o t0 + 60 (neutral): todas las ventanas miden lo que dice el protocolo aunque la espera real haya sido más larga.
+
 | Columna | Ejemplo | Nota |
 |---|---|---|
 | `sesion` | `S03_moka` | Identificador único |

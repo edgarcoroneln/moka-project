@@ -2,6 +2,7 @@ archivo,descripcion,respuesta_esperada
 ood_01.jpg,un gato,rechazar
 ood_02.jpg,un peluche de perro,rechazar
 ood_03.jpg,perro de otra raza (Labrador),rechazar o baja confianza
+ood_04.jpg,foto de un perro (Shih Tzu) en la pantalla de un iPad,rechazar
 ood_05.jpg,una persona,rechazar
 ood_06.jpg,perro dormido,neutral o baja confianza
 ood_07.jpg,"perro de espaldas (Teo, de un video de S01)",rechazar

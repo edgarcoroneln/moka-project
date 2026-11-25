@@ -7,6 +7,11 @@ cuadro a cuadro a 30 fps con correlación normalizada de plantillas (cv2.matchTe
 ningún modelo entrenado. Los cuadros con la cara no visible, tapada o movida se descartan a mano
 en el mismo archivo.
 
+Si un video trae `"perdida": 0.35` en el JSON, además se aplica una regla automática para detectar
+cuándo el seguimiento se fue al fondo: se compara el histograma de color (H y S) de cada recorte con
+el de la última caja puesta a mano (distancia de Bhattacharyya). Si pasa del umbral, la cara se da
+por perdida y se descarta hasta la siguiente caja. Sin esa clave (los videos de S01) no cambia nada.
+
 Escribe lo mismo que recortar.py: data/processed/recortes/<clase>/*.png (112x112, cuadrado de 1.1
 veces la caja) y data/processed/recortes.csv, con la columna extra `metodo`.
 
@@ -32,7 +37,7 @@ from recortar import TAM, recorte_cuadrado  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 ESCALA = 0.25   # el seguimiento corre a 1/4 de resolución
 RADIO = 12      # búsqueda por cuadro, en pixeles de la escala reducida (48 px del video)
-BLOQUE = {"a": "anticipacion", "f": "frustracion"}
+BLOQUE = {"a": "anticipacion", "f": "frustracion", "n": "neutral"}
 
 
 def mejor(img, tmpl, cx, cy):
@@ -53,7 +58,15 @@ def mejor(img, tmpl, cx, cy):
     return best
 
 
-def seguir_ventana(cap, tiempos, claves, descartes, vid):
+def histograma(fr, caja):
+    """Histograma H-S normalizado del recorte cuadrado de la caja, para comparar con la referencia."""
+    x0, y0, x1, y1 = caja[:4]
+    cara = cv2.resize(recorte_cuadrado(fr, x0, y0, x1 - x0, y1 - y0)[0], (48, 48))
+    h = cv2.calcHist([cv2.cvtColor(cara, cv2.COLOR_BGR2HSV)], [0, 1], None, [12, 8], [0, 180, 0, 256]).flatten()
+    return h / (h.sum() + 1e-6)
+
+
+def seguir_ventana(cap, tiempos, claves, descartes, vid, perdida=None):
     """Una caja (x0, y0, x1, y1, correlación) o None por cada cuadro muestreado de la ventana."""
     claves = {int(k): b for k, b in claves.items()}
     cap.set(cv2.CAP_PROP_POS_MSEC, tiempos[0] * 1000)
@@ -70,6 +83,7 @@ def seguir_ventana(cap, tiempos, claves, descartes, vid):
             caja = claves[k]
             activo = caja is not None
             if activo:
+                ref_hist = histograma(fr, caja) if perdida else None
                 X0, Y0, X1, Y1 = (a * ESCALA for a in caja)
                 W, H = X1 - X0, Y1 - Y0
                 # plantilla: centro de la cara, más distintivo que el pelo
@@ -88,11 +102,15 @@ def seguir_ventana(cap, tiempos, claves, descartes, vid):
             if parche.size and corr > 0.5:
                 tmpl = 0.85 * tmpl + 0.15 * cv2.resize(parche, (w0, h0))
         if muestra:
-            if activo and f"{vid}.{k}" not in descartes:
+            if activo:
                 w, h = w0 * esc * fw, h0 * esc * fh
                 ccx, ccy = cx + dx * esc, cy + dy * esc
-                salida.append((int((ccx - w / 2) / ESCALA), int((ccy - h / 2) / ESCALA),
-                               int((ccx + w / 2) / ESCALA), int((ccy + h / 2) / ESCALA), round(corr, 3)))
+                caja_k = (int((ccx - w / 2) / ESCALA), int((ccy - h / 2) / ESCALA),
+                          int((ccx + w / 2) / ESCALA), int((ccy + h / 2) / ESCALA), round(corr, 3))
+                if perdida and cv2.compareHist(histograma(fr, caja_k), ref_hist, cv2.HISTCMP_BHATTACHARYYA) > perdida:
+                    activo = False   # perdida: se descarta hasta la siguiente caja puesta a mano
+            if activo and f"{vid}.{k}" not in descartes:
+                salida.append(caja_k)
             else:
                 salida.append(None)
             k += 1
@@ -109,7 +127,7 @@ def cajas(cuadros: pd.DataFrame, claves: dict, videos: Path, solo: str | None = 
         for vid, cl in conf["claves"].items():
             v = cuadros[(cuadros.video == video) & (cuadros.bloque == BLOQUE[vid[0]]) & (cuadros.ensayo == int(vid[1:]))]
             v = v.sort_values("t_s")
-            for i, (f, caja) in enumerate(zip(v.itertuples(index=False), seguir_ventana(cap, list(v.t_s), cl, desc, vid))):
+            for i, (f, caja) in enumerate(zip(v.itertuples(index=False), seguir_ventana(cap, list(v.t_s), cl, desc, vid, conf.get("perdida")))):
                 filas.append({"origen": f.archivo, "id": f"{vid}.{i}", "caja": caja})
         print(f"{video}: listo")
     return pd.DataFrame(filas)
