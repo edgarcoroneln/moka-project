@@ -6,6 +6,11 @@ Calcula la ventana de cada ensayo a partir de t0 y t_mano (ver docs/protocolo.md
     anticipacion  inicio = t0        fin = t_mano (o t0 + 5)
     frustracion   inicio = t0 + 5    fin = t_mano (o t0 + 15)
 
+La ventana nunca pasa de la duración del protocolo: si el plato bajó tarde (una
+anticipación de 7 s o una frustración de 18 s), `fin` se corta en t0 + 5, t0 + 15 o
+t0 + 60. Así todas las anticipaciones miden lo mismo y la frustración sigue siendo de
+10 s, como se declara en el reporte.
+
 Los tiempos aceptan segundos (83.4) o minutos:segundos (1:23.4). `valido` vacío
 cuenta como 1. Las sesiones P van a data/eventos_piloto.csv y las demás a
 data/eventos.csv. Si una sesión ya estaba, sus filas se reemplazan, así que se
@@ -73,6 +78,7 @@ def main() -> None:
             avisos.append(f"{f.sesion} {f.bloque} {f.ensayo}: duró {t_mano - t0:.1f} s y se esperaban {esperado:.0f} s; revísalo")
         # t0 puede ser negativo si el premio se puso antes de empezar a grabar: la ventana se corta en 0 s
         inicio = max(0.0, t0 + 5.0 if f.bloque == "frustracion" else t0)
+        t_mano = min(t_mano, t0 + esperado)
         if t_mano <= inicio:
             avisos.append(f"{f.sesion} {f.bloque} {f.ensayo}: la ventana queda vacía (t_mano antes del inicio), se omite")
             continue

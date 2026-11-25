@@ -10,22 +10,89 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 |---|---|
 | Código (scripts, modelo, predicción, app, generador del notebook) | Escrito y probado de punta a punta con datos sintéticos (22 de noviembre) |
 | Protocolo (`docs/protocolo.md`) | Cerrado el 22 de noviembre |
-| Montaje | Corregido el 22 de noviembre y probado grabando el 23: los 10 videos son horizontales (1920 x 1080), SDR (sin HDR) y a 29.97 cuadros por segundo |
-| Datos reales (`data/eventos.csv`) | S01 (23 de noviembre, 5 perros, iPhone e iPad): 33 ensayos, que dan 66 ventanas (una por cámara), 821 cuadros y **563 recortes de cara** en `data/processed/recortes.csv` (120 de anticipación y 443 de frustración). **Sin neutral** y una sola fecha. S02 se graba el 24 con la hoja `data/hojas/2026-11-24.md` |
+| Montaje | Bien desde S02 (24 de noviembre): las dos cámaras a ras de piso y a la altura de los ojos, el plato a la vista en las dos, sin personas en cuadro (solo la mano), 1920 x 1080, SDR, 29.97 cuadros por segundo. Falta seguir el orden de la tarjeta (ver entrada del 24) |
+| Datos reales (`data/eventos.csv`, `data/processed/recortes.csv`) | **Dos fechas, 1610 recortes de cara.** S01 (23 de noviembre): 33 ensayos, 66 ventanas, 808 cuadros y **554 recortes** (117 de anticipación y 437 de frustración), sin neutral. S02 (24 de noviembre): 40 ensayos y 5 neutros, 90 ventanas, 2306 cuadros y **1056 recortes** (279 de anticipación, 449 de frustración y 328 neutrales). Total: 396 A, 886 F y 328 N. Faltan **al menos dos fechas más** (S03 y S04) para poder hacer la partición |
 | Piloto P01 (22 de noviembre) | Solo preentrenamiento, montaje no válido; no entra a los datos |
 | Segundo etiquetador y kappa | Pendiente |
 | Entrenamiento, calibración, prueba única | Pendiente |
-| Entradas fuera de dominio (10) | 9 de 10 en `data/ood/` y en `data/ood/ood.csv`: 8 de Wikimedia Commons y `ood_07` (Teo de espaldas, de un video de S01). Créditos en `data/ood/fuentes.md`. Falta `ood_04` (foto de una pantalla que muestra un perro): la toma el autor |
+| Entradas fuera de dominio (10) | **10 de 10** en `data/ood/` y en `data/ood/ood.csv`: 8 de Wikimedia Commons, `ood_04` (foto de un Shih Tzu en la pantalla de un iPad, tomada por el autor el 24) y `ood_07` (Teo de espaldas, de un video de S01). Créditos en `data/ood/fuentes.md` |
 | Reporte PDF | Secciones escritas que no dependen de datos (caso/costo, decisiones, bienestar/límites). Pendientes con datos: etiquetado, evaluación, errores, fuera de dominio. Compila con tectonic. |
 | Correos a Haifa (Zamansky) y al profesor | Correo a Zamansky enviado el 22 de noviembre de 2026, sin respuesta registrada. Correo al profesor enviado: respondió que se puede usar la información para un caso de uso adicional, si da tiempo. |
 | Git | `edgarcoroneln/moka-project` (privado), primer commit `4f66668` |
 
 ## Pendientes, en orden
 
-1. **S02 el 24 de noviembre** con `data/hojas/2026-11-24.md`: el neutral de 60 s (al inicio o al final según el sorteo de cada perro), esperas de 5 s y de 15 s con cronómetro (no de 10 s), el plato levantado dentro del cuadro de al menos una cámara, y la palmada con las dos cámaras ya grabando. Después: llenar los tiempos de una cámara, `sincronizar.py`, `registro_a_eventos.py`, `extraer_cuadros.py`, poner las cajas en `data/recorte_claves.json` y correr `recortar_seguimiento.py`.
-2. Sesiones S03 en adelante, en fechas distintas. La partición temporal necesita al menos 3 fechas para tener entrenamiento, validación y prueba.
-3. Tomar `ood_04`: con el celular, una foto de la pantalla de la computadora o la tele mientras muestra la foto de un perro (que se note que es una pantalla). Guardarla como `data/ood/ood_04.jpg` y agregarla a `data/ood/ood.csv`.
-4. Segundo etiquetador (150 recortes a ciegas), entrenamiento, corrida única de prueba y reporte. En el reporte, declarar cómo se hizo el recorte (entrada del 23, recorte).
+1. **S03 y S04, en dos días distintos (el autor confirmó el 24 que faltan al menos dos días más de sesiones).** Con 4 fechas la partición queda: S01 y S02 entrenamiento, S03 validación y S04 prueba. Cambios para S03: el ayudante lee el orden de la tarjeta en voz alta antes de cada ensayo y lo va tachando (que sea intercalado); calentamiento grabado; las dos cámaras no se tocan en todo el perro; la mano sale del cuadro después de poner el premio; el neutral de 60 s completos y con el plato tapado o fuera de la vista; los premios de reserva fuera del cuadro. Para Ines, que pasa las esperas con la cabeza abajo o de perfil, el plato un poco más arriba y más cerca de la cámara.
+2. Después de cada sesión: tiempos, `sincronizar.py`, `registro_a_eventos.py`, `extraer_cuadros.py`, cajas en `data/recorte_claves.json` (con `"perdida": 0.35`) y `recortar_seguimiento.py`, como en la entrada del 24.
+3. `hacer_particion.py` cuando haya 3 fechas o más.
+4. Segundo etiquetador (150 recortes a ciegas), entrenamiento, corrida única de prueba y reporte. En el reporte, declarar cómo se hizo el recorte (entrada del 23, recorte), que en S02 el orden no fue intercalado y el corte de las ventanas a 5 s y 15 s (entrada del 24).
+
+## 2026-11-24 (S02: revisión de los videos, tiempos, cuadros y `ood_04`)
+
+**Videos.** 10 videos en `data/raw/videos/` (5 perros, iPhone e iPad), todos de 1920 x 1080, SDR (bt709) y 29.97 cuadros por segundo. Se corrigieron los nombres en la hoja para que coincidan con los archivos (`Moka_Iphone 24 Nov.MOV`, `Moka_ipad 24 Nov.MOV`).
+
+| Perro | Inicio (CDMX) | iPhone | iPad | Desfase iPad (audio) | Palmada | Neutral | Orden real |
+|---|---|---|---|---|---|---|---|
+| Moka | 17:40 | 252.2 s | 251.5 s | −1.77 s | 2.4 s | al inicio, 5 a 65 s | N A A A A A F F F |
+| Ines | 17:32 | 305.8 s | 301.4 s | −2.07 s | 2.0 s | al final, 254 a 304 s (solo 50 s) | A A A A F F F F N |
+| Miguel | 17:48 | 265.8 s | 264.9 s | +0.49 s | 1.2 s | al inicio, 5 a 65 s | N A A A A F F F F |
+| Teo | 18:04 | 283.9 s | 280.6 s | −1.74 s | no se oye clara | al inicio, 3 a 63 s | N A A A A F F F F F |
+| Patricio | 17:55 | 239.6 s | 238.3 s | +0.69 s | no al inicio | al final, 177.5 a 237.5 s | A F A F F F F N |
+
+- **Desfases**: `sincronizar.py` los midió con dispersión de 0.00 s en 11 a 14 ventanas de 20 s y copió los 90 tiempos del iPhone al iPad. El neutral final de Ines y de Patricio se cortó en el iPad a 301.0 y 238.0 s porque ese video termina antes.
+- **La regla de la palmada no se cumplió en dos perros.** El autor indicó que con palmada el neutral va al inicio y sin palmada, al final. En la imagen, Moka y Miguel sí cumplen; Ines tiene palmada y su neutral está al final (empieza con ensayos a los 6 s), y Teo no tiene palmada clara y su neutral está al inicio (nada se mueve hasta los 64 s). Se siguió lo que se ve en los videos.
+- **Cómo se leyeron los tiempos.** Hojas de contacto del iPhone a 1 cuadro por segundo (y a 0.5 s con el iPad donde había duda) para ubicar cada ensayo, y luego se afinó con una señal de "mano en cuadro" (diferencia contra el fondo en la orilla izquierda e inferior de las dos cámaras, a 5 cuadros por segundo): `t0` es cuando la mano sale después de poner el premio y `t_mano`, cuando vuelve a entrar para bajar el plato. El plato se ve en las dos cámaras, así que esta vez `t0` se pudo leer en todos los ensayos (en S01 no).
+- **La clase sale de la espera medida**, no de la tarjeta, porque el orden sorteado no se siguió. Anticipación: 19 ensayos, espera media de 5.8 s (2.4 a 7.4). Frustración: 21 ensayos, espera media de 15.5 s (11.8 a 17.6). No hay esperas ambiguas: ninguna cae entre 7.4 y 11.8 s. Por perro: Moka 5 A y 3 F, Ines 4 y 4, Miguel 4 y 4, Teo 4 y 5, Patricio 2 y 5.
+- **El calentamiento no aparece en ningún video** (anotado en la hoja).
+
+**Cambio en `registro_a_eventos.py`: la ventana se corta a la duración del protocolo.** La anticipación va de `t0` a `min(t_mano, t0 + 5)` y la frustración, de `t0 + 5` a `min(t_mano, t0 + 15)`. Así, una anticipación de 7 s no mete 2 s de espera "de más" (que ya podría ser frustración) y la frustración sigue siendo de 10 s aunque el plato bajara a los 17 s. En S01 cambian 3 ensayos (Moka anticipación 2, que duraba 6.1 s; Teo anticipación 4, 6.5 s; Miguel frustración 3, que terminaba a los 16.8 s): se regeneró su `eventos.csv` y se volvieron a extraer los cuadros. Los recortes de S01 que caen fuera de la nueva ventana salen al volver a correr `recortar_seguimiento.py`. S02 queda con 179 s de anticipación, 402 s de frustración y 579 s de neutral, sumando las dos cámaras.
+
+**Cambio en `extraer_cuadros.py`: umbral de nitidez relativo a cada video.** Con el umbral fijo de 60, el iPad perdía 3 de cada 4 cuadros. No estaban movidos: la escena del iPad tiene más piso liso y su varianza del laplaciano típica es de 50 a 57 aunque esté enfocado. Ahora el umbral de cada video es el menor entre 60 y 0.6 veces su nitidez típica (mediana de 40 cuadros repartidos en el video). Resultado: S02 da **2306 cuadros** (iPhone 1141, iPad 1165) y S01 queda en 808 cuadros (821 antes, más los que recupera el umbral nuevo, menos los que quedan fuera por el corte de las 3 ventanas).
+
+| S02 | Anticipación | Frustración | Neutral | Total |
+|---|---|---|---|---|
+| Ines | 55 | 127 | 199 | 381 |
+| Miguel | 78 | 160 | 238 | 476 |
+| Moka | 100 | 120 | 240 | 460 |
+| Patricio | 40 | 192 | 240 | 472 |
+| Teo | 79 | 198 | 240 | 517 |
+| **Total** | **352** | **797** | **1157** | **2306** |
+
+**¿Qué tal salió S02, comparado con S01?** Mucho mejor; es la primera sesión que sirve casi completa.
+
+- *Lo que se corrigió:* las dos cámaras a ras de piso y a la altura de los ojos, así que el perro mira al plato y a la cámara al mismo tiempo y la cara sale de frente (sobre todo Moka, Miguel y Patricio). No aparece ninguna persona, solo la mano y el antebrazo. El plato y la mano se ven en las dos cámaras. Hay neutral en los 5 perros (en S01 no había). Las esperas se acercan al protocolo (5.8 y 15.5 s, contra unos 10 s en S01). Las cámaras no se movieron, salvo con Ines. La correa mantuvo a todos en el tapete.
+- *Problema principal: el orden no fue intercalado.* Con Moka, Miguel, Teo e Ines se hicieron primero todas las anticipaciones y después todas las frustraciones; solo Patricio las alternó. Así, la frustración queda confundida con el final de la sesión (más saciedad o cansancio, ya sin el entusiasmo del principio), y el perro pudo aprender que "al final las esperas son largas". El total de ensayos también se movió (19 A y 21 F; la tarjeta pedía 25 y 15). Se declara en el reporte, y S03 debe seguir la tarjeta.
+- *Ines, la más desordenada:* las dos cámaras se reacomodaron a los 132 s; en el primer ensayo la mano se quedó junto al plato; en varias esperas la mano descansa visible abajo a la izquierda (si cae dentro del recorte, ese cuadro se descarta); su neutral duró 50 s; y en la primera mitad el iPad apuntaba al piso y solo muestra la parte de arriba de su cabeza.
+- *Detalles menores:* Teo pasa muchas esperas sentado de lado, de perfil hacia el plato. Patricio es negro y con la luz cálida de la tarde su cara sale oscura y con poco detalle. Los premios fueron trozos grandes (dos pedazos), no de media lenteja. En los videos de Patricio se ven premios de reserva sobre la caja roja, junto al plato. Y el plato queda a la vista durante el neutral (la hoja pedía que no).
+
+**`ood_04`.** `~/Downloads/Foto de perro en pantalla.HEIC` (foto con celular de un iPad que muestra la foto de un Shih Tzu) se convirtió a `data/ood/ood_04.jpg`: 960 x 720 px, JPEG, sin metadatos (se revisó que no queden EXIF, GPS ni fecha). La barra superior de la app de Fotos mostraba la hora y el **nombre del lugar** de la foto, y abajo había una tira de miniaturas de la fototeca: las dos zonas se difuminaron antes de agregarla al repo. Respuesta esperada: rechazar. Con esto hay 10 de 10 entradas fuera de dominio.
+
+### Recorte de S02 (24 de noviembre, noche)
+
+Hecho por Claude a pedido del autor ("sí, recorta S02"), con el mismo método que S01 (`recortar_seguimiento.py`, sin ningún modelo entrenado), más dos cambios:
+
+- **`recortar_seguimiento.py` acepta ventanas neutrales** (`n1` en `data/recorte_claves.json`).
+- **Regla automática de "cara perdida"** (clave `"perdida": 0.35`, solo en los videos de S02; S01 no cambia). En S02 el seguimiento se iba al fondo (silla, cojín, piso) en las ventanas largas y en los perros oscuros, y la correlación del seguimiento no lo detectaba: seguía entre 0.7 y 0.9 porque la plantilla se va adaptando. Lo que sí separa los buenos de los perdidos es el histograma de color (H y S) del recorte comparado con el de la última caja puesta a mano: en los buenos, la distancia de Bhattacharyya casi siempre queda abajo de 0.30, y en los perdidos sube a más de 0.35. Si se pasa de 0.35, la cara se da por perdida hasta la siguiente caja.
+
+**Cajas.** 137 cajas iniciales, leídas sobre una cuadrícula en pixeles: una al inicio de cada ventana de premio y una cada 20 cuadros (10 s) en los neutrales, con `null` donde no se veía la cara. Después, 38 cajas más para reanclar donde la cara volvía a verse tras perderse (cada 5 cuadros en frustración y cada 3 en anticipación, revisando 78 cuadros; en los demás no había cara). Luego se revisaron hojas con **todos los recortes conservados** de los 10 videos y se descartaron a mano 357 cuadros: de espaldas, la parte de arriba de la cabeza, de perfil marcado, movidos, el arnés o el fondo. En S01 se descartaron 2 cuadros nuevos sin cara (Patricio, iPad, anticipación 1) y se borraron 13 PNG viejos que quedaron fuera de las ventanas recortadas.
+
+**Resultado de S02: 1056 recortes** (iPhone 491, iPad 565).
+
+| S02 | Anticipación | Frustración | Neutral |
+|---|---|---|---|
+| Ines | 28 | 3 | 44 |
+| Miguel | 67 | 106 | 103 |
+| Moka | 74 | 116 | 84 |
+| Patricio | 39 | 102 | 39 |
+| Teo | 71 | 122 | 58 |
+| **Total** | **279** | **449** | **328** |
+
+- **Ines casi no aporta frustración (3 recortes).** Pasó las 4 esperas largas con la cabeza abajo, de perfil hacia la silla o de espaldas, y en la primera mitad el iPad solo muestra la parte de arriba de su cabeza.
+- Los neutrales conservan menos de la mitad (328 de 1157 cuadros): en el minuto sin plato los perros caminan, olfatean el piso o se voltean.
+- En el iPad de Moka, del cuadro 40 al 90 del neutral la cara queda pegada a la orilla de arriba del video y el recorte la muestra incompleta (ojos y hocico sí se ven); se conservaron.
+- **Para el reporte:** el método de S02 es el de S01 más la regla del histograma. Se declara igual que en S01: las cajas las puso un modelo de lenguaje con visión (Claude), no una persona.
+
+**Totales con las dos fechas: 1610 recortes** (396 de anticipación, 886 de frustración y 328 neutrales).
 
 ## 2026-11-23 (preparación de S02)
 
