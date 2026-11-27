@@ -10,10 +10,10 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 |---|---|
 | Código (scripts, modelo, predicción, app, generador del notebook) | Escrito y probado de punta a punta con datos sintéticos (22 de noviembre) |
 | Protocolo (`docs/protocolo.md`) | Cerrado el 22 de noviembre |
-| Montaje | Bien desde S02 (24 de noviembre): las dos cámaras a ras de piso y a la altura de los ojos, el plato a la vista en las dos, sin personas en cuadro (solo la mano), 1920 x 1080, SDR, 29.97 cuadros por segundo. Falta seguir el orden de la tarjeta (ver entrada del 24) |
-| Datos reales (`data/eventos.csv`, `data/processed/recortes.csv`) | **Dos fechas, 1610 recortes de cara.** S01 (23 de noviembre): 33 ensayos, 66 ventanas, 808 cuadros y **554 recortes** (117 de anticipación y 437 de frustración), sin neutral. S02 (24 de noviembre): 40 ensayos y 5 neutros, 90 ventanas, 2306 cuadros y **1056 recortes** (279 de anticipación, 449 de frustración y 328 neutrales). Total: 396 A, 886 F y 328 N. Faltan **al menos dos fechas más** (S03 y S04) para poder hacer la partición |
+| Montaje | Bien desde S02 (24 de noviembre): las dos cámaras a ras de piso y a la altura de los ojos, el plato a la vista en las dos, sin personas en cuadro (solo la mano), 1920 x 1080, SDR, 29.97 cuadros por segundo. En S02 y S03 **no se siguió el orden de la tarjeta** y en S03 el plato vacío quedó a la vista durante el neutral (ver entradas del 24 y del 26) |
+| Datos reales (`data/eventos.csv`, `data/processed/recortes.csv`) | **Tres fechas, 2731 recortes de cara.** S01 (23 de noviembre): **554** (117 A, 437 F), sin neutral. S02 (24 de noviembre): **1056** (279 A, 449 F, 328 N). S03 (26 de noviembre): 40 ensayos (37 válidos) y 5 neutrales, 2192 cuadros y **1121 recortes** (231 A, 360 F, 530 N). Total: 627 A, 1246 F y 858 N. S04 se graba el 27 para completar la partición (entrada del 26, cierre) |
 | Piloto P01 (22 de noviembre) | Solo preentrenamiento, montaje no válido; no entra a los datos |
-| Segundo etiquetador y kappa | Pendiente |
+| Segundo etiquetador y kappa | Completado el 26 de noviembre: 150 recortes, acuerdo 0.33, kappa de Cohen 0.05. Baja concordancia; se declara en el reporte como límite. |
 | Entrenamiento, calibración, prueba única | Pendiente |
 | Entradas fuera de dominio (10) | **10 de 10** en `data/ood/` y en `data/ood/ood.csv`: 8 de Wikimedia Commons, `ood_04` (foto de un Shih Tzu en la pantalla de un iPad, tomada por el autor el 24) y `ood_07` (Teo de espaldas, de un video de S01). Créditos en `data/ood/fuentes.md` |
 | Reporte PDF | Secciones escritas que no dependen de datos (caso/costo, decisiones, bienestar/límites). Pendientes con datos: etiquetado, evaluación, errores, fuera de dominio. Compila con tectonic. |
@@ -22,10 +22,91 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 
 ## Pendientes, en orden
 
-1. **S03 y S04, en dos días distintos (el autor confirmó el 24 que faltan al menos dos días más de sesiones).** Con 4 fechas la partición queda: S01 y S02 entrenamiento, S03 validación y S04 prueba. Cambios para S03: el ayudante lee el orden de la tarjeta en voz alta antes de cada ensayo y lo va tachando (que sea intercalado); calentamiento grabado; las dos cámaras no se tocan en todo el perro; la mano sale del cuadro después de poner el premio; el neutral de 60 s completos y con el plato tapado o fuera de la vista; los premios de reserva fuera del cuadro. Para Ines, que pasa las esperas con la cabeza abajo o de perfil, el plato un poco más arriba y más cerca de la cámara.
-2. Después de cada sesión: tiempos, `sincronizar.py`, `registro_a_eventos.py`, `extraer_cuadros.py`, cajas en `data/recorte_claves.json` (con `"perdida": 0.35`) y `recortar_seguimiento.py`, como en la entrada del 24.
-3. `hacer_particion.py` cuando haya 3 fechas o más.
-4. Segundo etiquetador (150 recortes a ciegas), entrenamiento, corrida única de prueba y reporte. En el reporte, declarar cómo se hizo el recorte (entrada del 23, recorte), que en S02 el orden no fue intercalado y el corte de las ventanas a 5 s y 15 s (entrada del 24).
+1. **Grabar S04 el viernes 27** (decidido el 26: plan A). Hoja y tarjeta listas en `data/hojas/2026-11-27.csv` y `.md`; guía en `gui_sesion_2026-11-27.html`. Partición: S01 y S02 de entrenamiento, S03 de validación y S04 de prueba. **No correr `hacer_particion.py` hasta que S04 esté procesada**: escribe el sello y congela la prueba.
+2. En la grabación, corregir lo de S03: **seguir la tarjeta** (quien da el premio no decide la espera; el ayudante le enseña la pantalla), A nunca antes de 5 s, **3 frustraciones de Inés**, correa de Patricio más corta y marcada con cinta, plato tapado en el neutral, nadie toca las cámaras.
+3. Procesar S04 como S03 (entrada del 26): tiras del plato, tiempos, `sincronizar.py`, `registro_a_eventos.py`, `extraer_cuadros.py`, cajas y descartes en `data/recorte_claves.json`, `recortar_seguimiento.py` y borrar los PNG que sobren.
+4. `hacer_particion.py`, entrenamiento, corrida única de prueba y reporte. En el reporte, declarar: cómo se hizo el recorte (cajas puestas por Claude, entrada del 23), que en S02 y S03 el orden no fue el de la tarjeta y la clase salió de la espera medida, el corte de las ventanas a 5 s y 15 s, los ensayos descartados por esperas de 2 s y que Inés casi no tiene recortes de frustración.
+5. **Después de entrenar** (sin tocar el clasificador ni la prueba): página propia e interactiva en lugar de la interfaz de Gradio, con la cámara dentro de la página, recorte automático y la información de las sesiones; ver la entrada del 26.
+
+## 2026-11-26, cierre (decisión: S04 el viernes 27)
+
+- Se elige el **plan A**: grabar S04 el 27 para tener cuatro fechas. Entrenamiento con S01 y S02 (las tres clases), validación con S03 y prueba con S04. La partición sigue siendo temporal por sesión, sin nada extra que declarar sobre ella.
+- `hoja_sesion.py --sesion S04 --perro Moka Ines Miguel Teo Patricio --fecha 2026-11-27`. Orden sorteado (semilla 42 + sesión); los cinco empiezan con el neutral:
+
+| Perro | Orden |
+|---|---|
+| Moka | N A F A F A A A F |
+| Inés | N A F A F A A A F |
+| Miguel | N A F A F A F A A |
+| Teo | N A F A F A A A F |
+| Patricio | N A F A F A A F A |
+
+- La tarjeta `data/hojas/2026-11-27.md` tiene una sección nueva, «Correcciones para hoy», con lo que falló en S03. Se agregó a mano: si se vuelve a correr `hoja_sesion.py` para esa fecha, se pierde.
+- La guía `gui_sesion_2026-11-27.html` sale de la misma plantilla que la de S03, con la lista de cambios respecto a S03 y avisos para Inés (3 F) y Patricio (correa corta).
+- Calendario: grabar el 27; procesar el 27 y 28; partición, entrenamiento y corrida única de prueba el 28; reporte el 29; entrega el 30.
+
+## 2026-11-26, noche (S03: tiempos, cuadros, recorte de caras y ¿alcanzan los datos?)
+
+**Videos.** Los 10 de S03 en `data/raw/videos/` (`<Perro>_Iphone_26 Nov.MOV` y `<Perro>_Ipad_26 Nov.MOV`), 1920 x 1080 a 29.97 cuadros por segundo, de 3.5 a 5.2 minutos. Mismo cuarto y montaje que S02. Desfases del iPad respecto al iPhone (audio, dispersión 0.00 s en todas las ventanas): Moka +0.86, Inés -2.20, Miguel +0.89, Teo -2.53 y Patricio -2.21 s.
+
+**Cómo se sacaron los tiempos.** La señal de mano en cuadro de S02 se confunde con los movimientos del perro, así que esta vez la referencia fue una **tira de la esquina del plato cada segundo** (en el iPad para Moka, que tapa el plato en el iPhone): se ve cuándo aparece el premio en el plato del banco y cuándo el plato baja. `t0` es cuando la mano sale después de poner el premio y `t_mano` cuando vuelve a entrar a bajar el plato; se afinaron con la señal de mano y, en los casos dudosos, con cuadros cada 0.25 s. Quien da el premio regresa el plato vacío y pone el premio unos segundos después; `t0` es el segundo momento. Como en S02, **la clase sale de la espera medida**, no de la tarjeta. La hoja `data/hojas/2026-11-26.csv` se reescribió con el orden real (la tarjeta `2026-11-26.md` conserva el orden sorteado).
+
+**Orden real** (A = anticipación, F = frustración, N = neutral; x = ensayo descartado):
+
+| Perro | Orden | A | F | N |
+|---|---|---|---|---|
+| Moka | A A F A F F A A F F N | 5 | 5 | al final |
+| Inés | N A A x A A F | 4 | 1 | al inicio |
+| Miguel | F F A A A F F N F | 3 | 5 | después del 7.º ensayo |
+| Teo | N A A F F A A F F | 4 | 4 | al inicio |
+| Patricio | N A x x F F A A A | 4 | 2 | al inicio |
+
+Esperas medias: 5.9 s en anticipación (de 3.8 a 6.8) y 16.4 s en frustración (de 14.4 a 18.1) (las ventanas se cortan en 5 y 15 s). **Tres ensayos con `valido = 0`:** Inés A3 y Patricio A2 (el plato bajó unos 2 s después de poner el premio; Patricio alcanzaba el plato en el banco) y Patricio A3 (Patricio fuera de cuadro del 102 al 122 s). El calentamiento no se distingue en el video. Otros problemas: el plato vacío queda a la vista durante el neutral (el protocolo pide taparlo), alguien mueve el iPhone del 35 al 43 s en el neutral de Patricio (esos cuadros se cortaron), y a Inés le tocó **una sola** frustración y Miguel tuvo 5 F y 3 A (al revés de la tarjeta).
+
+**Pipeline.** `registro_a_eventos.py`: 90 ventanas (84 válidas). `extraer_cuadros.py`: 2192 cuadros nuevos (5306 en total; los de S01 y S02 salieron idénticos). Recorte con `recortar_seguimiento.py`: **133 cajas iniciales** puestas por Claude sobre hojas con rejilla (una por ventana y una cada 20 cuadros en el neutral, o `null` si la cara no se ve) y `"perdida": 0.35`. Luego se revisaron los 1395 recortes en hojas por video y se marcaron **274 descartes** (pelo, nuca, la cara de espaldas o el seguimiento corrido al fondo). Quedan **1121 recortes de S03**; en una muestra al azar de 120, unos 116 muestran la cara. Se borraron 274 PNG que sobraban del primer recorte; los PNG coinciden con `recortes.csv` (2731).
+
+| S03 | A | F | N | Total |
+|---|---|---|---|---|
+| Moka | 41 | 82 | 64 | 187 |
+| Inés | 50 | **0** | 51 | 101 |
+| Miguel | 58 | 150 | 157 | 365 |
+| Teo | 34 | 90 | 185 | 309 |
+| Patricio | 48 | 38 | 73 | 159 |
+| **Total** | **231** | **360** | **530** | **1121** |
+
+**Inés y la frustración.** Su única frustración de S03 la pasó de perfil o con la cabeza abajo y no dejó ningún recorte (en S02 dejó 3). Con 0 + 3 + 0, el modelo prácticamente no ve frustración de Inés: hay que declararlo y, si hay S04, darle al menos 3 frustraciones con el plato más arriba.
+
+### ¿Alcanzan los datos para terminar?
+
+- **Volumen: sí.** 2731 recortes (la rúbrica pide 500), tres fechas, cinco perros y tres clases.
+- **Partición por defecto con 3 fechas: no sirve.** `hacer_particion.py` dejaría S01 de entrenamiento (554 recortes, **sin neutral**), S02 de validación y S03 de prueba: la red nunca vería la clase neutral al entrenar.
+- **Plan A (recomendado): grabar S04 el viernes 27.** S01 y S02 de entrenamiento (1610: 396 A, 886 F, 328 N), S03 de validación (1121) y S04 de prueba. Es la partición planeada desde el 23 y la más limpia. Calendario: grabar el 27, procesar esa noche o el 28 (unas 3 a 4 horas con este método), entrenar el 28 (menos de 20 minutos), reporte el 29, entrega el 30.
+- **Plan B (si no se puede grabar): con lo que hay.** S01 y S02 de entrenamiento y S03 partida **por perro** entre validación y prueba (por ejemplo Teo e Inés a validación, 410 recortes; Moka, Miguel y Patricio a prueba, 711). La prueba sigue siendo de otro día que el entrenamiento, pero validación y prueba comparten día y cuarto, y hay que agregar la opción a `hacer_particion.py`. Es defendible si se declara.
+- **Límites que pesan más que la cantidad:** kappa de 0.05 con el segundo etiquetador; desbalance (en entrenamiento hay el doble de F que de A); el orden no siguió la tarjeta en S02 ni en S03; Inés casi sin frustración.
+
+## 2026-11-26 (segundo etiquetador y validación de pipeline)
+
+**Decisión: la página nueva va después de entrenar.** Para no romper la rúbrica ni las instrucciones del profesor, nada de esto cambia el modelo entregado ni gasta la prueba:
+
+- **Página interactiva** servida por Python, con la cámara en vivo, el resultado (probabilidades, alerta de frustración, rechazo) y una sección con la información de las sesiones: fechas, perros, ensayos y recortes por clase, y las métricas de validación y de la prueba única. Predice con `comun/prediccion.py`, como la app actual.
+- **Recorte automático con un localizador propio**, entrenado desde cero con las cajas de `recortes.csv` (`x`, `y`, `lado`) **solo de las sesiones de entrenamiento**. Se mide la coincidencia (IoU) con las cajas de referencia y cuánto cambia la exactitud con recorte automático contra manual. El recorte manual se queda como respaldo.
+- **Video y premios automáticos**: no entran a la entrega; van como trabajo futuro en el reporte, con dos cautelas. El kappa de 0.05 sugiere que la red podría usar pistas del contexto (la mirada al plato) más que la emoción. Además, premiar al detectar frustración enseñaría esa conducta: lo sensato es premiar la calma y usar la frustración como aviso a la persona.
+
+**Segundo etiquetador completado.** 150 recortes etiquetados a ciegas por una persona externa.
+
+- Resultado: acuerdo 0.33 (33%), kappa de Cohen 0.05.
+- Kappa prácticamente nulo: el segundo etiquetador no coincidió casi con la etiqueta original más allá del azar.
+- Dificultad particular con frustración (22 de 86 correctamente identificadas) y anticipación (9 de 34).
+- Se declara en el reporte como límite del etiquetado.
+
+**Validación del pipeline con datos sintéticos.**
+
+- `hacer_particion.py` con datos reales (`data/processed`): confirma que no se puede particionar con solo 2 fechas. Salida: *"Solo hay 2 fechas; hacen falta al menos 3."* (bloqueador esperado).
+- `muestra_sintetica.py`: generó 1.080 recortes sintéticos en `data/sintetico`.
+- Notebook `01_moka_emociones.ipynb` ejecutado completo con `MOKA_DATOS=data/sintetico MOKA_EPOCAS=2 MOKA_LODO=0 MOKA_PRUEBA=1`. Todas las 29 celdas corrieron sin errores. Salida en `/tmp/moka_prueba.ipynb`. El `prueba_usada.json` preexistente (22/11) se cargó en lugar de reejecutar la prueba, como exige la regla de un solo uso.
+- Conclusión: el pipeline de punta a fondo funciona. Cuando haya 3 fechas reales, solo falta `hacer_particion.py` + notebook con `MOKA_PRUEBA=1`.
+
+**Git:** 3 archivos sin commitear (`gui_sesion_grabacion.html`, `gui_sesion_un_perro.html`, `reports/reporte/main.pdf`). Último commit `7ddd947` (S02 completa).
 
 ## 2026-11-24 (S02: revisión de los videos, tiempos, cuadros y `ood_04`)
 

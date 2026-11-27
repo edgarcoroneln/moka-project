@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión S03 Moka</title>
+<style>
+:root{
+  --fondo:#f5f2ea; --tarjeta:#ffffff; --texto:#22251f; --suave:#5d6157; --borde:#ddd6c6;
+  --verde:#2f6b3a; --verde-suave:#e6f0e3; --cafe:#86683a; --cafe-suave:#f3ecdf;
+  --rojo:#a8382f; --rojo-suave:#f8e6e2; --azul:#2f5a85; --azul-suave:#e3ecf5;
+  --toque:#1f4d29; --toque-texto:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fondo:#151713; --tarjeta:#1f221d; --texto:#e8e8e1; --suave:#a5a99d; --borde:#363a31;
+    --verde:#7fbf86; --verde-suave:#233026; --cafe:#cfae76; --cafe-suave:#2e2a21;
+    --rojo:#e58a80; --rojo-suave:#3a2522; --azul:#8fb4dc; --azul-suave:#1f2a36;
+    --toque:#2c5e35; --toque-texto:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  --fondo:#151713; --tarjeta:#1f221d; --texto:#e8e8e1; --suave:#a5a99d; --borde:#363a31;
+  --verde:#7fbf86; --verde-suave:#233026; --cafe:#cfae76; --cafe-suave:#2e2a21;
+  --rojo:#e58a80; --rojo-suave:#3a2522; --azul:#8fb4dc; --azul-suave:#1f2a36;
+  --toque:#2c5e35; --toque-texto:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.envoltura{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--suave)}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:16px 18px;margin-top:16px}
+h2{font-size:17px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+ol.cambios{margin:0;padding-left:20px}
+ol.cambios li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde) inset}
+.chip small{color:var(--suave)}
+.chip.listo small{color:var(--verde);font-weight:600}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.rejilla{grid-template-columns:minmax(0,1fr)}}
+.ahora{text-align:center;padding:22px 18px}
+.ahora .etapa{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+.ahora .titulo{font-size:30px;font-weight:700;margin:4px 0 2px}
+.ahora .detalle{color:var(--suave);min-height:24px}
+.reloj{font-variant-numeric:tabular-nums;font-size:88px;font-weight:700;line-height:1;margin:14px 0 6px}
+.barra{height:10px;border-radius:6px;background:var(--borde);overflow:hidden;margin:0 auto 10px;max-width:420px}
+.barra i{display:block;height:100%;width:0;background:var(--verde)}
+.aviso{min-height:28px;font-weight:600}
+.ahora.toque{background:var(--toque);color:var(--toque-texto);border-color:var(--toque)}
+.ahora.toque .etapa,.ahora.toque .detalle{color:var(--toque-texto);opacity:.85}
+.ahora.toque .barra i{background:var(--toque-texto)}
+.botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button.accion{font:inherit;font-weight:600;font-size:18px;border:none;border-radius:12px;padding:14px 22px;cursor:pointer;background:var(--verde);color:#fff}
+.ahora.toque button.accion{background:#fff;color:var(--toque)}
+button.sec{font:inherit;border:1px solid var(--borde);background:transparent;color:inherit;border-radius:12px;padding:12px 16px;cursor:pointer}
+.tecla{font-size:12px;color:var(--suave);margin-top:8px}
+.ahora.toque .tecla{color:var(--toque-texto);opacity:.75}
+ul.lista{list-style:none;margin:0;padding:0}
+ul.lista li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 6px;border-bottom:1px solid var(--borde);align-items:start}
+ul.lista li:last-child{border-bottom:none}
+ul.lista li.actual{background:var(--verde-suave);border-radius:8px}
+ul.lista li.hecho .nombre{color:var(--suave);text-decoration:line-through}
+.marca{width:24px;height:24px;border-radius:50%;border:2px solid var(--borde);display:grid;place-items:center;font-size:13px;cursor:pointer;background:transparent;color:inherit;padding:0}
+li.hecho .marca{background:var(--verde);border-color:var(--verde);color:#fff}
+.nombre{cursor:pointer}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
+.tag.A{background:var(--verde-suave);color:var(--verde)}
+.tag.F{background:var(--rojo-suave);color:var(--rojo)}
+.tag.N{background:var(--azul-suave);color:var(--azul)}
+.tag.P{background:var(--cafe-suave);color:var(--cafe)}
+.nota{width:100%;margin-top:6px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--borde);border-radius:8px;background:transparent;color:inherit}
+.revisar label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.revisar input{width:20px;height:20px;margin-top:2px;flex:none}
+.videos code,.final code{font-size:13px;background:var(--cafe-suave);padding:1px 6px;border-radius:5px}
+.alto{border-left:4px solid var(--rojo);background:var(--rojo-suave);padding:10px 14px;border-radius:8px;margin-top:12px;font-size:15px}
+.pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:8px;border:1px solid var(--borde);border-radius:8px;background:transparent;color:inherit}
+</style>
+</head>
+<body>
+<div class="envoltura">
+<header>
+  <h1>Sesión S03 · 2026-11-26</h1>
+  <p>Guía del ayudante. Sigue el orden de la hoja tal cual: la etiqueta sale del contexto provocado.</p>
+</header>
+
+<section class="tarjeta">
+  <details open>
+    <summary>Lo que cambia hoy respecto a S02</summary>
+    <ol class="cambios">
+      <li><b>Orden intercalado, sin cambios sobre la marcha.</b> Antes de cada ensayo dile a quien da el premio, en voz baja o enseñándole esta pantalla, qué sigue. El perro no debe oír una palabra que anuncie la clase.</li>
+      <li><b>Calentamiento grabado:</b> las cámaras arrancan antes del calentamiento.</li>
+      <li><b>Las dos cámaras no se tocan</b> desde la palmada hasta terminar el perro.</li>
+      <li><b>La mano sale del cuadro</b> después de poner el premio. Ese instante es t0: ahí inicias el reloj.</li>
+      <li><b>Neutral de 60 s completos</b>, con el plato tapado o fuera de la vista.</li>
+      <li><b>Premios de reserva fuera del cuadro.</b></li>
+      <li><b>Inés:</b> plato un poco más arriba y más cerca de la cámara, para que no espere con la cabeza abajo.</li>
+    </ol>
+  </details>
+</section>
+
+<div class="chips" id="chips" role="tablist" aria-label="Perro"></div>
+
+<div class="rejilla">
+  <div>
+    <section class="tarjeta ahora" id="ahora" aria-live="polite">
+      <div class="etapa" id="etapa"></div>
+      <div class="titulo" id="titulo"></div>
+      <div class="detalle" id="detalle"></div>
+      <div id="zonaReloj" hidden>
+        <div class="reloj" id="reloj">0.0</div>
+        <div class="barra"><i id="barra"></i></div>
+      </div>
+      <div class="aviso" id="aviso"></div>
+      <div class="botones" id="botones"></div>
+      <div class="tecla">Barra espaciadora = botón principal</div>
+    </section>
+
+    <section class="tarjeta revisar" id="revisar">
+      <h2>Antes de este perro</h2>
+      <div id="listaRevisar"></div>
+    </section>
+  </div>
+
+  <section class="tarjeta">
+    <h2 id="tituloLista">Orden</h2>
+    <ul class="lista" id="lista"></ul>
+    <div class="videos" id="videos" style="margin-top:12px;font-size:14px;color:var(--suave)"></div>
+  </section>
+</div>
+
+<section class="tarjeta">
+  <div class="alto"><b>Alto</b> si jadea fuerte con la lengua muy afuera, ronca, se aleja, jala la correa sin parar o gime de forma sostenida. Se baja el plato, come y se termina. Nunca se le regaña. Toda repetición termina con premio.</div>
+</section>
+
+<section class="tarjeta final">
+  <h2>Notas del día</h2>
+  <p style="margin:0 0 8px;color:var(--suave)">Lo que escribas en cada ensayo se junta aquí, para copiarlo a la columna <code>notas</code> de la hoja o pasármelo.</p>
+  <textarea id="resumen" readonly></textarea>
+  <div class="pie">
+    <button class="sec" id="copiar">Copiar notas</button>
+    <button class="sec" id="reiniciar">Reiniciar este perro</button>
+  </div>
+</section>
+
+<section class="tarjeta final">
+  <h2>Al terminar</h2>
+  <ol class="cambios">
+    <li>Pasa los videos a la Mac por AirDrop y renómbralos como aparecen en la lista de cada perro.</li>
+    <li>Cópialos a <code>data/raw/videos/</code>.</li>
+    <li>Avísame: saco los tiempos, sincronizo las cámaras y corro el recorte como con S02.</li>
+  </ol>
+</section>
+</div>
+
+<script>
+const PERROS = [{"perro": "Moka", "sesion": "S03_moka", "videos": ["Moka_Ipad_26 Nov.MOV", "Moka_Iphone_26 Nov.MOV"], "pasos": [{"bloque": "neutral", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 1}, {"bloque": "frustracion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 2}, {"bloque": "frustracion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 3}, {"bloque": "anticipacion", "ensayo": 4}, {"bloque": "anticipacion", "ensayo": 5}, {"bloque": "frustracion", "ensayo": 3}]}, {"perro": "Ines", "sesion": "S03_ines", "videos": ["Ines_Ipad_26 Nov.MOV", "Ines_Iphone_26 Nov.MOV"], "pasos": [{"bloque": "neutral", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 2}, {"bloque": "frustracion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 3}, {"bloque": "frustracion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 4}, {"bloque": "anticipacion", "ensayo": 5}, {"bloque": "frustracion", "ensayo": 3}]}, {"perro": "Miguel", "sesion": "S03_miguel", "videos": ["Miguel_Ipad_26 Nov.MOV", "Miguel_Iphone_26 Nov.MOV"], "pasos": [{"bloque": "neutral", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 1}, {"bloque": "frustracion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 3}, {"bloque": "frustracion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 4}, {"bloque": "anticipacion", "ensayo": 5}, {"bloque": "frustracion", "ensayo": 3}]}, {"perro": "Teo", "sesion": "S03_teo", "videos": ["Teo_Ipad_26 Nov.MOV", "Teo_Iphone_26 Nov.MOV"], "pasos": [{"bloque": "anticipacion", "ensayo": 1}, {"bloque": "frustracion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 2}, {"bloque": "frustracion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 3}, {"bloque": "anticipacion", "ensayo": 4}, {"bloque": "anticipacion", "ensayo": 5}, {"bloque": "frustracion", "ensayo": 3}, {"bloque": "neutral", "ensayo": 1}]}, {"perro": "Patricio", "sesion": "S03_patricio", "videos": ["Patricio_Ipad_26 Nov.MOV", "Patricio_Iphone_26 Nov.MOV"], "pasos": [{"bloque": "neutral", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 2}, {"bloque": "frustracion", "ensayo": 1}, {"bloque": "anticipacion", "ensayo": 3}, {"bloque": "frustracion", "ensayo": 2}, {"bloque": "anticipacion", "ensayo": 4}, {"bloque": "anticipacion", "ensayo": 5}, {"bloque": "frustracion", "ensayo": 3}]}];
+const FECHA = "2026-11-26";
+const DURA = {anticipacion:5, frustracion:15, neutral:60, calentamiento:5};
+const PAUSA = 15;
+const CLAVE = "moka-guia-" + FECHA;
+const REVISAR = [
+  "Otros perros fuera del cuarto",
+  "Arnés (nunca collar) y correa corta atada atrás",
+  "Plato en el banco, a la altura de los ojos y a la vista de las dos cámaras",
+  "Video HDR apagado y exposición fijada con el dedo sobre su cara, en las dos",
+  "Premios de reserva fuera del cuadro y paño para tapar el plato en el neutral",
+  "Quien da el premio detrás del cartón; nadie más en cuadro",
+];
+
+function pasosDe(p){
+  const s = [{tipo:"camaras"}, {tipo:"palmada"}];
+  for (let i = 1; i <= 3; i++) s.push({tipo:"calentamiento", ensayo:i});
+  p.pasos.forEach(x => s.push({tipo:x.bloque, ensayo:x.ensayo}));
+  s.push({tipo:"detener"});
+  return s;
+}
+const NOMBRE = {anticipacion:"Anticipación", frustracion:"Frustración", neutral:"Neutral", calentamiento:"Calentamiento"};
+const TAG = {anticipacion:"A", frustracion:"F", neutral:"N", calentamiento:"P"};
+
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { estado = {}; }
+function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+function de(s){ return estado[s] ||= {i:0, hechos:{}, notas:{}, revisar:{}}; }
+
+let actual = (estado._perro && PERROS.find(p => p.sesion === estado._perro)) ? estado._perro : PERROS[0].sesion;
+let reloj = null;   // {inicio, meta, modo:"ensayo"|"pausa"}
+let raf = null;
+let candado = null;
+
+function perro(){ return PERROS.find(p => p.sesion === actual); }
+
+function etiqueta(paso){
+  if (paso.tipo === "camaras") return "Arranca las dos cámaras";
+  if (paso.tipo === "palmada") return "Palmada frente a las dos cámaras";
+  if (paso.tipo === "detener") return "Detén las dos cámaras";
+  return `${NOMBRE[paso.tipo]} ${paso.ensayo}`;
+}
+function detalleDe(paso){
+  switch (paso.tipo){
+    case "camaras": return "iPhone e iPad grabando antes de todo, también del calentamiento.";
+    case "palmada": return "Una palmada fuerte: con ella se sincroniza el audio de las dos cámaras.";
+    case "calentamiento": return "Espera de 5 s: el plato baja a los 5 s.";
+    case "anticipacion": return "El plato baja a los 5 s.";
+    case "frustracion": return "El plato se queda arriba y baja a los 15 s.";
+    case "neutral": return "Plato tapado o fuera de la vista. 60 s sin hablarle ni mirarlo.";
+    case "detener": return "Cuando el perro termine de comer el último premio.";
+  }
+}
+function conReloj(paso){ return paso.tipo in DURA; }
+
+function vibrar(ms){ try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+async function despierto(){
+  try { if ("wakeLock" in navigator && !candado) candado = await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+
+function render(){
+  const p = perro(), st = de(p.sesion), pasos = pasosDe(p);
+  // Perros
+  const chips = document.getElementById("chips"); chips.innerHTML = "";
+  PERROS.forEach(x => {
+    const sx = de(x.sesion), ps = pasosDe(x), n = Object.keys(sx.hechos).length;
+    const b = document.createElement("button");
+    b.className = "chip" + (n === ps.length ? " listo" : "");
+    b.setAttribute("role","tab"); b.setAttribute("aria-pressed", x.sesion === actual);
+    b.innerHTML = `<span>${x.perro}</span><small>${n === ps.length ? "listo" : n + "/" + ps.length}</small>`;
+    b.onclick = () => { if (reloj && reloj.modo === "ensayo") return; parar(); actual = x.sesion; estado._perro = actual; guardar(); render(); };
+    chips.appendChild(b);
+  });
+  // Lista
+  document.getElementById("tituloLista").textContent = `Orden de ${p.perro} (${p.sesion})`;
+  const ul = document.getElementById("lista"); ul.innerHTML = "";
+  pasos.forEach((paso, k) => {
+    const li = document.createElement("li");
+    li.className = (st.hechos[k] ? "hecho " : "") + (k === st.i ? "actual" : "");
+    const tag = TAG[paso.tipo] ? `<span class="tag ${TAG[paso.tipo]}">${TAG[paso.tipo]}</span>` : "";
+    const dur = DURA[paso.tipo] ? ` <small style="color:var(--suave)">${DURA[paso.tipo]} s</small>` : "";
+    li.innerHTML = `<button class="marca" aria-label="marcar">${st.hechos[k] ? "✓" : ""}</button>
+      <div><div class="nombre">${tag}${etiqueta(paso)}${dur}</div></div>`;
+    li.querySelector(".marca").onclick = () => { if (st.hechos[k]) delete st.hechos[k]; else st.hechos[k] = true; guardar(); render(); };
+    li.querySelector(".nombre").onclick = () => { if (reloj && reloj.modo === "ensayo") return; parar(); st.i = k; guardar(); render(); };
+    if (conReloj(paso) && (st.hechos[k] || k === st.i || st.notas[k])) {
+      const inp = document.createElement("input");
+      inp.className = "nota"; inp.placeholder = "nota (se volteó, entró la mano, ruido...)";
+      inp.value = st.notas[k] || "";
+      inp.oninput = () => { if (inp.value.trim()) st.notas[k] = inp.value; else delete st.notas[k]; guardar(); resumen(); };
+      inp.onkeydown = e => e.stopPropagation();
+      li.children[1].appendChild(inp);
+    }
+    ul.appendChild(li);
+  });
+  document.getElementById("videos").innerHTML = "Videos: " + p.videos.map(v => `<code>${v}</code>`).join(" ");
+  // Revisión previa
+  const lr = document.getElementById("listaRevisar"); lr.innerHTML = "";
+  REVISAR.forEach((t, k) => {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox" ${st.revisar[k] ? "checked" : ""}><span>${t}${p.perro === "Ines" && k === 2 ? " (<b>Inés: más arriba y más cerca</b>)" : ""}</span>`;
+    l.querySelector("input").onchange = e => { st.revisar[k] = e.target.checked; guardar(); };
+    lr.appendChild(l);
+  });
+  pintarAhora();
+  resumen();
+}
+
+function pintarAhora(){
+  const p = perro(), st = de(p.sesion), pasos = pasosDe(p);
+  const caja = document.getElementById("ahora"), bot = document.getElementById("botones");
+  caja.classList.remove("toque"); bot.innerHTML = "";
+  document.getElementById("aviso").textContent = "";
+  const zona = document.getElementById("zonaReloj");
+  if (st.i >= pasos.length){
+    document.getElementById("etapa").textContent = p.perro;
+    document.getElementById("titulo").textContent = "Perro terminado";
+    const sig = PERROS.find(x => Object.keys(de(x.sesion).hechos).length < pasosDe(x).length);
+    document.getElementById("detalle").textContent = sig ? `Siguiente: ${sig.perro}. Saca a ${p.perro} y prepara el montaje.` : "Terminaron los cinco. Pasa los videos a la Mac.";
+    zona.hidden = true;
+    if (sig) boton("Ir con " + sig.perro, () => { actual = sig.sesion; estado._perro = actual; guardar(); render(); });
+    return;
+  }
+  const paso = pasos[st.i];
+  const ensayosPremio = pasos.filter(x => x.tipo === "anticipacion" || x.tipo === "frustracion" || x.tipo === "neutral");
+  const nEns = ensayosPremio.indexOf(paso);
+  document.getElementById("etapa").textContent = `${p.perro} · ` + (nEns >= 0 ? `ensayo ${nEns + 1} de ${ensayosPremio.length}` : paso.tipo === "calentamiento" ? "calentamiento" : "preparación");
+  document.getElementById("titulo").textContent = etiqueta(paso);
+  document.getElementById("detalle").textContent = detalleDe(paso);
+  if (reloj && reloj.modo === "pausa"){
+    zona.hidden = false;
+    document.getElementById("aviso").textContent = "Pausa: retira el plato vacío y regrésalo al banco";
+    boton("Empezar ya", () => { parar(); pintarAhora(); });
+    tic(); return;
+  }
+  if (!conReloj(paso)){
+    zona.hidden = true;
+    boton("Hecho", () => avanzar(false));
+    return;
+  }
+  zona.hidden = false;
+  if (!reloj){
+    document.getElementById("reloj").textContent = "0.0";
+    document.getElementById("barra").style.width = "0";
+    document.getElementById("aviso").textContent = paso.tipo === "neutral" ? "Inicia cuando el plato esté tapado y nadie se mueva" : "Inicia cuando la mano salga del cuadro (t0)";
+    boton(paso.tipo === "neutral" ? "Inicia el minuto" : "t0: la mano salió", () => iniciar(DURA[paso.tipo]));
+  } else {
+    boton(paso.tipo === "neutral" ? "Terminó el minuto" : "Comió, siguiente", () => avanzar(true));
+    const cancelar = document.createElement("button"); cancelar.className = "sec"; cancelar.textContent = "Cancelar";
+    cancelar.onclick = () => { parar(); pintarAhora(); }; bot.appendChild(cancelar);
+    tic();
+  }
+}
+
+function boton(texto, fn){
+  const b = document.createElement("button"); b.className = "accion"; b.textContent = texto; b.onclick = fn;
+  document.getElementById("botones").appendChild(b);
+}
+
+function iniciar(meta){ despierto(); reloj = {inicio: performance.now(), meta, modo:"ensayo", avisado:false, medio:false}; pintarAhora(); }
+function parar(){ reloj = null; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+function avanzar(conPausa){
+  const p = perro(), st = de(p.sesion), pasos = pasosDe(p);
+  const paso = pasos[st.i];
+  st.hechos[st.i] = true;
+  st.i = Math.min(st.i + 1, pasos.length);
+  while (st.i < pasos.length && st.hechos[st.i]) st.i++;
+  guardar(); parar();
+  const sigue = pasos[st.i];
+  if (conPausa && paso.tipo !== "neutral" && sigue && conReloj(sigue)) reloj = {inicio: performance.now(), meta: PAUSA, modo:"pausa"};
+  render();
+}
+
+function tic(){
+  if (!reloj) return;
+  const t = (performance.now() - reloj.inicio) / 1000;
+  const caja = document.getElementById("ahora");
+  const paso = pasosDe(perro())[de(actual).i];
+  if (reloj.modo === "pausa"){
+    const resta = Math.max(0, reloj.meta - t);
+    document.getElementById("reloj").textContent = resta.toFixed(0);
+    document.getElementById("barra").style.width = (100 * Math.min(1, t / reloj.meta)) + "%";
+    if (resta <= 0){ parar(); pintarAhora(); return; }
+  } else {
+    document.getElementById("reloj").textContent = t.toFixed(1);
+    document.getElementById("barra").style.width = (100 * Math.min(1, t / reloj.meta)) + "%";
+    const aviso = document.getElementById("aviso");
+    if (paso.tipo === "frustracion" && t >= 5 && t < reloj.meta){
+      aviso.textContent = "No bajes el plato: sigue arriba hasta los 15 s";
+      if (!reloj.medio){ reloj.medio = true; }
+    } else if (t < reloj.meta && paso.tipo !== "neutral"){
+      aviso.textContent = "Silencio. No mires al perro.";
+    } else if (t < reloj.meta){
+      aviso.textContent = "Silencio. Nadie se mueve.";
+    }
+    if (t >= reloj.meta){
+      caja.classList.add("toque");
+      aviso.textContent = paso.tipo === "neutral" ? "Fin del minuto neutral" : "TOQUE EN EL HOMBRO: baja el plato";
+      if (!reloj.avisado){ reloj.avisado = true; vibrar([200,100,200]); }
+    }
+  }
+  raf = requestAnimationFrame(tic);
+}
+
+function resumen(){
+  const lineas = [];
+  PERROS.forEach(p => {
+    const st = de(p.sesion), pasos = pasosDe(p);
+    Object.keys(st.notas).sort((a,b) => a - b).forEach(k => lineas.push(`${p.sesion} ${etiqueta(pasos[k])}: ${st.notas[k]}`));
+  });
+  document.getElementById("resumen").value = lineas.join("\n") || "Sin notas todavía.";
+}
+
+document.getElementById("copiar").onclick = async () => {
+  const t = document.getElementById("resumen").value;
+  try { await navigator.clipboard.writeText(t); } catch (e) { document.getElementById("resumen").select(); }
+};
+document.getElementById("reiniciar").onclick = () => {
+  if (!confirm(`¿Reiniciar el avance de ${perro().perro}? Las notas se conservan.`)) return;
+  parar(); const st = de(actual); st.i = 0; st.hechos = {}; guardar(); render();
+};
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){
+    e.preventDefault(); const b = document.querySelector("#botones .accion"); if (b) b.click();
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { candado = null; if (reloj) despierto(); } });
+render();
+</script>
+</body>
+</html>

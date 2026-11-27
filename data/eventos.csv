@@ -155,3 +155,93 @@ S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,4,126.31
 S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,4,128.3,136.4,1,espera medida 13.1 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
 S01_patricio,2026-11-23,Patricio,Patricio_Iphone_23 Nov.MOV,frustracion,5,155.01,164.81,1,espera medida 14.8 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad
 S01_patricio,2026-11-23,Patricio,Patricio_Ipad_23 Nov.MOV,frustracion,5,157.0,166.8,1,espera medida 14.8 s; t0 = el plato se acomoda en el banco; tiempos medidos con iPad; iPad = iPhone +1.99 s (sincronizado por audio)
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,anticipacion,1,17.4,22.4,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,anticipacion,1,18.26,23.26,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,anticipacion,2,37.2,42.2,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,anticipacion,2,38.06,43.06,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,frustracion,1,59.4,69.4,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,frustracion,1,60.26,70.26,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,anticipacion,3,84.0,89.0,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,anticipacion,3,84.86,89.86,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,frustracion,2,106.2,116.2,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,frustracion,2,107.06,117.06,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,frustracion,3,136.2,146.2,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,frustracion,3,137.06,147.06,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,anticipacion,4,161.0,166.0,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,anticipacion,4,161.86,166.86,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,anticipacion,5,180.8,185.8,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,anticipacion,5,181.66,186.66,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,frustracion,4,204.4,214.4,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,frustracion,4,205.26,215.26,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,frustracion,5,234.8,244.8,1,
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,frustracion,5,235.66,245.66,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_moka,2026-11-26,Moka,Moka_Iphone_26 Nov.MOV,neutral,1,252.0,311.0,1,neutral al final; el plato vacío queda a la vista en el banco
+S03_moka,2026-11-26,Moka,Moka_Ipad_26 Nov.MOV,neutral,1,252.86,311.86,1,"tiempos copiados de Moka_Iphone_26 Nov.MOV (Moka_Ipad_26 Nov.MOV = Moka_Iphone_26 Nov.MOV +0.86 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,neutral,1,8.0,68.0,1,neutral al inicio; Inés camina fuera del tapete desde los 38 s
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,neutral,1,5.8,65.8,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,anticipacion,1,73.3,78.3,1,
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,anticipacion,1,71.1,76.1,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,anticipacion,2,103.1,106.9,1,espera corta (3.8 s)
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,anticipacion,2,100.9,104.7,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,anticipacion,3,121.3,123.0,0,el plato bajó a los 2 s de poner el premio
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,anticipacion,3,119.1,120.8,0,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,anticipacion,4,140.5,145.5,1,
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,anticipacion,4,138.3,143.3,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,anticipacion,5,161.3,165.9,1,
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,anticipacion,5,159.1,163.7,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_ines,2026-11-26,Ines,Ines_Iphone_26 Nov.MOV,frustracion,1,188.0,198.0,1,la mano pone el premio desde el borde superior
+S03_ines,2026-11-26,Ines,Ines_Ipad_26 Nov.MOV,frustracion,1,185.8,195.8,1,"tiempos copiados de Ines_Iphone_26 Nov.MOV (Ines_Ipad_26 Nov.MOV = Ines_Iphone_26 Nov.MOV -2.20 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,frustracion,1,9.2,19.2,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,frustracion,1,10.09,20.09,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,frustracion,2,37.8,47.8,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,frustracion,2,38.69,48.69,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,anticipacion,1,64.1,69.1,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,anticipacion,1,64.99,69.99,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,anticipacion,2,83.9,88.9,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,anticipacion,2,84.79,89.79,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,anticipacion,3,102.5,107.5,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,anticipacion,3,103.39,108.39,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,frustracion,3,128.1,138.1,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,frustracion,3,128.99,138.99,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,frustracion,4,158.4,168.4,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,frustracion,4,159.29,169.29,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,neutral,1,177.0,237.0,1,neutral después del séptimo ensayo; el plato vacío queda a la vista
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,neutral,1,177.89,237.89,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_miguel,2026-11-26,Miguel,Miguel_Iphone_26 Nov.MOV,frustracion,5,248.9,258.9,1,
+S03_miguel,2026-11-26,Miguel,Miguel_Ipad_26 Nov.MOV,frustracion,5,249.79,259.79,1,"tiempos copiados de Miguel_Iphone_26 Nov.MOV (Miguel_Ipad_26 Nov.MOV = Miguel_Iphone_26 Nov.MOV +0.89 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,neutral,1,5.0,65.0,1,neutral al inicio; el plato vacío queda a la vista
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,neutral,1,2.47,62.47,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,anticipacion,1,69.7,74.7,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,anticipacion,1,67.17,72.17,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,anticipacion,2,89.9,94.9,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,anticipacion,2,87.37,92.37,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,frustracion,1,112.9,122.9,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,frustracion,1,110.37,120.37,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,frustracion,2,142.4,152.4,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,frustracion,2,139.87,149.87,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,anticipacion,3,171.0,176.0,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,anticipacion,3,168.47,173.47,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,anticipacion,4,191.1,196.1,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,anticipacion,4,188.57,193.57,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,frustracion,3,214.3,224.3,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,frustracion,3,211.77,221.77,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_teo,2026-11-26,Teo,Teo_Iphone_26 Nov.MOV,frustracion,4,243.7,253.7,1,
+S03_teo,2026-11-26,Teo,Teo_Ipad_26 Nov.MOV,frustracion,4,241.17,251.17,1,"tiempos copiados de Teo_Iphone_26 Nov.MOV (Teo_Ipad_26 Nov.MOV = Teo_Iphone_26 Nov.MOV -2.53 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,neutral,1,3.0,63.0,1,neutral al inicio; alguien mueve el iPhone del 35 al 43 s
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,neutral,1,0.79,60.79,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,1,66.9,71.9,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,1,64.69,69.69,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,2,88.7,91.0,0,el plato bajó a los 2 s; Patricio alcanzaba el plato en el banco
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,2,86.49,88.79,0,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,3,109.4,112.4,0,Patricio fuera de cuadro del 102 al 122 s
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,3,107.19,110.19,0,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,frustracion,1,138.4,147.8,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,frustracion,1,136.19,145.59,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,frustracion,2,167.9,177.7,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,frustracion,2,165.69,175.49,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,4,192.1,197.1,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,4,189.89,194.89,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,5,212.1,217.1,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,5,209.89,214.89,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"
+S03_patricio,2026-11-26,Patricio,Patricio_Iphone_26 Nov.MOV,anticipacion,6,231.6,236.6,1,
+S03_patricio,2026-11-26,Patricio,Patricio_Ipad_26 Nov.MOV,anticipacion,6,229.39,234.39,1,"tiempos copiados de Patricio_Iphone_26 Nov.MOV (Patricio_Ipad_26 Nov.MOV = Patricio_Iphone_26 Nov.MOV -2.21 s, por audio)"

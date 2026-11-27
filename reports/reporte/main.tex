@@ -29,7 +29,11 @@ El protocolo está en \texttt{docs/protocolo.md} y se resume en la bitácora (\t
 
 Cada cuadro se etiqueta con la emoción del contexto que lo generó. La partición es temporal por sesión, nunca por cuadro: los cuadros de un mismo video son casi idénticos, así que no pueden ir a la vez en entrenamiento y prueba. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
 
-La sección de etiquetado y el kappa del segundo etiquetador se completan cuando existan datos reales (\texttt{data/eventos.csv} aún está vacío: ninguna sesión S grabada todavía).
+Los datos reales provienen de dos sesiones grabadas (S01 el 23 de noviembre y S02 el 24 de noviembre), con dos cámaras (iPhone e iPad) por perro. En total se obtuvieron 1610 recortes de cara útiles: 396 de anticipación positiva, 886 de frustración y 328 de estado neutral. La partición es temporal por sesión, nunca por cuadro: los cuadros de un mismo video son casi idénticos, así que no pueden ir a la vez en entrenamiento y prueba. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
+
+El recorte de la cara se hizo con cajas puestas a mano al inicio de cada ventana y seguimiento por correlación de plantillas entre ellas (sin aprendizaje), seguido de revisión visual. En el reporte se declara que las cajas de referencia las puso un modelo de lenguaje con visión (Claude), no una persona. Se aplicó también una regla automática de "cara perdida" basada en la distancia de Bhattacharyya del histograma de color (umbral 0.35 en S02).
+
+El segundo etiquetador, sin conocer el contexto, clasificó 150 recortes al azar. El acuerdo fue del 33\% y el kappa de Cohen de 0.05, indicando una concordancia prácticamente nula por encima del azar. Esto se declara como una limitación del etiquetado en el PDF.
 
 \section{Decisiones y alternativas descartadas}
 

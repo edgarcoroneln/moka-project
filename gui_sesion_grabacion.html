@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de grabación – Moka (Práctica 1 IA)</title>
+<style>
+  :root{
+    --fondo:#f7f5f0;
+    --tarjeta:#ffffff;
+    --primario:#2c5f2d;
+    --secundario:#8a6d3b;
+    --alerta:#a33333;
+    --ok:#2e7d32;
+    --texto:#222222;
+    --suave:#555555;
+    --borde:#d9d2c4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.55;
+    margin:0;
+    padding:24px;
+  }
+  .contenedor{max-width:900px;margin:0 auto;background:var(--tarjeta);border-radius:16px;padding:32px;box-shadow:0 8px 30px rgba(0,0,0,0.06);}
+  h1{font-size:26px;margin:0 0 8px;color:var(--primario);border-bottom:4px solid var(--borde);padding-bottom:12px;}
+  h2{font-size:20px;margin:30px 0 12px;color:var(--primario);}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--secundario);}
+  p{margin:0 0 10px;}
+  ul,ol{margin:6px 0 14px;padding-left:22px;}
+  li{margin-bottom:6px;}
+  .etiqueta{
+    display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.4px;margin-right:6px;
+  }
+  .t{background:#eef4ee;color:var(--primario);border:1px solid var(--primario);}
+  .f{background:#fbeeeb;color:var(--alerta);border:1px solid var(--alerta);}
+  .n{background:#f4f0ea;color:var(--secundario);border:1px solid var(--secundario);}
+  .c{background:#eef3f9;color:#1f5c99;border:1px solid #1f5c99;}
+  .tarjeta{
+    border:1px solid var(--borde);border-radius:12px;padding:16px 20px;margin:16px 0;background:#fff;
+  }
+  .paso{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:10px 14px;border-radius:10px;background:#faf9f6;border:1px solid #efeae0;}
+  .num{
+    flex:0 0 26px;height:26px;border-radius:50%;background:var(--primario);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  }
+  .texto-paso{flex:1;}
+  .hora{font-weight:700;color:var(--secundario);font-family:monospace;margin-right:6px;}
+  .check{color:var(--ok);margin-right:8px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+  th,td{border:1px solid var(--borde);padding:8px 10px;text-align:left;}
+  th{background:#f0ebe0;color:var(--primario);}
+  .alert-box{border-left:4px solid var(--alerta);background:#fbeeeb;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;}
+  .ok-box{border-left:4px solid var(--ok);background:#eef4ee;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0;}
+  .caja{border:1px solid var(--borde);border-radius:10px;padding:14px 16px;background:#fff;}
+  .caja h4{margin:0 0 8px;font-size:14px;color:var(--primario);text-transform:uppercase;letter-spacing:.5px;}
+  .caja p{font-size:13px;color:var(--suave);margin:0;}
+  .nota{font-size:13px;color:var(--suave);font-style:italic;}
+  .pie{margin-top:34px;padding-top:20px;border-top:1px solid var(--borde);font-size:13px;color:var(--suave);}
+  .imprimir{margin-top:24px;}
+  button.imprimir{
+    background:var(--primario);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;
+  }
+  button.imprimir:hover{opacity:.9;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .contenedor{box-shadow:none;border:none;}
+    .imprimir{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+<h1>Guía de grabación – sesión completa con mis perros</h1>
+<p class="nota">Proyecto <b>Moka</b> – Práctica 1 de Inteligencia Artificial (ITI5513). Basado en <code>docs/protocolo.md</code> y la hoja de sesión <code>data/hojas/2026-11-24.md</code>. Imprime esta página o ábrela en el celular mientras grabas.</p>
+
+<h2>0. Antes de empezar (checklist previo)</h2>
+<div class="grid">
+  <div class="caja">
+    <h4>Equipo</h4>
+    <p>• iPhone en horizontal, fijo en trípé o apoyado en caja/libros (nunca en la mano).<br>• iPad como segunda cámara (ángulo distinto).<br>• Plato pequeño sobre banco/caja junto al trípé.<br>• Tapete, arnés (nunca collar) y correa corta atada a punto fijo.<br>• Premios de alto valor (trozos de media lenteja).</p>
+  </div>
+  <div class="caja">
+    <h4>Cámara</h4>
+    <p>• Vídeo <b>HDR apagado</b> (Ajustes > Cámara > Grabar vídeo).<br>• 1080p a 30 o 60 fps.<br>• Dedo sobre la cara del perro para fijar exposición y enfoque (AE/AF bloqueado).<br>• Luz de día pareja, sin contraluz, cuarto fresco.<br>• Lente y plato a la altura de los ojos del perro (~25-30 cm).</p>
+  </div>
+  <div class="caja">
+    <h4>Personas</h4>
+    <p>• <b>Quien da el premio:</b> detrás de un cartón junto al celular, en silencio, sin mirar al perro.<br>• <b>Ayudante:</b> detrás de quien da el premio, fuera de la vista del perro. Graba, da la palmada, lleva el cronómetro sin sonido y avisa con un toque en el hombro a los 5 s o 15 s.</p>
+  </div>
+  <div class="caja">
+    <h4>Perro</h4>
+    <p>• Pelo de la cara arreglado (moño si lo usa), igual que en sesiones anteriores.<br>• Otros perros fuera del cuarto.<br>• No más de 2 sesiones al día por perro.<br>• Reducir un poco su comida normal ese día.</p>
+  </div>
+</div>
+
+<h2>1. Montaje del escenario (hacer antes de cada perro)</h2>
+<ol>
+  <li>Coloca el tapete y sujeta al perro con arnés + correa corta atada al punto fijo detrás de él.</li>
+  <li>Marca con cinta el punto del piso donde bajas el plato: 5 a 10 cm antes de donde llega su hocico.</li>
+  <li>Coloca el banco/caja con el plato a 30-40 cm fuera de su alcance, junto al trípé, en una esquina del cuadro.</li>
+  <li>Coloca el iPhone horizontal a la altura de la cabeza del perro, a 1 o 1,5 m, fijo. El perro no debe verte a ti.</li>
+  <li>Coloca el iPad desde otro ángulo (distinto al iPhone) para tener variedad de pose.</li>
+  <li>Bloquea exposición y enfoque sobre la cara del perro. Apaga Video HDR.</li>
+</ol>
+
+<h2>2. Roles durante la sesión</h2>
+<table>
+  <tr><th>Rol</th><th>Qué hace</th><th>Dónde está</th></tr>
+  <tr><td>Quien da el premio</td><td>Pone el premio en el plato (t0), baja el plato cuando el ayudante avisa, lo retira y lo regresa al banco. Nunca mira el reloj ni al perro.</td><td>Detrás de un cartón junto al celular</td></tr>
+  <tr><td>Ayudante</td><td>Inicia grabación, da palmada, cronometra en silencio, avisa con toque en hombro a los 5 s (anticipación) o 15 s (frustración), sigue el orden de la hoja, anota t0 y t_mano.</td><td>Detrás de quien da el premio, fuera de la vista del perro</td></tr>
+</table>
+
+<h2>3. Cronograma de la sesión completa (por perro)</h2>
+<p class="nota">Una sesión dura unos 5 minutos por perro (más el preentrenamiento si es sesión piloto). Las sesiones S solo llevan un calentamiento de 3 esperas de 5 s.</p>
+
+<div class="paso"><div class="num">1</div><div class="texto-paso"><span class="hora">Antes del video</span> Coloca al perro en el tapete, arnés y correa, plato en el banco fuera de su alcance. Otros perros fuera del cuarto.</div></div>
+<div class="paso"><div class="num">2</div><div class="texto-paso"><span class="hora">Arranque</span> Arranca <b>las dos cámaras</b> antes de la palmada. No las detengas hasta terminar el perro.</div></div>
+<div class="paso"><div class="num">3</div><div class="texto-paso"><span class="hora">Palmada</span> Dale una palmada fuerte frente a las dos cámaras. Esa es la marca de tiempo para sincronizar el audio después.</div></div>
+<div class="paso"><div class="num">4</div><div class="texto-paso"><span class="hora">Calentamiento</span> (solo sesiones S) 3 esperas de 5 s con el plato, para entrar en contexto.</div></div>
+<div class="paso"><div class="num">5</div><div class="texto-paso"><span class="hora">Bloques de premio</span> Sigue el orden sorteado de la hoja: 5 anticipación (A) y 3 frustración (F), empezando con A y sin dos F seguidas. El neutral (N) va al inicio o al final según el sorteo de ese perro.</div></div>
+<div class="paso"><div class="num">6</div><div class="texto-paso"><span class="hora">Entre ensayos</span> Pausa de ~15 s. Retira el plato vacío y vuelve a colocarlo en el banco.</div></div>
+<div class="paso"><div class="num">7</div><div class="texto-paso"><span class="hora">Al terminar</span> Detén las dos cámaras. Pasa los videos a la Mac (AirDrop), renómbralos como dice la columna <code>video</code> de la hoja y cópialos a <code>data/raw/videos/</code>.</div></div>
+
+<h2>4. Secuencia segundo a segundo de un ensayo individual</h2>
+<p class="nota">En los primeros 5 s, anticipación y frustración son idénticas para el perro: espera el premio. La frustración empieza cuando el premio no llega en el momento esperado.</p>
+
+<h3>Ensayo de Anticipación (plato baja a los 5 s)</h3>
+<table>
+  <tr><th>Tiempo</th><th>Acción</th><th>Quién lo hace</th></tr>
+  <tr><td><b>t0 = 0 s</b></td><td>La mano pone un premio en el plato y sale de cuadro. Ese instante es <b>t0</b>.</td><td>Quien da el premio</td></tr>
+  <tr><td>0 – 5 s</td><td>El perro espera mirando el plato. Silencio total.</td><td>Ambos</td></tr>
+  <tr><td><b>5 s</b></td><td>El ayudante da toque en el hombro. La mano entra, toma el plato y lo pone en el piso frente al perro.</td><td>Ayudante → quien da el premio</td></tr>
+  <tr><td>5 – ~7 s</td><td>El perro come.</td><td>Perro</td></tr>
+  <tr><td>~15 s de pausa</td><td>Retira el plato vacío y devuélvelo al banco.</td><td>Quien da el premio</td></tr>
+</table>
+
+<h3>Ensayo de Frustración (plato arriba hasta los 15 s)</h3>
+<table>
+  <tr><th>Tiempo</th><th>Acción</th><th>Quién lo hace</th></tr>
+  <tr><td><b>t0 = 0 s</b></td><td>La mano pone un premio en el plato y sale de cuadro.</td><td>Quien da el premio</td></tr>
+  <tr><td>0 – 5 s</td><td>El perro espera mirando el plato. Silencio total.</td><td>Ambos</td></tr>
+  <tr><td>5 s</td><td><b>El plato se queda arriba.</b> No baja nada. El perro empieza a frustrarse.</td><td>—</td></tr>
+  <tr><td>5 – 15 s</td><td>Espera de frustración (10 s). Silencio total, sin mirar al perro.</td><td>Ambos</td></tr>
+  <tr><td><b>15 s</b></td><td>El ayudante da toque en el hombro. La mano baja el plato y el perro come.</td><td>Ayudante → quien da el premio</td></tr>
+  <tr><td>~15 s de pausa</td><td>Retira el plato vacío y devuélvelo al banco.</td><td>Quien da el premio</td></tr>
+</table>
+
+<div class="alert-box">
+  <strong>Bienestar animal (señal de alto):</strong> detén la sesión si el perro jadea fuerte con la lengua muy afuera, ronca o respira ruidosamente, se aleja, jala la correa sin parar o gime de forma sostenida. Nunca lo regañes. Si se desespera, baja el plato, dale el premio y sigue con una espera más corta. La frustración dura como máximo 10 s y <b>cada ensayo termina con el premio</b>.
+</div>
+
+<h3>Ensayo Neutral (60 s, plato fuera de la vista)</h3>
+<table>
+  <tr><th>Tiempo</th><th>Acción</th></tr>
+  <tr><td>t0 = 0 s</td><td>El perro descansa en su lugar. Nadie le habla. El plato <b>no está a la vista</b>.</td></tr>
+  <tr><td>0 – 60 s</td><td>Descanso completo de 60 segundos.</td></tr>
+  <tr><td>Fin</td><td>Pasa al siguiente bloque de la hoja.</td></tr>
+</table>
+
+<h2>5. Qué llenar en la hoja de sesión</h2>
+<p>En <code>data/hojas/2026-11-24.csv</code>, una fila por ensayo y por cámara. Llena los tiempos de <b>una sola cámara</b> (la que ve mejor el plato levantado para <code>t0</code>); la otra se llena con <code>sincronizar.py</code> por el audio.</p>
+<table>
+  <tr><th>Columna</th><th>Qué poner</th></tr>
+  <tr><td><code>t0</code></td><td>Segundo del video en que la mano pone el premio y sale de cuadro (en el neutral, es el inicio del minuto de descanso). Formato: segundos (ej. <code>83.4</code>) o minutos:segundos (<code>1:23.4</code>).</td></tr>
+  <tr><td><code>t_mano</code></td><td>Segundo en que la mano vuelve a entrar para bajar el plato. Para anticipación suele ser t0 + 5; para frustración, t0 + 15.</td></tr>
+  <tr><td><code>valido</code></td><td>Vacío = 1. Pon <code>0</code> solo para descartar (perro no miró el plato, se fue del tapete, alguien entró a cuadro, interrupción).</td></tr>
+  <tr><td><code>notas</code></td><td>Opcional: cualquier cosa rara (perro de espaldas, mano en cuadro, luz, ruido).</td></tr>
+</table>
+<p class="nota">Después de llenar la hoja, corre:</p>
+<pre style="background:#f4f0ea;padding:10px;border-radius:8px;font-size:13px;overflow-x:auto;">uv run python scripts/sincronizar.py data/hojas/2026-11-24.csv
+uv run python scripts/registro_a_eventos.py data/hojas/2026-11-24.csv</pre>
+
+<h2>6. Orden sorteado para hoy (S02, 24 de noviembre)</h2>
+<p>La hoja ya trae el orden generado con semilla 42. Según el sorteo:</p>
+<ul>
+  <li><b>Ines, Miguel y Patricio</b> empiezan con el <b>neutral</b>.</li>
+  <li><b>Moka y Teo</b> terminan con el <b>neutral</b>.</li>
+</ul>
+<p class="nota">Respeta exactamente el orden de la hoja. No cambies bloques sobre la marcha, porque la etiqueta sale del contexto provocado, no de lo que parece ver quien graba.</p>
+
+<h2>7. Después de grabar (misma tarde o al día siguiente)</h2>
+<ol>
+  <li>Pasa los videos a la Mac y renómbralos como la columna <code>video</code> (ej. <code>Moka_Iphone_24 Nov.MOV</code>).</li>
+  <li>Copia los videos a <code>data/raw/videos/</code>.</li>
+  <li>Llena <code>t0</code> y <code>t_mano</code> en la hoja de una cámara.</li>
+  <li>Ejecuta <code>sincronizar.py</code> para llenar la otra cámara por desfase de audio.</li>
+  <li>Ejecuta <code>registro_a_eventos.py</code> para generar <code>data/eventos.csv</code>.</li>
+  <li>Ejecuta <code>extraer_cuadros.py</code> para extraer los cuadros.</li>
+  <li>Pon cajas en <code>data/recorte_claves.json</code> y ejecuta <code>recortar_seguimiento.py</code> para recortar las caras.</li>
+</ol>
+
+<div class="ok-box">
+  <strong>Regla dura de la rúbrica:</strong> el recorte de la cara es manual (o cajas a mano + seguimiento clásico), <b>sin ningún modelo preentrenado</b>. Una red preentrenada solo puede aparecer como comparación, nunca como modelo entregado.
+</div>
+
+<h2>8. Tarjeta rápida de bolsillo (resumen por ensayo)</h2>
+<table>
+  <tr><th>Tipo</th><th>t0</th><th>Qué pasa a los 5 s</th><th>Qué pasa a los 15 s</th><th>Ventana etiquetada</th></tr>
+  <tr><td><span class="etiqueta t">Anticipación</span></td><td>Mano pone premio y sale</td><td>Baja el plato, el perro come</td><td>—</td><td>t0 a t0 + 5</td></tr>
+  <tr><td><span class="etiqueta f">Frustración</span></td><td>Mano pone premio y sale</td><td>Plato se queda arriba</td><td>Baja el plato, el perro come</td><td>t0 + 5 a t0 + 15</td></tr>
+  <tr><td><span class="etiqueta n">Neutral</span></td><td>Inicio del minuto de descanso</td><td>—</td><td>—</td><td>60 s completos</td></tr>
+</table>
+
+<button class="imprimir" onclick="window.print()">Imprimir guía</button>
+
+<div class="pie">
+  Fuente: <code>docs/protocolo.md</code>, <code>reports/bitacora.md</code>, <code>data/hojas/2026-11-24.md</code>. Entrega: lunes 30 de noviembre de 2026, 23:59 (CDMX).
+</div>
+</div>
+
+</body>
+</html>
