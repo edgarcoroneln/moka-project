@@ -238,15 +238,15 @@ base.round(3)"""))
 # ---------------------------------------------------------------------------
 cells.append(md(r"""## 3. Red convolucional propia
 
-`comun/modelo.py` define `MokaCNN`: 4 bloques de dos convoluciones 3x3 (32, 64, 128 y 256 filtros) con normalización por lotes, promedio global, dropout y una capa lineal. Se entrena desde cero con AdamW, pesos por clase y paro temprano sobre la pérdida de validación. La rúbrica exige menos de 20 minutos de cómputo; la celda lo mide."""))
+`comun/modelo.py` define `MokaCNN`: 4 bloques de dos convoluciones 3x3 (32, 64, 128 y 256 filtros) con normalización por lotes, promedio global, dropout de 0.5 y una capa lineal. Se entrena desde cero con AdamW (tasa 3e-4, decaimiento de pesos 1e-2), pesos por clase, aumentos fuertes de color y encuadre y paro temprano sobre la pérdida de validación. Esta configuración se eligió el 27 de noviembre, antes de usar la prueba, por tener la menor pérdida de validación promedio al validar por fecha (S03 y, rotando, S02) entre siete variantes; la primera versión (tasa 1e-3, decaimiento 1e-4, dropout 0.3, aumentos suaves) quedó por debajo del azar. La rúbrica exige menos de 20 minutos de cómputo; la celda lo mide."""))
 
-cells.append(code(r"""def entrenar(df_ent, df_val, epocas=EPOCAS, lr=1e-3, paciencia=6, verbose=True, pesos_clase=True, aumentos=True):
+cells.append(code(r"""def entrenar(df_ent, df_val, epocas=EPOCAS, lr=3e-4, paciencia=6, verbose=True, pesos_clase=True, aumentos=True):
     torch.manual_seed(SEED)
     modelo = MokaCNN().to(DEV)
     conteo = df_ent["clase"].value_counts().reindex(CLASES).fillna(0).values
     pesos = torch.tensor(conteo.sum() / np.maximum(conteo, 1) / len(CLASES), dtype=torch.float32, device=DEV)
     criterio = nn.CrossEntropyLoss(weight=pesos if pesos_clase else None)
-    opt = torch.optim.AdamW(modelo.parameters(), lr=lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(modelo.parameters(), lr=lr, weight_decay=1e-2)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epocas)
     t_ent = transform_entrenamiento() if aumentos else transform_evaluacion()
     dl_ent = DataLoader(Recortes(df_ent, t_ent), batch_size=64, shuffle=True)

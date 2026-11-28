@@ -10,11 +10,12 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 |---|---|
 | Código (scripts, modelo, predicción, app, generador del notebook) | Escrito y probado de punta a punta con datos sintéticos (22 de noviembre) |
 | Protocolo (`docs/protocolo.md`) | Cerrado el 22 de noviembre |
-| Montaje | Bien desde S02 (24 de noviembre): las dos cámaras a ras de piso y a la altura de los ojos, el plato a la vista en las dos, sin personas en cuadro (solo la mano), 1920 x 1080, SDR, 29.97 cuadros por segundo. En S02 y S03 **no se siguió el orden de la tarjeta** y en S03 el plato vacío quedó a la vista durante el neutral (ver entradas del 24 y del 26) |
-| Datos reales (`data/eventos.csv`, `data/processed/recortes.csv`) | **Tres fechas, 2731 recortes de cara.** S01 (23 de noviembre): **554** (117 A, 437 F), sin neutral. S02 (24 de noviembre): **1056** (279 A, 449 F, 328 N). S03 (26 de noviembre): 40 ensayos (37 válidos) y 5 neutrales, 2192 cuadros y **1121 recortes** (231 A, 360 F, 530 N). Total: 627 A, 1246 F y 858 N. S04 se graba el 27 para completar la partición (entrada del 26, cierre) |
+| Montaje | Bien desde S02 (24 de noviembre): las dos cámaras a ras de piso y a la altura de los ojos, el plato a la vista en las dos, sin personas en cuadro (solo la mano), 1920 x 1080, SDR, 29.97 cuadros por segundo. En S02 y S03 **no se siguió el orden de la tarjeta** y en S03 el plato vacío quedó a la vista durante el neutral. En S04 (27 de noviembre) se siguió el reloj del artefacto: 5 A, 3 F y 1 N por perro, ninguno descartado, aunque Miguel y Teo recibieron el orden de otro perro (ver entradas del 24, 26 y 27) |
+| Datos reales (`data/eventos.csv`, `data/processed/recortes.csv`) | **Grabaciones cerradas: cuatro fechas, 4198 recortes de cara.** S01 (23 de noviembre): **554** (117 A, 437 F), sin neutral. S02 (24): **1056** (279 A, 449 F, 328 N). S03 (26): **1121** (231 A, 360 F, 530 N). S04 (27): 90 ventanas válidas, 2284 cuadros y **1467 recortes** (316 A, 371 F, 780 N). Total: 943 A, 1617 F y 1638 N. Plan A: entrenamiento 1610, validación 1121 y prueba 1467 (entrada del 27) |
 | Piloto P01 (22 de noviembre) | Solo preentrenamiento, montaje no válido; no entra a los datos |
 | Segundo etiquetador y kappa | Completado el 26 de noviembre: 150 recortes, acuerdo 0.33, kappa de Cohen 0.05. Baja concordancia; se declara en el reporte como límite. |
-| Entrenamiento, calibración, prueba única | Pendiente |
+| Partición | **Congelada el 27 de noviembre, 18:32.** `hacer_particion.py`: entrenamiento S01 y S02 (1610), validación S03 (1121) y prueba S04 (1467); ninguna sesión partida. Sello SHA-256 de la lista de prueba: `75735b6c51b262fa44e2f8f62297de790b26753279c773eb4021cb0b364ef788` (`data/processed/prueba_sello.json`, fuera de git) |
+| Entrenamiento, calibración, prueba única | **Prueba usada una sola vez el 27 de noviembre, 22:20** (`prueba_usada.json`). Configuración fijada el 27 antes de la prueba. Prueba S04: exactitud 0.53 (igual a «siempre neutral»), F1 macro 0.24; predice neutral casi siempre. Costo 718 por cada 1000 contra 747 de «siempre atender» y 511 de la regla de brillo, que gana. Entrenamiento de 3.0 min, notebook completo de 22.4 min (entrada del 27, prueba única) |
 | Entradas fuera de dominio (10) | **10 de 10** en `data/ood/` y en `data/ood/ood.csv`: 8 de Wikimedia Commons, `ood_04` (foto de un Shih Tzu en la pantalla de un iPad, tomada por el autor el 24) y `ood_07` (Teo de espaldas, de un video de S01). Créditos en `data/ood/fuentes.md` |
 | Reporte PDF | Secciones escritas que no dependen de datos (caso/costo, decisiones, bienestar/límites). Pendientes con datos: etiquetado, evaluación, errores, fuera de dominio. Compila con tectonic. |
 | Correos a Haifa (Zamansky) y al profesor | Correo a Zamansky enviado el 22 de noviembre de 2026, sin respuesta registrada. Correo al profesor enviado: respondió que se puede usar la información para un caso de uso adicional, si da tiempo. |
@@ -22,11 +23,140 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 
 ## Pendientes, en orden
 
-1. **Grabar S04 el viernes 27** (decidido el 26: plan A). Hoja y tarjeta listas en `data/hojas/2026-11-27.csv` y `.md`; guía en `gui_sesion_2026-11-27.html`. Partición: S01 y S02 de entrenamiento, S03 de validación y S04 de prueba. **No correr `hacer_particion.py` hasta que S04 esté procesada**: escribe el sello y congela la prueba.
-2. En la grabación, corregir lo de S03: **seguir la tarjeta** (quien da el premio no decide la espera; el ayudante le enseña la pantalla), A nunca antes de 5 s, **3 frustraciones de Inés**, correa de Patricio más corta y marcada con cinta, plato tapado en el neutral, nadie toca las cámaras.
-3. Procesar S04 como S03 (entrada del 26): tiras del plato, tiempos, `sincronizar.py`, `registro_a_eventos.py`, `extraer_cuadros.py`, cajas y descartes en `data/recorte_claves.json`, `recortar_seguimiento.py` y borrar los PNG que sobren.
-4. `hacer_particion.py`, entrenamiento, corrida única de prueba y reporte. En el reporte, declarar: cómo se hizo el recorte (cajas puestas por Claude, entrada del 23), que en S02 y S03 el orden no fue el de la tarjeta y la clase salió de la espera medida, el corte de las ventanas a 5 s y 15 s, los ensayos descartados por esperas de 2 s y que Inés casi no tiene recortes de frustración.
-5. **Después de entrenar** (sin tocar el clasificador ni la prueba): página propia e interactiva en lugar de la interfaz de Gradio, con la cámara dentro de la página, recorte automático y la información de las sesiones; ver la entrada del 26.
+1. Reporte con los resultados de la prueba (ya usada, no se repite). Declarar: cómo se hizo el recorte (cajas puestas por Claude, entrada del 23), que en S02, S03 y S04 el orden no siempre fue el de la tarjeta y la clase salió de la espera medida, el corte de las ventanas a 5 s y 15 s, los ensayos descartados por esperas de 2 s, que Inés no tiene frustración en validación y lo de S04 (entrada del 27).
+2. **Después de entrenar** (sin tocar el clasificador ni la prueba): página propia e interactiva en lugar de la interfaz de Gradio, con la cámara dentro de la página, recorte automático y la información de las sesiones; ver la entrada del 26.
+
+## 2026-11-27, noche (prueba única)
+
+`MOKA_PRUEBA=1 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/01_moka_emociones.ipynb`, con la configuración final (dropout 0.5, AdamW 3e-4 con decaimiento 1e-2, aumentos fuertes). Terminó sin errores y escribió `data/processed/prueba_usada.json` a las 22:20. **La prueba ya no se vuelve a correr**; cualquier ajuste posterior se reporta junto a este resultado, como corrección declarada.
+
+**Tiempos** (MPS): modelo final 3.0 min (regla de menos de 20 min cumplida), alternativas 6.8, un perro fuera 12.2 y el notebook completo 22.4 min.
+
+**Prueba S04** (1467 recortes: 316 A, 371 F, 780 N):
+
+| Clase | Precisión | Recall | F1 |
+|---|---|---|---|
+| Anticipación positiva | 0.00 | 0.00 | 0.00 |
+| Frustración | 1.00 | 0.01 | 0.01 |
+| Neutral | 0.54 | 1.00 | 0.70 |
+| **Macro** | 0.51 | 0.34 | **0.24** |
+
+Exactitud 0.533, la misma que «siempre neutral» (780 de 1467). El modelo repite en la prueba lo que hacía en validación (F1 0.24): casi todo lo manda a neutral.
+
+**Calibración y decisión de costo** (falso negativo 3, falso positivo 1; umbral 0.23 elegido en validación):
+
+| | Costo por cada 1000 | Exactitud |
+|---|---|---|
+| Modelo calibrado (T = 1.02) | 718 | 0.53 |
+| Modelo sin calibrar | 701 | |
+| Siempre atender | 747 | 0.25 |
+| Nunca atender | 759 | |
+| Siempre frustración | 747 | 0.25 |
+| **Regla de brillo más cercano** | **511** | 0.54 |
+
+- El modelo le gana por poco a «siempre atender» y a «nunca atender», pero **la regla de brillo le gana a todo**: el brillo medio del recorte separa mejor las clases en S04 que la red. Es coherente con el diagnóstico (la red aprende señales de sesión y no de la cara); se reporta tal cual.
+- ECE 0.087 (0.057 en P(frustración)), contra 0.033 en validación. La temperatura casi no cambia nada (1.02) y, sin calibrar, el costo sale un poco menor.
+
+**Fuera de dominio**: rechaza 2 de 10 (los dos perros juntos y el dibujo, confianza 0.37 y 0.39 contra el umbral 0.39). El gato sale como anticipación con 0.48 y las otras siete como neutral, con confianzas de 0.43 a 0.50: el umbral de rechazo queda pegado a la confianza típica y no separa.
+
+**Un perro fuera** (solo entrenamiento y validación, antes de la prueba): exactitud de 0.25 (Patricio) a 0.38 (Teo).
+
+**Figuras y salidas**: `figures/matriz_prueba.png`, `errores_prueba.png`, `grad_cam_validacion.png`, `un_perro_fuera.csv`, `alternativas.csv`; 20 errores en `data/processed/errores_para_agrupar.csv`; modelo en `models/moka_cnn.pt` y `models/config.json`. Copia del notebook anterior a la prueba en el scratchpad de la sesión (no en el repo).
+
+**Siguiente**: reporte (evaluación, errores, fuera de dominio, las 11 configuraciones probadas contra validación, la comparación con ResNet-18, la regla de brillo como hallazgo y las declaraciones de S02 a S04).
+
+## 2026-11-27, noche (primer entrenamiento y diagnóstico, sin tocar la prueba)
+
+- Notebook regenerado y ejecutado completo con datos reales, sin `MOKA_PRUEBA` (salida en el scratchpad; el notebook del repo solo cambió por la regeneración). No existe `prueba_usada.json`. Cómputo: modelo final 1.8 min en MPS, alternativas 3.2, un perro fuera 6.6 y cuaderno completo 11.7 min.
+- **Resultado en validación (S03): la red no aprende nada que sirva en otra fecha.** Exactitud 0.23 y F1 macro 0.23; 341 de 530 neutrales salen como anticipación. La pérdida de validación nunca baja de 1.40 (adivinar parejo da 1.10) y el mejor punto es la época 2. Baselines: siempre frustración 0.32, brillo 0.37; costo por 1000: siempre atender 679, la red con su umbral 679. La temperatura se fue a 110 716, así que las probabilidades quedan planas (0.333), el umbral de frustración queda en 0 y no se rechaza ninguna de las 10 entradas fuera de dominio. Sin pesos por clase: 0.32; sin aumentos: 0.37. Un perro fuera: de 0.22 (Teo) a 0.42 (Inés).
+- **Diagnóstico** (`scratchpad/entreno/diagnostico*.py`, solo S01 a S03, validando por fecha: S03 y, rotando, S02):
+
+| Configuración | Exactitud S03 / S02 | F1 macro S03 / S02 | Pérdida S03 / S02 |
+|---|---|---|---|
+| Regresión logística sobre píxeles 24 x 24 | 0.28 / 0.38 | 0.28 / 0.34 | |
+| Red actual | 0.47 / 0.38 | 0.21 / 0.37 | 1.38 / 1.24 |
+| Regularizada (lr 3e-4, wd 1e-2, dropout 0.5) | 0.53 / 0.34 | 0.33 / 0.25 | 1.13 / 1.09 |
+| Regularizada y aumentos fuertes, color | 0.53 / 0.33 | 0.36 / 0.27 | 1.04 / 1.10 |
+| Regularizada y aumentos fuertes, gris | 0.47 / 0.43 | 0.21 / 0.20 | 1.05 / 1.10 |
+| Cara centrada (65 %) y aumentos fuertes | 0.47 / 0.31 | 0.27 / 0.24 | 1.07 / 1.16 |
+| Binaria, frustración contra el resto | 0.51 / 0.52 | 0.48 / 0.51 | 0.75 / 0.72 (la previa da 0.63 / 0.68) |
+| **Control con fuga**: al azar por cuadro dentro de S02 y S03 | 0.86 | 0.85 | 0.44 |
+
+- Lectura: con la partición al azar por cuadro la red llega a 0.86, así que las caras se pueden aprender **dentro de una sesión**; entre fechas todo queda en el azar (F1 macro de 0.20 a 0.37 con tres clases, 0.48 a 0.51 con dos) y casi siempre el mejor punto es la primera época. Lo que la red aprende es propio de la sesión (luz, encuadre, ropa, momento de la sesión), no la expresión. Coincide con el segundo etiquetador (kappa 0.05): a simple vista tampoco se distingue. Las exactitudes de 0.47 a 0.53 en S03 son sobre todo predecir neutral, la clase mayoritaria de S03.
+- **Dos últimos intentos** (28 de noviembre, madrugada; mismos pliegues por fecha):
+
+| Intento | F1 macro S03 / S02 |
+|---|---|
+| CNN regularizada, normalizada por canal en cada sesión y cámara | 0.24 / 0.24 |
+| CNN regularizada, restando la imagen media de cada sesión y cámara | 0.21 / 0.25 |
+| Regresión logística, normalizada por canal / imagen media | 0.29 / 0.39 y 0.32 / 0.37 |
+| **ResNet-18 preentrenada en ImageNet, congelada, con regresión logística (solo comparación)** | 0.37 / 0.35 |
+| ResNet-18, rasgos centrados por sesión y cámara | 0.35 / 0.45 |
+| ResNet-18, control con fuga (al azar por cuadro en S02 y S03) | 0.82 |
+| ResNet-18, un perro fuera (S01 a S03) | de 0.29 (Moka) a 0.41 (Miguel) |
+
+  La normalización por sesión no ayuda a la CNN. Una red preentrenada con millones de fotos apenas pasa el azar entre fechas (0.33 con tres clases) y llega a 0.82 dentro de la sesión: el límite está en los datos (5 perros, 4 fechas, diferencias de expresión pequeñas frente a las de cada sesión), no en la arquitectura. Se descargaron con permiso los pesos `resnet18-f37072fd.pth` (44.7 MB, download.pytorch.org) en `~/.cache/torch`; no forman parte del modelo entregado. Scripts en el scratchpad (`norm_sesion.py`, `preentrenada.py`); falta pasarlos al repo si van al reporte.
+- **Configuración final** (elegida antes de usar la prueba, con el criterio de la menor pérdida de validación promedio en los dos pliegues por fecha): dropout 0.5, AdamW con tasa 3e-4 y decaimiento 1e-2, pesos por clase y aumentos fuertes (recorte de 60 a 100 %, rotación de 15°, brillo y contraste 0.5, saturación 0.4, tono 0.05). Cambios en `comun/modelo.py` y `scripts/build_notebook.py`; el notebook lo explica en la sección 3. En total se probaron 11 configuraciones contra validación; se declaran.
+- **Notebook con la configuración final, sin la prueba**: entrenamiento 2.0 min, cuaderno completo 12.9 min. Validación S03: exactitud 0.48, F1 macro 0.24; predice neutral casi siempre (recall de neutral 1.00, de frustración 0.00). La mejor época es la primera (pérdida de validación 1.06, apenas bajo el 1.10 de adivinar parejo). Ahora sí calibra: temperatura 1.02, ECE de P(frustración) 0.033. Umbral de frustración 0.23 con costo de 662 por 1000 contra 679 de siempre atender (elegido en la misma validación, optimista); rechazo con confianza menor a 0.39, que rechaza 2 de las 10 entradas fuera de dominio. Sin pesos por clase: 0.32; sin aumentos: 0.51 (costo 578). Un perro fuera: de 0.25 (Patricio) a 0.38 (Teo).
+- Siguiente: corrida única de prueba con `MOKA_PRUEBA=1` (pendiente de confirmación del autor) y reporte.
+
+## 2026-11-27, noche (partición congelada)
+
+- `uv run python scripts/hacer_particion.py` con los 4198 recortes de 20 sesiones (4 fechas, 5 perros). Entrenamiento: 23 y 24 de noviembre (396 A, 886 F, 328 N); validación: 26 (231 A, 360 F, 530 N); prueba: 27 (316 A, 371 F, 780 N). Ninguna sesión queda en dos conjuntos.
+- Por perro (entrenamiento / validación / prueba): Inés 176 / 101 / 215, Miguel 428 / 365 / 343, Moka 382 / 187 / 347, Patricio 297 / 159 / 225, Teo 327 / 309 / 337.
+- Sello: `n_prueba` 1467, SHA-256 `75735b6c51b262fa44e2f8f62297de790b26753279c773eb4021cb0b364ef788`, creado 2026-11-27T18:32:33. Como `data/processed/` está fuera de git, el hash queda aquí para citarlo en el reporte. Desde ahora no se tocan los recortes ni las cajas de S04; si algo cambia, se declara.
+
+## 2026-11-27 (S04: tiempos, cuadros, recorte de caras y cierre de las grabaciones)
+
+**Videos.** Los 10 de S04 en `data/raw/videos/` (`<Perro>_Iphone_27 Nov.MOV` y `<Perro>_Ipad_27 Nov.MOV`), 1920 x 1080 a 29.97 cuadros por segundo, SDR, de 6.9 a 7.1 minutos, grabados entre las 15:31 y las 16:10. Mismo cuarto que S02 y S03, con el perro más lejos de las cámaras (sobre el tapete turquesa) y el plato en primer plano, sobre la tabla roja; se ve el premio encima del plato. Desfases del iPad respecto al iPhone (audio, dispersión de 0.00 a 0.01 s): Moka -0.13, Inés +1.12, Miguel -2.14, Teo -2.00 y Patricio -1.88 s.
+
+**Se siguió el reloj del artefacto «Moka en el tapete».** Neutral de 60 s desde el segundo 0 con el plato fuera del banco, 10 s para poner el plato, 3 esperas de calentamiento y los 8 ensayos. Los tiempos medidos caen en el horario del reloj con un corrimiento fijo por perro (de 5 a 14 s, lo que tardaron en tocar Iniciar después de arrancar las cámaras). Cada perro tuvo **5 anticipaciones y 3 frustraciones** e Inés, por fin, sus 3 frustraciones. Moka, Inés y Patricio siguieron su orden; **Miguel recibió el orden de Moka y Teo el de Miguel** (las pestañas se cruzaron). Como siempre, la clase sale de la espera medida, y la hoja `data/hojas/2026-11-27.csv` se reescribió con el orden real (la tarjeta `2026-11-27.md` conserva el sorteado).
+
+**Cómo se sacaron los tiempos.** El brazo de quien da el premio entra por arriba del cuadro y el perro nunca llega a esa franja, así que se midió, a 10 cuadros por segundo, el cambio en la franja superior del iPhone (y < 220 px) contra un fondo móvil (mediana de ±20 s, para tolerar que la cámara se mueva). Cada ensayo deja tres apariciones del brazo: poner el premio (su final es `t0`), bajar el plato (su inicio es `t_mano`) y regresarlo. Se verificaron 14 ensayos cuadro a cuadro cada 0.25 s: coinciden a 0.25 s o menos, salvo Miguel A4, donde la mano sale 0.4 s después (se usó 355.8 s). El neutral son los 60 s antes de que la mano entre a poner el plato.
+
+**Orden real** (A = anticipación, F = frustración, N = neutral; ningún ensayo descartado):
+
+| Perro | Orden | Neutral (iPhone) | Notas |
+|---|---|---|---|
+| Moka | N A F A F A A A F | 7.3 a 67.3 s | el iPhone se cae del 236 al 239 s, entre A2 y F2; el encuadre cambia un poco |
+| Inés | N A F A F A A A F | 9.9 a 69.9 s | desde los 318 s está echada a un lado del tapete, sujeta por la correa; no alcanza el plato y la cara se ve en el iPhone |
+| Miguel | N A F A F A A A F | 8.5 a 68.5 s | en la tarjeta tocaba A F A F A F A A |
+| Teo | N A F A F A F A A | 5.3 a 65.3 s | en la tarjeta tocaba A F A F A A A F |
+| Patricio | N A F A F A A F A | 14.2 a 74.2 s | el plato se retira a los 6.5 s, antes del neutral |
+
+**Esperas.** Anticipación: 6.8 s en promedio (de 4.9 a 8.1). Frustración: 17.2 s (de 15.7 a 19.2). Son unos 2 s más largas que en el protocolo porque el reloj daba 4 s para poner el premio y quien lo pone saca la mano antes, a 1 o 2 s; la cuenta de 5 o 15 s empezaba cuando el reloj terminaba esos 4 s. Las ventanas se cortan en t0 + 5 y t0 + 15, así que lo etiquetado no cambia: los primeros 5 s después de t0 en anticipación y de t0 + 5 a t0 + 15 en frustración. Se declara.
+
+**Registro y eventos.** `sincronizar.py` copió los 90 tiempos del iPhone al iPad y `registro_a_eventos.py` dio **90 ventanas válidas** en S04 (por cámara: 25 A, 15 F y 5 N); los avisos de «duró … se esperaban» son los de las esperas largas y no cambian las ventanas. `extraer_cuadros.py` sacó **2284 cuadros** de S04 (unos 97 A, 120 F y 240 N por perro), sin tocar los de S01 a S03.
+
+**Recorte de caras.** Los 10 videos entraron a `data/recorte_claves.json` con cajas puestas a mano por Claude, igual que en S02 y S03: una por ventana A y F y seis en el neutral (cada 20 cuadros), con umbral de pérdida 0.35 (0.45 en los dos videos de Patricio, que es negro y el seguimiento se soltaba). Dos revisiones con las hojas de `--hoja`: 185 cajas en total (97 de la segunda pasada, donde el seguimiento se había perdido), 48 cortes a propósito (cara de lado o cabeza abajo hasta la siguiente caja) y **381 cuadros descartados** (perfil, cabeza agachada, movimiento, caja sobre el cuerpo o la silla). Quedan **1467 recortes** de 2284 cuadros (737 del iPhone y 730 del iPad). Una muestra al azar de 60 recortes: las 60 son caras. La corrida completa de `recortar_seguimiento.py` reescribió `recortes.csv` y los PNG: S01 a S03 quedaron idénticos (2731, mismos archivos) y hay 4198 PNG, uno por fila no descartada.
+
+| S04 | A | F | N | Total | Ventanas sin recortes |
+|---|---|---|---|---|---|
+| Moka | 73 | 80 | 194 | 347 | |
+| Inés | 33 | 46 | 136 | 215 | F3 (echada fuera del tapete) |
+| Miguel | 94 | 97 | 152 | 343 | |
+| Teo | 77 | 83 | 177 | 337 | |
+| Patricio | 39 | 65 | 121 | 225 | F3 (cabeza abajo todo el ensayo) |
+| **Total** | **316** | **371** | **780** | **1467** | 43 de 45 ventanas con recortes |
+
+Inés y Patricio, oscuros, conservan menos de la mitad de sus cuadros de A y F; Miguel, Moka y Teo, entre 67 y 97 %.
+
+**Cierre de las grabaciones.** No hace falta grabar más. Con el plan A (S01 y S02 de entrenamiento, S03 de validación y S04 de prueba):
+
+| Partición | A | F | N | Total |
+|---|---|---|---|---|
+| Entrenamiento (S01, S02) | 396 | 886 | 328 | 1610 |
+| Validación (S03) | 231 | 360 | 530 | 1121 |
+| Prueba (S04) | 316 | 371 | 780 | 1467 |
+| **Total** | **943** | **1617** | **1638** | **4198** |
+
+- Las tres clases están en las tres particiones y los cinco perros están en las tres. El único hueco es Inés sin frustración en validación (S03); en prueba sí tiene (46).
+- El entrenamiento está cargado a frustración (55 %) y la prueba a neutral (53 %). Se reporta F1 macro y la matriz de confusión, no solo exactitud, y el entrenamiento pondera las clases.
+- Revisado contra la rúbrica: cuatro fechas, partición temporal por sesión, dos cámaras, el orden real registrado, bienestar respetado (cada ensayo terminó con premio), 10 entradas fuera de dominio y el segundo etiquetador hecho. Pendiente de los datos: nada.
+
+**Qué sigue.** `hacer_particion.py` (escribe `prueba_sello.json` y congela S04), entrenamiento de menos de 20 minutos con validación en S03 y «un perro fuera» solo en entrenamiento y validación, calibración y reglas de rechazo, una sola corrida de prueba con `MOKA_PRUEBA=1` y el reporte con las declaraciones de abajo. Después, la página interactiva.
+
+**Para declarar en el reporte (S04):** pestañas cruzadas (Miguel y Teo con el orden de otro perro; la clase sale de la espera medida), esperas unos 2 s más largas que el protocolo (las ventanas se cortan igual), calentamiento después del neutral, la caída del iPhone de Moka entre A2 y F2, Inés fuera del tapete desde los 318 s y los tiempos sacados de la franja del brazo en lugar de las tiras del plato.
 
 ## 2026-11-26, cierre (decisión: S04 el viernes 27)
 
