@@ -4,74 +4,261 @@
 \materia{Inteligencia Artificial}
 \sesion{1}{Moka: emociones en la cara de mis perros}
 \subtitulo{Práctica 1, red convolucional propia}
+\graphicspath{{../../figures/}}
 \begin{document}
 \portada
 \setcounter{chapter}{0}
 
 \chapter{Moka}
 
+\begin{nota}[Resultado en una línea]
+La red propia no generaliza de una fecha a otra. En la prueba (S04, una sola corrida) acierta 0.53, lo mismo que decir siempre \emph{neutral}, con F1 macro de 0.24. Los controles indican que el límite está en los datos y no en la arquitectura: con cuadros de la misma sesión a los dos lados la red llega a 0.86, pero entre fechas ni una ResNet-18 preentrenada pasa de 0.37, y una persona que no conoce el contexto coincide con la etiqueta con kappa de apenas 0.05.
+\end{nota}
+
 \section{El caso y el costo de cada error}
 
-La decisión de uso es: \emph{¿está frustrado el perro y conviene atenderlo?} La aplicación recibe un recorte de la cara de uno de los cinco Shih Tzu (Moka, Inés, Patricio, Teo y Miguel) y devuelve si muestra anticipación positiva, frustración o estado neutral. El caso de uso más crítico es detectar frustración para intervenir y evitar que el perro se quede esperando un premio que no llega.
+La decisión de uso es: \emph{¿está frustrado el perro y conviene atenderlo?} La aplicación recibe un recorte de la cara de uno de mis cinco Shih Tzu (Moka, Inés, Patricio, Teo y Miguel) y devuelve si muestra anticipación positiva, frustración o estado neutral. El caso más importante es detectar frustración para intervenir y no dejar al perro esperando un premio que no llega.
 
-Dos tipos de error tienen distinto costo:
+Los dos errores de esa decisión cuestan distinto:
 
 \begin{itemize}
-\item \textbf{Falso negativo (costo 3):} la aplicación dice que no hay frustración cuando el perro está frustrado. Queda sin atención y prolonga la espera inútilmente. Es el error más grave por bienestar animal.
-\item \textbf{Falso positivo (costo 1):} la aplicación dice que hay frustración cuando no la hay. Se atiende al perro sin necesidad, lo que es una molestia menor.
+\item \textbf{Falso negativo (costo 3):} la aplicación dice que no hay frustración cuando el perro está frustrado. Se queda sin atención y la espera se alarga. Es el error más grave por bienestar animal.
+\item \textbf{Falso positivo (costo 1):} la aplicación avisa de frustración cuando no la hay. Se atiende al perro sin necesidad, una molestia menor.
 \end{itemize}
 
-Se eligió falso negativo tres veces más costoso que falso positivo porque, en este contexto, es preferible atender al perro de más que dejarlo frustrado sin atender. La muestra sintética confirmó que la función de predicción rechaza casos dudosos en lugar de arriesgar un falso negativo.
+El falso negativo vale tres veces el falso positivo porque, en este contexto, es preferible atender al perro de más que dejarlo frustrado. Con esos costos, la decisión trivial \emph{siempre atender} es el baseline de costo más difícil de vencer, y el umbral de decisión sobre $P(\text{frustración})$ se elige en validación para minimizar el costo esperado.
 
 \section{Datos y etiquetado}
 
-El protocolo está en \texttt{docs/protocolo.md} y se resume en la bitácora (\texttt{reports/bitacora.md}). Se graban sesiones por perro, con preentrenamiento, ocho ensayos intercalados de anticipación y frustración, y un ensayo neutral al final. La etiqueta sale del contexto provocado en cada sesión, siguiendo el protocolo de Haifa y Lincoln (Scientific Reports, 2022), adaptado del experimento de Bremhorst y colaboradores (2019): la frustración dura unos 10 segundos (de t0 + 5 a t0 + 15) y cada ensayo termina con el premio.
+\subsection*{Protocolo}
 
-Cada cuadro se etiqueta con la emoción del contexto que lo generó. La partición es temporal por sesión, nunca por cuadro: los cuadros de un mismo video son casi idénticos, así que no pueden ir a la vez en entrenamiento y prueba. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
+La etiqueta sale del contexto provocado en cada sesión, siguiendo el protocolo de Haifa y Lincoln (Scientific Reports, 2022), adaptado del experimento de Bremhorst y colaboradores (2019); el detalle está en \texttt{docs/protocolo.md}. El perro, con correa, ve un plato fuera de su alcance. Se pone un premio en el plato y el plato baja a los 5~s (anticipación) o a los 15~s (frustración); cada ensayo termina con el premio. El neutral son 60~s sin plato a la vista.
 
-Los datos reales provienen de dos sesiones grabadas (S01 el 23 de noviembre y S02 el 24 de noviembre), con dos cámaras (iPhone e iPad) por perro. En total se obtuvieron 1610 recortes de cara útiles: 396 de anticipación positiva, 886 de frustración y 328 de estado neutral. La partición es temporal por sesión, nunca por cuadro: los cuadros de un mismo video son casi idénticos, así que no pueden ir a la vez en entrenamiento y prueba. El análisis de "un perro fuera" se hace solo con entrenamiento y validación.
+Las ventanas que se etiquetan son: anticipación de $t_0$ a $\min(t_\text{mano}, t_0+5)$, frustración de $t_0+5$ a $\min(t_\text{mano}, t_0+15)$ y neutral de 60~s. En los primeros 5~s las dos condiciones son idénticas para el perro, así que la frustración empieza en $t_0+5$. El protocolo original usa hasta 55~s de frustración; aquí son 10~s por bienestar animal.
 
-El recorte de la cara se hizo con cajas puestas a mano al inicio de cada ventana y seguimiento por correlación de plantillas entre ellas (sin aprendizaje), seguido de revisión visual. En el reporte se declara que las cajas de referencia las puso un modelo de lenguaje con visión (Claude), no una persona. Se aplicó también una regla automática de "cara perdida" basada en la distancia de Bhattacharyya del histograma de color (umbral 0.35 en S02).
+\subsection*{Sesiones y recortes}
 
-El segundo etiquetador, sin conocer el contexto, clasificó 150 recortes al azar. El acuerdo fue del 33\% y el kappa de Cohen de 0.05, indicando una concordancia prácticamente nula por encima del azar. Esto se declara como una limitación del etiquetado en el PDF.
+Se grabaron cuatro fechas con dos cámaras por perro (iPhone e iPad, 1920 x 1080 a 29.97 cuadros por segundo), a la altura de los ojos del perro. Los cuadros se extraen a 2 por segundo y se recorta la cara.
+
+\begin{table}[H]
+\centering
+\caption{Recortes de cara por sesión y clase (A = anticipación, F = frustración, N = neutral).}
+\begin{tabular}{llrrrr}
+\toprule
+Sesión & Fecha & A & F & N & Total \\
+\midrule
+S01 & 23 de noviembre & 117 & 437 & 0 & 554 \\
+S02 & 24 de noviembre & 279 & 449 & 328 & 1056 \\
+S03 & 26 de noviembre & 231 & 360 & 530 & 1121 \\
+S04 & 27 de noviembre & 316 & 371 & 780 & 1467 \\
+\midrule
+Total & & 943 & 1617 & 1638 & 4198 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+De 7590 cuadros dentro de ventanas se descartaron 3392 (perfil, cabeza agachada, movimiento, caja sobre el cuerpo o fuera de la cara).
+
+\subsection*{Partición temporal por sesión}
+
+Los cuadros de un mismo video son casi idénticos, así que la partición es por fecha, nunca por cuadro: entrenamiento S01 y S02 (1610 recortes: 396 A, 886 F, 328 N), validación S03 (1121: 231 A, 360 F, 530 N) y prueba S04 (1467: 316 A, 371 F, 780 N). La partición se congeló el 27 de noviembre a las 18:32, antes de entrenar, con un sello SHA-256 de la lista de prueba (\texttt{75735b6c\ldots{}ef788}). El análisis de un perro fuera usa solo entrenamiento y validación.
+
+\subsection*{Recorte de la cara}
+
+El recorte no usa ningún detector preentrenado. Se pusieron cajas a mano al inicio de cada ventana y donde el seguimiento se perdía, y entre ellas el recorte sigue la cara por correlación de plantillas (\texttt{scripts/recortar\_seguimiento.py}, sin aprendizaje), con una regla de cara perdida y revisión visual en hojas de contacto. \textbf{Se declara que las cajas de referencia las puso un modelo de lenguaje con visión (Claude), no una persona}; el modelo entregado no depende de él.
+
+\subsection*{Segundo etiquetador}
+
+Una segunda persona, sin conocer el contexto, clasificó 150 recortes al azar. El acuerdo con la etiqueta de contexto fue de 0.33 y el kappa de Cohen de 0.05: prácticamente nada por encima del azar. A simple vista, la cara de un Shih Tzu en anticipación y en frustración se ve igual, lo que anticipa el resultado de la red.
+
+\subsection*{Lo que se declara de las grabaciones}
+
+\begin{itemize}
+\item \textbf{S01:} el orden no fue intercalado (primero todas las anticipaciones y después las frustraciones, salvo Patricio), así que la frustración queda confundida con el final de la sesión. No tiene neutral.
+\item \textbf{S02 a S04:} el orden no siempre fue el de la tarjeta sorteada (en S04 Miguel y Teo recibieron el orden de otro perro). En todos los casos la clase sale de la espera medida en el video, no de la tarjeta.
+\item Tres ensayos de S03 se descartaron porque el plato bajó a los 2~s o el perro salió del cuadro. En S03 el plato vacío quedó a la vista durante el neutral.
+\item En S04 las esperas fueron unos 2~s más largas que el protocolo; las ventanas se cortan igual en $t_0+5$ y $t_0+15$, así que lo etiquetado no cambia.
+\item Inés no tiene frustración en validación (su única frustración de S03 no dejó ningún recorte útil); en prueba sí (46 recortes).
+\item En S04 los tiempos se sacaron de la franja superior del cuadro, por donde entra el brazo que pone el premio, verificada cuadro a cuadro en 14 ensayos (diferencias de 0.25~s o menos).
+\end{itemize}
 
 \section{Decisiones y alternativas descartadas}
 
-\subsection*{Recorte manual de la cara contra detector preentrenado}
+Todas las cifras de esta sección son de validación; la prueba no participó en ninguna decisión.
 
-El recorte de la cara es manual (\texttt{scripts/recortar.py}), sin detector preentrenado. La rúbrica exige una red convolucional propia y datos del entorno del estudiante; un detector preentrenado solo puede aparecer como comparación, no como parte del modelo entregado.
+\subsection*{Red propia desde cero contra ResNet-18 preentrenada (solo comparación)}
 
-\subsection*{CNN propia contra MobileNet preentrenada (solo comparación)}
+El modelo entregado es \texttt{MokaCNN} (\texttt{comun/modelo.py}): 4 bloques de dos convoluciones 3x3 (32, 64, 128 y 256 filtros) con normalización por lotes, promedio global, dropout y una capa lineal, 1.17 millones de parámetros, entrenada desde cero con pesos por clase y paro temprano. Como comparación, y nunca como modelo entregado, se sacaron rasgos de una ResNet-18 preentrenada en ImageNet, congelada, con regresión logística encima (\texttt{scripts/diagnostico/resnet18\_comparacion.py}). Llega a F1 macro de 0.37 validando en S03 y 0.35 en S02: algo mejor que la red propia, pero lejos de ser útil.
 
-El modelo entregado es una CNN propia entrenada desde cero (\texttt{MokaCNN}), como exige la rúbrica. Una red preentrenada (por ejemplo MobileNet) solo puede usarse como comparación, nunca como modelo entregado. Preentrenar la CNN con datos ajenos se acerca a esa regla, por lo que no se hace en el modelo final.
+\subsection*{Configuración del entrenamiento}
+
+La primera versión (tasa 1e-3, decaimiento 1e-4, dropout 0.3, aumentos suaves) quedó por debajo del azar en S03 en la primera corrida del notebook (exactitud 0.23) y con una temperatura de calibración de 110\,716, señal de sobreajuste extremo. Se probaron variantes validando por fecha en dos pliegues (S03 con S01 y S02 de entrenamiento y, rotando, S02 con S01 y S03), y se eligió la de menor pérdida de validación promedio.
+
+\begin{table}[H]
+\centering
+\caption{Configuraciones probadas contra validación (F1 macro; azar = 0.33). Scripts en \texttt{scripts/diagnostico/}, tablas en \texttt{reports/diagnostico/}.}
+\begin{tabular}{lcc}
+\toprule
+Configuración & Val. S03 & Val. S02 \\
+\midrule
+Regresión logística sobre píxeles 24x24 & 0.28 & 0.34 \\
+Primera versión & 0.21 & 0.37 \\
+Regularizada (tasa 3e-4, decaimiento 1e-2, dropout 0.5) & 0.33 & 0.25 \\
+\textbf{Regularizada + aumentos fuertes de color (final)} & \textbf{0.36} & \textbf{0.27} \\
+Regularizada + aumentos fuertes, en gris & 0.21 & 0.20 \\
+Cara centrada (65 \% del recorte) & 0.27 & 0.24 \\
+Normalización por sesión y cámara, por canal & 0.24 & 0.24 \\
+Normalización por sesión y cámara, imagen media & 0.21 & 0.25 \\
+ResNet-18 congelada (solo comparación) & 0.37 & 0.35 \\
+ResNet-18, rasgos centrados por sesión (solo comparación) & 0.35 & 0.45 \\
+\midrule
+\emph{Control con fuga: al azar por cuadro en S02 y S03} & \multicolumn{2}{c}{\emph{0.85}} \\
+\emph{ResNet-18, control con fuga} & \multicolumn{2}{c}{\emph{0.82}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La configuración final tiene dropout 0.5, AdamW con tasa 3e-4 y decaimiento 1e-2, y aumentos fuertes: recorte aleatorio de 60 a 100 \%, volteo horizontal (la cara es casi simétrica), rotación de 15°, brillo y contraste 0.5, saturación 0.4 y tono 0.05. Se declara que se probaron estas configuraciones contra la misma validación, lo que hace optimista la cifra de validación del modelo final. Una versión binaria (frustración contra el resto) llegó a F1 de 0.48 y 0.51, pero su pérdida quedó por encima de la que da predecir siempre la proporción de cada clase, así que no aporta.
+
+\subsection*{Pesos por clase y aumentos de datos}
+
+Se reentrenó la red final quitando una cosa a la vez (sección 5 del notebook). Sin pesos por clase, la exactitud baja de 0.48 a 0.32 y el costo sube de 662 a 669 por cada 1000 casos. Sin aumentos, la exactitud sube a 0.51 y el costo baja a 578 en S03. Se conservaron los aumentos porque el criterio, fijado antes, era la pérdida promedio en las dos fechas y no el costo en una sola; se declara que en S03, por sí sola, la versión sin aumentos salía mejor.
 
 \subsection*{Temperatura contra calibración isotónica}
 
-Ambas calibraciones se prueban en el notebook (\texttt{comun/prediccion.py}) y se elige la mejor en validación. La función de predicción es la misma en el notebook y en la app Gradio, con las mismas reglas de rechazo, para evitar duplicar lógica.
+Con validación cruzada de 5 pliegues agrupados por sesión dentro de validación, las tres opciones dan el mismo costo (805 por cada 1000), y el error de calibración de $P(\text{frustración})$ es 0.035 sin calibrar, 0.029 con temperatura y 0.154 con isotónica. Se eligió temperatura, que no empeora nada y tiene un solo parámetro. La función de predicción es la misma en el notebook y en la aplicación (\texttt{comun/prediccion.py}), con las mismas reglas de rechazo.
+
+\subsection*{Recorte manual contra detector preentrenado}
+
+Un detector de caras preentrenado habría metido una red preentrenada en el modelo entregado, lo que la rúbrica no permite. El recorte manual con seguimiento clásico cuesta horas de revisión, pero deja el modelo libre de pesos ajenos.
 
 \section{Evaluación}
 
-Se completa con datos reales: baseline, matrices de confusión, barrido de umbral, costo por cada 1000 casos, curva de fiabilidad y ECE antes y después de la calibración, y el resultado de la prueba (corrida única). La prueba se toca una sola vez con la variable \texttt{MOKA\_PRUEBA=1}.
+\subsection*{Validación (S03)}
+
+El modelo final se entrenó en 3.0 minutos en la GPU de Apple (regla: menos de 20). Su mejor época fue la primera (pérdida de validación 1.059) y después la pérdida de validación sube aunque la de entrenamiento siga bajando. En S03 acierta 0.48 con F1 macro de 0.24: casi todo lo manda a neutral (recall de neutral 1.00 y de frustración 0.00).
+
+La calibración es buena: temperatura de 1.02 y error de calibración de 0.045 en las tres clases y 0.033 en $P(\text{frustración})$. Pero una probabilidad bien calibrada que casi no cambia entre imágenes sirve para poco: con el umbral de 0.5 nunca avisa y cuesta 963 por cada 1000 casos. El barrido de umbral da 0.23, con un costo de 662 contra 679 de \emph{siempre atender}; como se eligió en la misma validación, esa cifra es optimista.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{fiabilidad_validacion.png}\caption{Curvas de fiabilidad en validación.}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\textwidth]{barrido_umbral.png}\caption{Costo por cada 1000 casos según el umbral.}\end{subfigure}
+\end{figure}
+
+\subsection*{Un perro fuera}
+
+Entrenando sin un perro y evaluando solo con él (entrenamiento y validación, sin la prueba), la exactitud va de 0.25 (Patricio) a 0.38 (Teo): Inés 0.34, Miguel 0.33 y Moka 0.26. La ResNet-18 congelada da de 0.32 a 0.42 en el mismo análisis. Ningún perro sale bien; el problema no es un perro en particular.
+
+\subsection*{Prueba (S04, corrida única)}
+
+La prueba se corrió una sola vez, el 27 de noviembre a las 22:20, con \texttt{MOKA\_PRUEBA=1}, la configuración y los umbrales fijados en validación.
+
+\begin{table}[H]
+\centering
+\caption{Prueba S04, 1467 recortes.}
+\begin{tabular}{lccc}
+\toprule
+Clase & Precisión & Recall & F1 \\
+\midrule
+Anticipación positiva (316) & 0.00 & 0.00 & 0.00 \\
+Frustración (371) & 1.00 & 0.01 & 0.01 \\
+Neutral (780) & 0.54 & 1.00 & 0.70 \\
+\midrule
+Macro & 0.51 & 0.34 & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Costo por cada 1000 casos en prueba (falso negativo 3, falso positivo 1).}
+\begin{tabular}{lcc}
+\toprule
+Decisión & Costo & Exactitud \\
+\midrule
+Modelo calibrado (umbral 0.23) & 718 & 0.53 \\
+Modelo sin calibrar & 701 & 0.53 \\
+Siempre atender & 747 & 0.25 \\
+Nunca atender & 759 & \\
+Regla de brillo más cercano & 511 & 0.54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{matriz_prueba.png}
+\caption{Matriz de confusión de la prueba: 780 neutrales bien, 2 frustraciones bien, 20 frustraciones como anticipación y todo lo demás a neutral.}
+\end{figure}
+
+La exactitud de 0.533 es exactamente la de decir siempre neutral (780 de 1467). El modelo le gana por poco a \emph{siempre atender} y a \emph{nunca atender}, y la calibración empeora fuera de validación (error de 0.087 en tres clases y 0.057 en $P(\text{frustración})$, contra 0.045 y 0.033). La temperatura casi no cambia nada; sin calibrar, el costo sale incluso un poco menor.
+
+\textbf{La regla de brillo le gana a todo en prueba} (511), pero en validación fue la peor (839, contra 679 de \emph{siempre atender}). No es una señal de la emoción: el brillo medio del recorte depende de la luz, la cámara y el perro de cada sesión, y en S04 coincidió con las clases. Es la misma lección que el control con fuga: lo que separa las clases dentro de una sesión no se sostiene en otra.
+
+\subsection*{¿Por qué no funciona?}
+
+\begin{itemize}
+\item \textbf{La red sí puede aprender cuando hay fuga.} Con los cuadros de S02 y S03 repartidos al azar, F1 de 0.85 (0.82 con ResNet-18). Entre fechas, 0.20 a 0.37. Lo que aprende es la sesión (luz, encuadre, postura del momento), no la expresión.
+\item \textbf{Ni una red preentrenada encuentra la señal.} ResNet-18, que vio millones de fotos, se queda en 0.35 a 0.37 entre fechas.
+\item \textbf{Las personas tampoco la ven.} Kappa de 0.05 entre el contexto y un segundo etiquetador.
+\item \textbf{La raza no ayuda.} La cara chata y el pelo largo tapan ojos y orejas, que son las señales que reportan Bremhorst y colaboradores; con 10~s de frustración leve, el cambio en la cara puede ser mínimo.
+\end{itemize}
 
 \section{Análisis de errores}
 
-Se completa con los 20 errores exportados por el notebook, agrupados por tipo de falla, con hipótesis y mapas de calor Grad-CAM que prueban si la red se apoya en ojos y boca (señales esperadas en Shih Tzu) o en orejas (señal de Bremhorst, menos visible en esta raza).
+Los 20 errores de prueba con mayor confianza son todos anticipación o frustración mandadas a neutral, con confianzas de apenas 0.50 a 0.51. No son errores seguros: el modelo casi no distingue nada y la clase más común gana por poco. Diecisiete de los 20 son de Teo y casi todos son cuadros seguidos de la misma ventana (frustración 3 y anticipación 3 en el iPad, anticipación 1 y 4 en el iPhone), así que en realidad son cuatro situaciones repetidas; los otros tres son de Miguel (2) y Moka (1). En esos cuadros Teo mira de frente, quieto, con la misma cara que en sus neutrales; no hay nada visible que distinga la clase.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grad_cam_validacion.png}
+\caption{Grad-CAM sobre el último bloque, en validación.}
+\end{figure}
+
+Grad-CAM muestra que la red mira una mancha ancha sobre toda la cabeza, sobre todo en los perros oscuros, y no puntos concretos como ojos, hocico o boca; en el único perro de pelo claro de la figura, la atención se va al fondo. Es coherente con una red que se apoya en la masa oscura de la cara y en la luz de la sesión, no en la expresión.
 
 \section{Fuera de dominio}
 
-Se completan las 10 entradas fuera de dominio: 8 de Wikimedia Commons con licencia verificada (CC0, dominio público, CC BY 4.0 y CC BY-SA 4.0) en \texttt{data/ood/} y 2 tomadas por el autor. Cada una indica qué responde la aplicación y qué debería responder.
+Se probaron 10 entradas que no son la cara de uno de los cinco perros, con la misma función de predicción que la aplicación. El umbral de rechazo (confianza menor a 0.39, el percentil 5 de validación) solo rechaza 2.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Entradas fuera de dominio (8 de Wikimedia Commons con licencia libre y 2 tomadas por el autor; créditos en \texttt{data/ood/fuentes.md}).}
+\begin{tabular}{llll}
+\toprule
+Entrada & Debería & Responde & Confianza \\
+\midrule
+Un gato & rechazar & anticipación & 0.48 \\
+Peluche de perro & rechazar & neutral & 0.45 \\
+Perro de otra raza (Labrador) & rechazar o baja confianza & neutral & 0.48 \\
+Foto de un Shih Tzu en una pantalla & rechazar & neutral & 0.47 \\
+Una persona & rechazar & neutral & 0.50 \\
+Perro dormido & neutral o baja confianza & neutral & 0.43 \\
+Teo de espaldas & rechazar & neutral & 0.44 \\
+Foto muy oscura & rechazar & neutral & 0.45 \\
+Dos perros juntos & rechazar & \textbf{rechaza} & 0.37 \\
+Dibujo de un perro & rechazar & \textbf{rechaza} & 0.39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como la confianza del modelo casi no varía (0.37 a 0.50 en estas entradas y alrededor de 0.5 en las caras reales), un umbral sobre ella no separa lo que es de lo que no es. Una aplicación real necesitaría un filtro aparte que verifique que hay una cara de perro de frente antes de clasificar.
 
 \section{Bienestar animal, límites y cuándo no usar la aplicación}
 
-El protocolo prioriza el bienestar animal: la frustración es leve (unos 10 segundos) y cada ensayo termina con el premio. La correa no se suelta durante la sesión; su largo se ajusta una vez por perro de modo que el plato baje a una marca de cinta dentro de su alcance y el banco quede de 30 a 40 cm fuera de él.
+El protocolo prioriza el bienestar animal: la frustración es leve (10~s) y cada ensayo termina con el premio. La correa no se suelta durante la sesión; su largo se ajusta una vez por perro para que el plato baje dentro de su alcance y el banco quede de 30 a 40~cm fuera de él.
 
-La aplicación no debe usarse en producción con:
+\textbf{Con estos resultados, la aplicación no debe usarse para decidir si atender a un perro.} En prueba no supera de forma útil a \emph{siempre atender}, y la decisión más segura para el bienestar sigue siendo atender. Además, no sirve con:
 \begin{itemize}
-\item perros de otras razas que no sean Shih Tzu (los datos de entrenamiento son solo de estos cinco perros),
-\item imágenes con iluminación, fondo o calidad muy distintos a los de las sesiones,
-\item contextos que no sigan el protocolo grabado (sin preentrenamiento, sin la persona detrás del cartón, sin el plato a la vista).
+\item perros que no sean estos cinco Shih Tzu,
+\item otra cámara, otra luz u otro cuarto (el modelo depende de la sesión),
+\item caras de perfil, tapadas o con la cabeza abajo,
+\item contextos que no sigan el protocolo: el contexto provocado no garantiza la emoción, solo la hace más probable.
 \end{itemize}
 
-El diseño no responde cuánto se pierde por la cara chata frente a perros de hocico normal; esa comparación se declara como límite del trabajo.
+\subsection*{¿Qué haría falta?}
+
+Más sesiones en días y luces distintas, para que la red no pueda apoyarse en la sesión; esperas de frustración más largas, si el bienestar lo permite, para que la expresión cambie más; y quizá una raza de cara menos tapada. El diseño no responde cuánto se pierde por la cara chata frente a perros de hocico normal; se declara como límite del trabajo.
 
 \end{document}
