@@ -17,14 +17,20 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 | Partición | **Congelada el 27 de noviembre, 18:32.** `hacer_particion.py`: entrenamiento S01 y S02 (1610), validación S03 (1121) y prueba S04 (1467); ninguna sesión partida. Sello SHA-256 de la lista de prueba: `75735b6c51b262fa44e2f8f62297de790b26753279c773eb4021cb0b364ef788` (`data/processed/prueba_sello.json`, fuera de git) |
 | Entrenamiento, calibración, prueba única | **Prueba usada una sola vez el 27 de noviembre, 22:20** (`prueba_usada.json`). Configuración fijada el 27 antes de la prueba. Prueba S04: exactitud 0.53 (igual a «siempre neutral»), F1 macro 0.24; predice neutral casi siempre. Costo 718 por cada 1000 contra 747 de «siempre atender» y 511 de la regla de brillo, que gana. Entrenamiento de 3.0 min, notebook completo de 22.4 min (entrada del 27, prueba única) |
 | Entradas fuera de dominio (10) | **10 de 10** en `data/ood/` y en `data/ood/ood.csv`: 8 de Wikimedia Commons, `ood_04` (foto de un Shih Tzu en la pantalla de un iPad, tomada por el autor el 24) y `ood_07` (Teo de espaldas, de un video de S01). Créditos en `data/ood/fuentes.md` |
-| Reporte PDF | Secciones escritas que no dependen de datos (caso/costo, decisiones, bienestar/límites). Pendientes con datos: etiquetado, evaluación, errores, fuera de dominio. Compila con tectonic. |
+| Reporte PDF | **Borrador completo el 27 de noviembre** (10 páginas, compila con tectonic): caso y costo, datos y declaraciones, decisiones con la tabla de configuraciones, evaluación (validación, un perro fuera, prueba, ¿por qué no funciona?), errores con Grad-CAM, fuera de dominio y límites. Falta la revisión del autor |
 | Correos a Haifa (Zamansky) y al profesor | Correo a Zamansky enviado el 22 de noviembre de 2026, sin respuesta registrada. Correo al profesor enviado: respondió que se puede usar la información para un caso de uso adicional, si da tiempo. |
 | Git | `edgarcoroneln/moka-project` (privado), primer commit `4f66668` |
 
 ## Pendientes, en orden
 
-1. Reporte con los resultados de la prueba (ya usada, no se repite). Declarar: cómo se hizo el recorte (cajas puestas por Claude, entrada del 23), que en S02, S03 y S04 el orden no siempre fue el de la tarjeta y la clase salió de la espera medida, el corte de las ventanas a 5 s y 15 s, los ensayos descartados por esperas de 2 s, que Inés no tiene frustración en validación y lo de S04 (entrada del 27).
+1. Revisar el borrador del reporte (`reports/reporte/main.pdf`), probar que `app/app.py` carga el modelo final y hacer el commit de entrega antes del lunes 30, 23:59.
 2. **Después de entrenar** (sin tocar el clasificador ni la prueba): página propia e interactiva en lugar de la interfaz de Gradio, con la cámara dentro de la página, recorte automático y la información de las sesiones; ver la entrada del 26.
+
+## 2026-11-27, noche (diagnóstico al repo y borrador del reporte)
+
+- **Scripts del diagnóstico en `scripts/diagnostico/`** (antes vivían en una carpeta temporal): `base.py` (carga solo entrenamiento y validación, nunca la prueba), `configuraciones.py`, `cara_centrada_binaria.py`, `normalizacion_sesion.py` y `resnet18_comparacion.py`. Las tablas originales, las que citan esta bitácora y el reporte, están en `reports/diagnostico/`. Variables: `MOKA_EPOCAS` (30) y `MOKA_DIAG_SALIDA`.
+- **Prueba rápida** con `MOKA_EPOCAS=1` en una carpeta temporal: los cuatro corren desde el repo, y las configuraciones cuya mejor época fue la primera dan exactamente las cifras originales (por ejemplo, aumentos fuertes de color 0.358 y 0.268).
+- **Reporte reescrito** (`reports/reporte/main.tex`, 10 páginas): datos de las cuatro fechas, partición con su sello, declaraciones de S01 a S04, tabla de las configuraciones probadas contra validación, ResNet-18 como comparación (antes decía MobileNet), temperatura contra isotónica con cifras, evaluación con la prueba única y los baselines, un perro fuera, ¿por qué no funciona?, los 20 errores (17 de Teo, casi todos cuadros seguidos de cuatro ventanas, con confianza de 0.50 a 0.51), Grad-CAM (mancha ancha sobre la cabeza, no ojos ni boca) y la tabla de fuera de dominio.
 
 ## 2026-11-27, noche (prueba única)
 
@@ -54,7 +60,7 @@ Exactitud 0.533, la misma que «siempre neutral» (780 de 1467). El modelo repit
 | Siempre frustración | 747 | 0.25 |
 | **Regla de brillo más cercano** | **511** | 0.54 |
 
-- El modelo le gana por poco a «siempre atender» y a «nunca atender», pero **la regla de brillo le gana a todo**: el brillo medio del recorte separa mejor las clases en S04 que la red. Es coherente con el diagnóstico (la red aprende señales de sesión y no de la cara); se reporta tal cual.
+- El modelo le gana por poco a «siempre atender» y a «nunca atender», pero **la regla de brillo le gana a todo** en prueba. En validación fue la peor (839 contra 679 de «siempre atender»), así que no es señal de la emoción: el brillo depende de la luz, la cámara y el perro de cada sesión, y en S04 coincidió con las clases. Es coherente con el diagnóstico (lo que separa dentro de una sesión no se sostiene en otra); se reporta tal cual.
 - ECE 0.087 (0.057 en P(frustración)), contra 0.033 en validación. La temperatura casi no cambia nada (1.02) y, sin calibrar, el costo sale un poco menor.
 
 **Fuera de dominio**: rechaza 2 de 10 (los dos perros juntos y el dibujo, confianza 0.37 y 0.39 contra el umbral 0.39). El gato sale como anticipación con 0.48 y las otras siete como neutral, con confianzas de 0.43 a 0.50: el umbral de rechazo queda pegado a la confianza típica y no separa.

@@ -1,0 +1,12 @@
+config,pliegue,exactitud,f1_macro
+ResNet-18 congelada,val S03,0.406,0.367
+ResNet-18 congelada,val S02,0.377,0.345
+ResNet-18 congelada,CONTROL con fuga S02+S03,0.824,0.82
+"ResNet-18, rasgos centrados por sesión",val S03,0.372,0.347
+"ResNet-18, rasgos centrados por sesión",val S02,0.463,0.45
+"ResNet-18, rasgos centrados por sesión",CONTROL con fuga S02+S03,0.798,0.794
+"ResNet-18 congelada, un perro fuera",Ines,0.422,0.396
+"ResNet-18 congelada, un perro fuera",Miguel,0.404,0.406
+"ResNet-18 congelada, un perro fuera",Moka,0.323,0.285
+"ResNet-18 congelada, un perro fuera",Patricio,0.322,0.316
+"ResNet-18 congelada, un perro fuera",Teo,0.374,0.354

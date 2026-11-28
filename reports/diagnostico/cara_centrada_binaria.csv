@@ -1,0 +1,5 @@
+perdida,exactitud,f1_macro,epoca,config,pliegue,prop_F
+1.072,0.472,0.269,1,cara centrada 65 % + aumentos fuertes,val S03,
+1.158,0.306,0.236,1,cara centrada 65 % + aumentos fuertes,val S02,
+0.754,0.512,0.484,12,"binaria F contra resto, cara centrada",val S03,0.321
+0.719,0.517,0.513,6,"binaria F contra resto, cara centrada",val S02,0.425
