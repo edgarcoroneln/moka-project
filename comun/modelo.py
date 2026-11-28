@@ -34,7 +34,7 @@ def bloque(c_in: int, c_out: int) -> nn.Sequential:
 class MokaCNN(nn.Module):
     """CNN propia: 4 bloques (32, 64, 128, 256 filtros), promedio global y una capa lineal."""
 
-    def __init__(self, n_clases: int = len(CLASES), p_drop: float = 0.3):
+    def __init__(self, n_clases: int = len(CLASES), p_drop: float = 0.5):
         super().__init__()
         self.rasgos = nn.Sequential(bloque(3, 32), bloque(32, 64), bloque(64, 128), bloque(128, 256))
         self.cabeza = nn.Sequential(
@@ -49,13 +49,17 @@ class MokaCNN(nn.Module):
 
 
 def transform_entrenamiento() -> T.Compose:
-    """Aumentos de datos: la cara del perro es casi simétrica, así que el volteo horizontal es válido."""
+    """Aumentos de datos: la cara del perro es casi simétrica, así que el volteo horizontal es válido.
+
+    Aumentos fuertes de color y encuadre (elegidos el 27 de noviembre contra validación por fecha) para
+    que la red dependa menos de la luz y el encuadre de cada sesión.
+    """
     return T.Compose([
         T.ToImage(),
-        T.RandomResizedCrop(TAM, scale=(0.8, 1.0), antialias=True),
+        T.RandomResizedCrop(TAM, scale=(0.6, 1.0), antialias=True),
         T.RandomHorizontalFlip(),
-        T.RandomRotation(10),
-        T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2),
+        T.RandomRotation(15),
+        T.ColorJitter(brightness=0.5, contrast=0.5, saturation=0.4, hue=0.05),
         T.ToDtype(torch.float32, scale=True),
         T.Normalize(MEDIA, DESV),
     ])
