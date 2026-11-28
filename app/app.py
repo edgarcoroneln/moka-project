@@ -54,14 +54,25 @@ def predecir(valor):
     except Exception as e:  # una entrada atípica nunca debe tumbar la aplicación
         return {}, f"**Entrada rechazada**: no pude leer la imagen ({type(e).__name__})."
 
-    if r["respuesta"] == "rechazar" and not r["probs"]:
-        texto = f"**Entrada rechazada**: {r['motivo']}."
-    elif r["respuesta"] == "rechazar":
-        texto = f"**No reconozco con confianza la cara de un perro**: {r['motivo']}."
+    umbral = config["umbral_frustracion"]
+    if r["respuesta"] == "rechazar":
+        # Sin clase ni decisión: mostrar probabilidades aquí haría pensar que sí hubo una predicción.
+        titulo = "Entrada rechazada" if not r["probs"] else "No reconozco con confianza la cara de un perro"
+        texto = f"**{titulo}**: {r['motivo']}. No doy clase ni decisión; prueba con otra foto de la cara."
+        return {}, texto + f"\n\nTiempo de respuesta: {r['ms']:.0f} ms"
+
+    # La clase más probable y la decisión son cosas distintas: la decisión compara solo P(frustración)
+    # con un umbral bajo, porque no atender a un perro frustrado cuesta más que una falsa alarma.
+    if r["alerta"]:
+        decision = (f"**Decisión: atender.** P(frustración) = {r['p_frustracion']:.2f}, igual o mayor que el "
+                    f"umbral de {umbral:.2f}.")
+        if r["respuesta"] != "Frustración":
+            decision += (" El umbral es bajo a propósito: no atender a un perro frustrado cuesta más que una "
+                         "falsa alarma, así que avisa aunque frustración no sea la clase más probable.")
     else:
-        texto = (f"**Clase: {r['respuesta']}**, probabilidad {r['confianza']:.2f}\n\n"
-                 f"P(frustración) = {r['p_frustracion']:.2f}, umbral = {config['umbral_frustracion']:.2f}: "
-                 f"**{'atender, parece frustrado' if r['alerta'] else 'sin alerta'}**")
+        decision = (f"**Decisión: sin alerta.** P(frustración) = {r['p_frustracion']:.2f}, por debajo del "
+                    f"umbral de {umbral:.2f}.")
+    texto = f"**Clase más probable: {r['respuesta']}** ({r['confianza']:.2f})\n\n{decision}"
     return r["probs"], texto + f"\n\nTiempo de respuesta: {r['ms']:.0f} ms"
 
 
