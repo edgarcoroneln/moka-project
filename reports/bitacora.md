@@ -23,15 +23,12 @@ Entrega: **lunes 30 de noviembre de 2026, 23:59 (CDMX)**.
 
 ## 2026-11-30, hoy (entrega, 23:59 CDMX)
 
-- **Hecho esta sesión:** código completo y probado de punta a punta con datos sintéticos (22 de noviembre); prueba única usada una sola vez el 27 de noviembre, 22:20 (`prueba_usada.json`, S04: exactitud 0.53, F1 macro 0.24; costo 718/1000); modelo entregado en `models/` (`moka_cnn.pt` + `config.json`, 4.7 MB, fuera de git); reporte en Word de 8 páginas (`Moka_reporte.docx`, portada Anáhuac, gráficas de la app); segundo etiquetador (kappa 0.05, declarado como límite); 10 entradas fuera de dominio; partición congelada el 27 de noviembre con sello SHA-256 `75735b6c...`; revisión de rúbrica punto por punto hecha.
+- **Hecho esta sesión:** código completo y probado de punta a punta con datos sintéticos (22 de noviembre); prueba única usada una sola vez el 27 de noviembre, 22:20 (`prueba_usada.json`, S04: exactitud 0.53, F1 macro 0.24; costo 718/1000); modelo entregado en `models/` (`moka_cnn.pt` + `config.json`, 4.7 MB, fuera de git); reporte final de 8 páginas (`IA - Práctica 1 - Edgar Coronel v1.docx` y `.pdf`, portada Anáhuac, gráficas de la app); segundo etiquetador (kappa 0.05, declarado como límite); 10 entradas fuera de dominio; partición congelada el 27 de noviembre con sello SHA-256 `75735b6c...`; revisión de rúbrica punto por punto hecha. Se eliminaron los reportes ejecutivos de cumplimiento intermedios (ya no son necesarios).
 - **Falta para entregar hoy:**
-  1. **Video final** (toma 11:19, 4:27, 4:27): agregar inicio y cierre en iMovie, exportar (.mov o .mp4); cambiar el enlace del README solo si exporta .mp4. → el autor lo edita en un par de horas.
-  2. **Exportar el Word a PDF** (`Moka_reporte.pdf`): usar `Moka_reporte_vista.pdf` como base.
-  3. **Confirmar el profesor en la portada** (ya puesto: Dr. José Gustavo Fuentes Cabrera; falta confirmación explícita).
-  4. **Commit y PR 5 hacia main** → esta sesión.
-  5. **`scripts/publicar_entrega.sh <video> <PDF>`** → release `entrega-practica-1` con video, PDF y modelo (solo una vez exista el video).
-- **Opcional / post-entrega:** probar app con una foto HEIC real del iPhone y grabar video de la app; recorte automático con localizador propio (descartado para esta entrega).
-- **Cumplimiento de rúbrica (estimado, revisión punto por punto ya hecha):** 7.5 / 10 sin video; 10 / 10 con video y PDF. Riesgos declarados: validación usada para elegir la configuración, calibración que no mejora el costo, app en la computadora del autor (mitigado con video desde el celular).
+  1. **Video final** (toma 11:19, 4:27): agregar inicio y cierre en iMovie y exportar (.mov o .mp4). → el autor lo edita en un par de horas. Solo queda esto pendiente.
+  2. **Confirmar el profesor en la portada** (ya puesto: Dr. José Gustavo Fuentes Cabrera; falta confirmación explícita).
+  3. **Commit y PR 5 hacia main** → esta sesión.
+  4. **`scripts/publicar_entrega.sh <video> "reports/reporte/IA - Práctica 1 - Edgar Coronel v1.pdf"`** → release `entrega-practica-1` con video, PDF y modelo (solo una vez exista el video).
 
 ## Pendientes, en orden
 
