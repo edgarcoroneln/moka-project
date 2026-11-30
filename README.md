@@ -10,7 +10,7 @@ Todo está en el release [`entrega-practica-1`](https://github.com/edgarcoroneln
 
 | Qué | Enlace |
 |---|---|
-| Video (3 a 5 minutos) | [moka_video.mov](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/moka_video.mov) |
+| Video (3 a 5 minutos) | [moka_video.mp4](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/moka_video.mp4) |
 | Reporte (PDF, 8 páginas) | [Moka_reporte.pdf](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/Moka_reporte.pdf) |
 | Modelo entregado | [moka_cnn.pt](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/moka_cnn.pt) y [config.json](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/config.json) |
 
