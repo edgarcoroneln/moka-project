@@ -1,0 +1,225 @@
+{
+  "modelo": {
+    "temperatura": 1.025,
+    "umbral_frustracion": 0.23,
+    "umbral_rechazo": 0.392,
+    "costo_fn": 3.0,
+    "costo_fp": 1.0,
+    "minutos_entrenamiento": 3.0,
+    "tiempos": {
+      "modelo final": 3.029648816585541,
+      "alternativas": 6.783948993682861,
+      "un perro fuera": 12.219716449578604,
+      "cuaderno completo": 22.37774346669515,
+      "dispositivo": "mps"
+    }
+  },
+  "validacion": {
+    "n": 1121,
+    "exactitud": 0.481,
+    "costo_umbral": 661.9,
+    "costo_umbral_05": 963.0,
+    "ece": 0.045,
+    "ece_p_frustracion": 0.033,
+    "baselines": {
+      "siempre Frustración": 678.9,
+      "brillo más cercano": 839.4,
+      "siempre atender": 678.9,
+      "nunca atender": 963.4
+    },
+    "alternativas": [
+      {
+        "variante": "modelo final (pesos por clase y aumentos)",
+        "exactitud": 0.481,
+        "ece": 0.045,
+        "costo_por_1000": 661.909,
+        "minutos": 3.03
+      },
+      {
+        "variante": "sin pesos por clase",
+        "exactitud": 0.318,
+        "ece": 0.047,
+        "costo_por_1000": 669.045,
+        "minutos": 2.995
+      },
+      {
+        "variante": "sin aumentos de datos",
+        "exactitud": 0.51,
+        "ece": 0.039,
+        "costo_por_1000": 578.055,
+        "minutos": 3.789
+      }
+    ]
+  },
+  "prueba": {
+    "fecha": "2026-11-27T22:20:08",
+    "n": 1467,
+    "exactitud": 0.533,
+    "costo": 718.5,
+    "costo_sin_calibrar": 700.7,
+    "ece": 0.087,
+    "ece_p_frustracion": 0.057,
+    "baselines": {
+      "siempre Frustración": 747.1,
+      "brillo más cercano": 510.6,
+      "siempre atender": 747.1,
+      "nunca atender": 758.7
+    },
+    "por_clase": [
+      {
+        "clase": "anticipacion",
+        "n": 316,
+        "predichos": 20,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "clase": "frustracion",
+        "n": 371,
+        "predichos": 2,
+        "precision": 1.0,
+        "recall": 0.01
+      },
+      {
+        "clase": "neutral",
+        "n": 780,
+        "predichos": 1445,
+        "precision": 0.54,
+        "recall": 1.0
+      }
+    ]
+  },
+  "datos": {
+    "total": 4198,
+    "sesiones": [
+      {
+        "sesion": "S01",
+        "fecha": "2026-11-23",
+        "conjunto": "entrenamiento",
+        "perros": [
+          "Ines",
+          "Miguel",
+          "Moka",
+          "Patricio",
+          "Teo"
+        ],
+        "total": 554,
+        "anticipacion": 117,
+        "frustracion": 437,
+        "neutral": 0
+      },
+      {
+        "sesion": "S02",
+        "fecha": "2026-11-24",
+        "conjunto": "entrenamiento",
+        "perros": [
+          "Ines",
+          "Miguel",
+          "Moka",
+          "Patricio",
+          "Teo"
+        ],
+        "total": 1056,
+        "anticipacion": 279,
+        "frustracion": 449,
+        "neutral": 328
+      },
+      {
+        "sesion": "S03",
+        "fecha": "2026-11-26",
+        "conjunto": "validacion",
+        "perros": [
+          "Ines",
+          "Miguel",
+          "Moka",
+          "Patricio",
+          "Teo"
+        ],
+        "total": 1121,
+        "anticipacion": 231,
+        "frustracion": 360,
+        "neutral": 530
+      },
+      {
+        "sesion": "S04",
+        "fecha": "2026-11-27",
+        "conjunto": "prueba",
+        "perros": [
+          "Ines",
+          "Miguel",
+          "Moka",
+          "Patricio",
+          "Teo"
+        ],
+        "total": 1467,
+        "anticipacion": 316,
+        "frustracion": 371,
+        "neutral": 780
+      }
+    ],
+    "perros": [
+      {
+        "perro": "Ines",
+        "total": 492,
+        "anticipacion": 111,
+        "frustracion": 150,
+        "neutral": 231
+      },
+      {
+        "perro": "Miguel",
+        "total": 1136,
+        "anticipacion": 267,
+        "frustracion": 457,
+        "neutral": 412
+      },
+      {
+        "perro": "Moka",
+        "total": 916,
+        "anticipacion": 212,
+        "frustracion": 362,
+        "neutral": 342
+      },
+      {
+        "perro": "Patricio",
+        "total": 681,
+        "anticipacion": 130,
+        "frustracion": 318,
+        "neutral": 233
+      },
+      {
+        "perro": "Teo",
+        "total": 973,
+        "anticipacion": 223,
+        "frustracion": 330,
+        "neutral": 420
+      }
+    ],
+    "un_perro_fuera": [
+      {
+        "perro fuera": "Ines",
+        "n": 277,
+        "exactitud": 0.343
+      },
+      {
+        "perro fuera": "Miguel",
+        "n": 793,
+        "exactitud": 0.328
+      },
+      {
+        "perro fuera": "Moka",
+        "n": 569,
+        "exactitud": 0.26
+      },
+      {
+        "perro fuera": "Patricio",
+        "n": 456,
+        "exactitud": 0.246
+      },
+      {
+        "perro fuera": "Teo",
+        "n": 636,
+        "exactitud": 0.382
+      }
+    ]
+  }
+}

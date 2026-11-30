@@ -27,6 +27,17 @@ uv run python scripts/hoja_sesion.py --sesion S02 --perro Moka Ines Miguel Teo P
 uv run python scripts/sincronizar.py data/hojas/<fecha>.csv                           # copia los tiempos de una cámara a la otra (desfase por audio)
 uv run python scripts/registro_a_eventos.py data/hojas/<fecha>.csv                    # registro lleno -> eventos.csv o eventos_piloto.csv
 uv run python scripts/build_notebook.py         # regenera notebooks/01_moka_emociones.ipynb
+uv run python scripts/resumen_app.py            # números para la pestaña de resultados -> figures/resumen_app.json
+uv run python scripts/datos_graficas.py         # gráficas interactivas y PCA en 3D -> figures/graficas_app.json (no toca la prueba)
+uv run python scripts/errores_agrupados.py      # 20 errores de prueba, uno por ensayo, agrupados -> figures/errores_prueba_20.png (solo lee predicciones)
+uv run python scripts/calibracion_alternativas.py  # calibradores alternativos, solo validación -> figures/calibracion_alternativas.csv (no toca la prueba ni el modelo)
+uv run python scripts/figuras_animadas.py      # GIF del barrido de umbral y la PCA en 3D (ya no van en el Word; quedan para la app o la presentación) -> figures/*.gif (no toca la prueba)
+uv run --with playwright python scripts/capturas_app.py  # capturas de «Resultados del modelo» para el Word -> figures/app_*.png (requiere la app en :7860; solo mira la página)
+NODE_PATH=<carpeta>/node_modules node reports/reporte/reporte_word.js .   # reporte en Word (requiere npm install docx@9.5.1 fuera del repo)
+uv run python reports/reporte/poner_portada.py <template.docx> reports/reporte/Moka_reporte.docx   # portada de la Anáhuac
+scripts/publicar_entrega.sh <video.mov> <reporte.pdf>   # release entrega-practica-1 en GitHub con video, PDF y modelo
+uv run python scripts/certificado_local.py      # certificado para la cámara del celular (https) -> .certs/; en la Mac basta http://localhost:7860
+MOKA_HTTPS=1 GRADIO_SERVER_PORT=7861 GRADIO_SERVER_NAME=0.0.0.0 uv run python app/app.py   # opcional: copia por https (el celular ya usa su cámara nativa por http)
 uv run jupyter lab
 uv run python app/app.py                        # aplicación Gradio
 ```

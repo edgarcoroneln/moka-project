@@ -8,6 +8,7 @@ __pycache__/
 # Secretos y credenciales
 .env
 .env.*
+.certs/
 !.env.example
 
 # Videos y cuadros crudos: pueden mostrar la casa, personas o voces

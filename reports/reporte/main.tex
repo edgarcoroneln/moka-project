@@ -5,6 +5,7 @@
 \sesion{1}{Moka: emociones en la cara de mis perros}
 \subtitulo{Práctica 1, red convolucional propia}
 \graphicspath{{../../figures/}}
+\newcommand{\pend}[1]{\textcolor{red}{\textbf{[#1]}}}
 \begin{document}
 \portada
 \setcounter{chapter}{0}
@@ -12,7 +13,7 @@
 \chapter{Moka}
 
 \begin{nota}[Resultado en una línea]
-La red propia no generaliza de una fecha a otra. En la prueba (S04, una sola corrida) acierta 0.53, lo mismo que decir siempre \emph{neutral}, con F1 macro de 0.24. Los controles indican que el límite está en los datos y no en la arquitectura: con cuadros de la misma sesión a los dos lados la red llega a 0.86, pero entre fechas ni una ResNet-18 preentrenada pasa de 0.37, y una persona que no conoce el contexto coincide con la etiqueta con kappa de apenas 0.05.
+La red propia no generaliza de una fecha a otra. En la prueba (S04, una sola corrida) acierta 0.53, lo mismo que decir siempre \emph{neutral}, con F1 macro de 0.24. Los controles indican que el límite está en los datos y no en la arquitectura: con cuadros de la misma sesión a los dos lados la red llega a 0.85, pero entre fechas una ResNet-18 preentrenada se queda en 0.37 en validación, y una persona que no conoce el contexto coincide con la etiqueta con kappa de apenas 0.05.
 \end{nota}
 
 \section{El caso y el costo de cada error}
@@ -63,13 +64,17 @@ De 7590 cuadros dentro de ventanas se descartaron 3392 (perfil, cabeza agachada,
 
 Los cuadros de un mismo video son casi idénticos, así que la partición es por fecha, nunca por cuadro: entrenamiento S01 y S02 (1610 recortes: 396 A, 886 F, 328 N), validación S03 (1121: 231 A, 360 F, 530 N) y prueba S04 (1467: 316 A, 371 F, 780 N). La partición se congeló el 27 de noviembre a las 18:32, antes de entrenar, con un sello SHA-256 de la lista de prueba (\texttt{75735b6c\ldots{}ef788}). El análisis de un perro fuera usa solo entrenamiento y validación.
 
-\subsection*{Recorte de la cara}
+\subsection*{Quién etiquetó y cuánto tiempo tomó}
 
-El recorte no usa ningún detector preentrenado. Se pusieron cajas a mano al inicio de cada ventana y donde el seguimiento se perdía, y entre ellas el recorte sigue la cara por correlación de plantillas (\texttt{scripts/recortar\_seguimiento.py}, sin aprendizaje), con una regla de cara perdida y revisión visual en hojas de contacto. \textbf{Se declara que las cajas de referencia las puso un modelo de lenguaje con visión (Claude), no una persona}; el modelo entregado no depende de él.
+La clase no la decide nadie mirando la cara: sale del reloj del protocolo. Aun así el etiquetado tuvo tres etapas, y se declara quién hizo cada una:
 
-\subsection*{Segundo etiquetador}
+\begin{itemize}
+\item \textbf{Sesiones (el autor, con un ayudante):} conducir los ensayos, grabar con dos cámaras y anotar el orden. Cada sesión duró 50 minutos como máximo, unas 3 horas en las cuatro.
+\item \textbf{Tiempos de cada ensayo ($t_0$ y $t_\text{mano}$), que definen las ventanas:} los leyó Claude, un modelo de lenguaje con visión, sobre hojas de contacto y señales de movimiento del video, y los revisó el autor; en S04 se verificaron cuadro a cuadro 14 ensayos (diferencias de 0.25~s o menos). Su tiempo va junto con el del recorte.
+\item \textbf{Recorte y descartes:} las cajas de referencia de la cara y los descartes de cuadros (perfil, cabeza agachada, movimiento) también los hizo Claude, con revisión del autor; entre cajas, el recorte sigue la cara por correlación de plantillas, sin aprendizaje ni detector preentrenado. Subir los videos y las imágenes tomaba de 10 a 20 minutos por sesión; con el procesamiento de Claude y la revisión del autor, cada sesión llevó unas 3 a 4 horas (de 12 a 16 en total).
+\end{itemize}
 
-Una segunda persona, sin conocer el contexto, clasificó 150 recortes al azar. El acuerdo con la etiqueta de contexto fue de 0.33 y el kappa de Cohen de 0.05: prácticamente nada por encima del azar. A simple vista, la cara de un Shih Tzu en anticipación y en frustración se ve igual, lo que anticipa el resultado de la red.
+Ninguna etiqueta la puso una red entrenada, y el modelo entregado no depende de Claude. Para medir qué tan visible es la clase, una segunda persona, sin conocer el contexto, clasificó 150 recortes al azar: acuerdo de 0.33 y kappa de Cohen de 0.05, prácticamente azar. Es el límite principal del montaje: la etiqueta es del contexto, no de una persona que mira la cara.
 
 \subsection*{Lo que se declara de las grabaciones}
 
@@ -136,9 +141,9 @@ Un detector de caras preentrenado habría metido una red preentrenada en el mode
 
 \subsection*{Validación (S03)}
 
-El modelo final se entrenó en 3.0 minutos en la GPU de Apple (regla: menos de 20). Su mejor época fue la primera (pérdida de validación 1.059) y después la pérdida de validación sube aunque la de entrenamiento siga bajando. En S03 acierta 0.48 con F1 macro de 0.24: casi todo lo manda a neutral (recall de neutral 1.00 y de frustración 0.00).
+El modelo final se entrenó en 3.0 minutos en la GPU de Apple (regla: menos de 20); en CPU tardaría de 5 a 7 minutos (46~s por época, medidos). El notebook completo tarda 22.4 minutos porque además entrena las alternativas y el análisis de un perro fuera. Su mejor época fue la primera (pérdida de validación 1.059) y después la pérdida de validación sube aunque la de entrenamiento siga bajando. En S03 acierta 0.48 con F1 macro de 0.24: casi todo lo manda a neutral (recall de neutral 1.00 y de frustración 0.00).
 
-La calibración es buena: temperatura de 1.02 y error de calibración de 0.045 en las tres clases y 0.033 en $P(\text{frustración})$. Pero una probabilidad bien calibrada que casi no cambia entre imágenes sirve para poco: con el umbral de 0.5 nunca avisa y cuesta 963 por cada 1000 casos. El barrido de umbral da 0.23, con un costo de 662 contra 679 de \emph{siempre atender}; como se eligió en la misma validación, esa cifra es optimista.
+La calibración es buena: temperatura de 1.02 y error de calibración de 0.045 en las tres clases y 0.033 en $P(\text{frustración})$. \textbf{Aun así, la probabilidad sirve para ordenar, no para decidir}: casi no cambia entre imágenes (las tres se juntan cerca de 0.26, 0.29 y 0.45), así que con el umbral de 0.5 nunca avisa y cuesta 963 por cada 1000 casos. El barrido de umbral da 0.23, con un costo de 662 contra 679 de \emph{siempre atender}; como se eligió en la misma validación, esa cifra es optimista.
 
 \begin{figure}[H]
 \centering
@@ -200,22 +205,43 @@ La exactitud de 0.533 es exactamente la de decir siempre neutral (780 de 1467). 
 
 \begin{itemize}
 \item \textbf{La red sí puede aprender cuando hay fuga.} Con los cuadros de S02 y S03 repartidos al azar, F1 de 0.85 (0.82 con ResNet-18). Entre fechas, 0.20 a 0.37. Lo que aprende es la sesión (luz, encuadre, postura del momento), no la expresión.
-\item \textbf{Ni una red preentrenada encuentra la señal.} ResNet-18, que vio millones de fotos, se queda en 0.35 a 0.37 entre fechas.
+\item \textbf{La red reconoce al perro y al día, no la emoción.} En una PCA de 3 componentes de sus 256 rasgos (entrenamiento y validación), los 15 vecinos más cercanos adivinan el perro el 71~\% de las veces (azar 29~\%) y la sesión el 56~\% (mayoritaria 41~\%), pero la emoción solo el 29~\% (mayoritaria 46~\%).
+\item \textbf{Ni una red preentrenada encuentra la señal.} ResNet-18 congelada, que vio millones de fotos, se queda en 0.35 a 0.37 entre fechas.
 \item \textbf{Las personas tampoco la ven.} Kappa de 0.05 entre el contexto y un segundo etiquetador.
 \item \textbf{La raza no ayuda.} La cara chata y el pelo largo tapan ojos y orejas, que son las señales que reportan Bremhorst y colaboradores; con 10~s de frustración leve, el cambio en la cara puede ser mínimo.
 \end{itemize}
 
+\section{La aplicación}
+
+Corre con Gradio en la propia computadora (\texttt{app/app.py}). Quien la usa toma la foto con la cámara del celular o de la computadora, o la sube; toca la cara del perro para centrar el recuadro y pulsa «Analizar». Recibe la clase más probable, $P(\text{frustración})$ con el umbral de 0.23 marcado, la decisión (atender o sin alerta) y el tiempo: de 15 a 30~ms por caso (la primera, al arrancar, unos 150~ms). Usa la misma función de predicción que el notebook (\texttt{comun/prediccion.py}) y rechaza sin dar clase las imágenes de menos de 48~px, las muy oscuras (brillo medio menor a 25) y las de confianza menor a 0.39. Con 10 entradas atípicas (1 x 1~px, negra, blanca, ruido, gris, transparente, panorámica, 6000 x 4000~px y un archivo que no es imagen) no se cae, y la más lenta tardó 0.28~s; la blanca, la gris y la de ruido reciben «neutral», el mismo límite de la sección de fuera de dominio. Video, PDF y modelo: \url{https://github.com/edgarcoroneln/moka-project/releases/tag/entrega-practica-1}.
+
 \section{Análisis de errores}
 
-Los 20 errores de prueba con mayor confianza son todos anticipación o frustración mandadas a neutral, con confianzas de apenas 0.50 a 0.51. No son errores seguros: el modelo casi no distingue nada y la clase más común gana por poco. Diecisiete de los 20 son de Teo y casi todos son cuadros seguidos de la misma ventana (frustración 3 y anticipación 3 en el iPad, anticipación 1 y 4 en el iPhone), así que en realidad son cuatro situaciones repetidas; los otros tres son de Miguel (2) y Moka (1). En esos cuadros Teo mira de frente, quieto, con la misma cara que en sus neutrales; no hay nada visible que distinga la clase.
+Los 20 errores de prueba con mayor confianza resultaron ser cuadros seguidos, cada 0.5~s, de solo seis ensayos (17 de Teo), todos con confianza de 0.50 a 0.51: repetían el mismo caso. Para que sean informativos se tomó el error más confiado de cada ensayo y se eligieron 20 que cubren los cinco perros, las dos cámaras y los tres tipos de confusión (\texttt{scripts/errores\_agrupados.py}, que solo lee las predicciones ya guardadas). Viendo cada recorte se agruparon así:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Los 20 errores de prueba, uno por ensayo, por tipo de falla.}
+\begin{tabularx}{\textwidth}{p{3.6cm}cX}
+\toprule
+Tipo de falla & Casos & Hipótesis de la causa y siguiente medición \\
+\midrule
+Pelo negro: ojos y boca no se distinguen (Inés, Patricio) & 7 & A 112~px la cara es una mancha oscura casi uniforme; Grad-CAM marca la misma mancha ancha. Medir la exactitud por perro con recortes de 224~px. \\
+Imagen movida o cabeza girada & 4 & El perro se mueve cuando baja el plato y el recorte sale borroso o de lado; los aumentos no simulan desenfoque. Medir el error según la nitidez del recorte. \\
+Recorte descentrado (Miguel) & 2 & El seguimiento se corrió y la silla y el fondo ocupan medio recorte. Rehacer a mano estos recortes y comparar. \\
+Cara quieta, igual que en neutral: etiqueta ambigua (Teo) & 4 & Teo espera quieto y de frente: la etiqueta sale del reloj, no de un cambio visible. Que una persona etiquete estos ensayos a ciegas. \\
+Señal visible pero sutil (Moka) & 2 & Se ven la mirada al plato y la boca entreabierta, pero son pocos píxeles y Moka es el único perro claro. Grad-CAM de estos casos. \\
+Frustración tomada por anticipación (Moka) & 1 & En los primeros segundos las dos condiciones son iguales para el perro; el corte en $t_0+5$ es una convención. Exactitud por segundo dentro de la ventana. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{grad_cam_validacion.png}
-\caption{Grad-CAM sobre el último bloque, en validación.}
+\includegraphics[width=0.82\textwidth]{errores_prueba_20.png}
+\caption{Los 20 errores, ordenados por grupo (A a F); la confianza va de 0.40 a 0.51.}
 \end{figure}
-
-Grad-CAM muestra que la red mira una mancha ancha sobre toda la cabeza, sobre todo en los perros oscuros, y no puntos concretos como ojos, hocico o boca; en el único perro de pelo claro de la figura, la atención se va al fondo. Es coherente con una red que se apoya en la masa oscura de la cara y en la luz de la sesión, no en la expresión.
 
 \section{Fuera de dominio}
 
@@ -245,7 +271,7 @@ Dibujo de un perro & rechazar & \textbf{rechaza} & 0.39 \\
 
 Como la confianza del modelo casi no varía (0.37 a 0.50 en estas entradas y alrededor de 0.5 en las caras reales), un umbral sobre ella no separa lo que es de lo que no es. Una aplicación real necesitaría un filtro aparte que verifique que hay una cara de perro de frente antes de clasificar.
 
-\section{Bienestar animal, límites y cuándo no usar la aplicación}
+\section{Bienestar animal, límites y qué invalidaría la aplicación en producción}
 
 El protocolo prioriza el bienestar animal: la frustración es leve (10~s) y cada ensayo termina con el premio. La correa no se suelta durante la sesión; su largo se ajusta una vez por perro para que el plato baje dentro de su alcance y el banco quede de 30 a 40~cm fuera de él.
 
