@@ -4,6 +4,24 @@ Práctica 1 de ITI5513 Inteligencia Artificial (Universidad Anáhuac). Una red c
 
 Se basa en el protocolo de las Universidades de Lincoln y Haifa (Bremhorst y colaboradores, 2019; Boneh-Shitrit y colaboradores, 2022, *Scientific Reports*), que trabajó con Labradores (hocico normal). Mis cinco perros son Shih Tzu, una raza de cara chata que mueve menos la cara, y la pregunta es si aun así se distinguen la anticipación y la frustración.
 
+## Entrega
+
+Todo está en el release [`entrega-practica-1`](https://github.com/edgarcoroneln/moka-project/releases/tag/entrega-practica-1):
+
+| Qué | Enlace |
+|---|---|
+| Video (3 a 5 minutos) | [moka_video.mp4](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/moka_video.mp4) |
+| Reporte (PDF, 8 páginas) | [Moka_reporte.pdf](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/Moka_reporte.pdf) |
+| Modelo entregado | [moka_cnn.pt](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/moka_cnn.pt) y [config.json](https://github.com/edgarcoroneln/moka-project/releases/download/entrega-practica-1/config.json) |
+
+Para correr la app en otra computadora sin entrenar, baja el modelo a `models/`:
+
+```bash
+uv sync
+gh release download entrega-practica-1 --pattern "moka_cnn.pt" --pattern "config.json" --dir models
+uv run python app/app.py
+```
+
 ## Estructura
 
 ```
@@ -16,7 +34,7 @@ data/processed/               recortes, partición y sellos de la prueba (gitign
 data/ood/                     las 10 entradas fuera de dominio
 docs/protocolo.md             protocolo de grabación, etiquetado y bienestar animal
 notebooks/01_moka_emociones.ipynb   generado por scripts/build_notebook.py
-reports/reporte/main.tex      PDF de 6 a 8 páginas, estilo Anáhuac
+reports/reporte/              reporte en Word (reporte_word.js + portada) y su fuente main.tex
 scripts/                      extracción, recorte, partición, muestra sintética y generador del notebook
 ```
 

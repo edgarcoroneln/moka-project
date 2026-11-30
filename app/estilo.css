@@ -1,0 +1,333 @@
+/* Estilo de la app, tomado del diseño hecho en Stitch: primario café, secundario verde azulado,
+   Alata en títulos, Instrument Sans en texto y Red Hat Mono en números.
+   Los colores viven en variables; .dark (tema oscuro de Gradio) los redefine. */
+:root {
+  --moka-fondo: #FFF8F6;
+  --moka-superficie: #FFFFFF;            /* surface-container-lowest */
+  --moka-hundido: #FDF1EC;               /* surface-container-low */
+  --moka-hundido-2: #F8EBE7;             /* surface-container */
+  --moka-pista: #ECE0DC;                 /* surface-container-highest */
+  --moka-borde: #D7C2BA;                 /* outline-variant */
+  --moka-contorno: #84746C;              /* outline */
+  --moka-texto: #201A18;                 /* on-surface */
+  --moka-tenue: #52443D;                 /* on-surface-variant */
+  --moka-primario: #54280F;
+  --moka-sobre-primario: #FFFFFF;
+  --moka-secundario: #146964;
+  --moka-secundario-suave: #A2EDE7;
+  --moka-sobre-secundario-suave: #00504C;
+  --moka-error: #BA1A1A;
+  --moka-error-suave: #FFDAD6;
+  --moka-sobre-error-suave: #93000A;
+  --moka-aviso: #8C4E00;
+  --moka-aviso-suave: #FFDCBA;
+  --moka-sobre-aviso-suave: #4A2700;
+  --moka-inverso: #362F2C;
+  --moka-sobre-inverso: #FBEEEA;
+  --moka-anticipacion: #146964;
+  --moka-anticipacion-suave: #CFF3EF;
+  --moka-frustracion: #BA1A1A;
+  --moka-frustracion-suave: #FFDAD6;
+  --moka-neutral: #84746C;
+  --moka-neutral-suave: #ECE0DC;
+  --moka-titulos: "Alata", "Instrument Sans", system-ui, sans-serif;
+  --moka-mono-fuente: "Red Hat Mono", ui-monospace, monospace;
+}
+.dark {
+  --moka-fondo: #171210;
+  --moka-superficie: #241E1C;
+  --moka-hundido: #201A18;
+  --moka-hundido-2: #2F2926;
+  --moka-pista: #3A3330;
+  --moka-borde: #52443D;
+  --moka-contorno: #9F8D85;
+  --moka-texto: #ECE0DC;
+  --moka-tenue: #D7C2BA;
+  --moka-primario: #FDB793;
+  --moka-sobre-primario: #4F250B;
+  --moka-secundario: #89D4CD;
+  --moka-secundario-suave: #005F5B;
+  --moka-sobre-secundario-suave: #CFF3EF;
+  --moka-error: #FFB4AB;
+  --moka-error-suave: #93000A;
+  --moka-sobre-error-suave: #FFDAD6;
+  --moka-aviso: #FFB870;
+  --moka-aviso-suave: #6A3B00;
+  --moka-sobre-aviso-suave: #FFDCBA;
+  --moka-inverso: #ECE0DC;
+  --moka-sobre-inverso: #362F2C;
+  --moka-anticipacion: #89D4CD;
+  --moka-anticipacion-suave: #003734;
+  --moka-frustracion: #FFB4AB;
+  --moka-frustracion-suave: #690005;
+  --moka-neutral: #B8A79F;
+  --moka-neutral-suave: #3A3330;
+}
+
+/* width 100%: centrado en un flex, el contenedor tomaba el ancho de su contenido y las tablas estiraban la página en el celular. */
+.gradio-container { width: 100% !important; min-width: 0 !important; max-width: 1180px !important; margin: 0 auto !important; }
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 1.25em;
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap;
+  direction: ltr; vertical-align: middle; flex-shrink: 0; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga";
+}
+.moka-mono { font-family: var(--moka-mono-fuente); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---------- Barra superior ---------- */
+.moka-barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 10px 4px 14px; border-bottom: 1px solid var(--moka-borde);
+}
+.moka-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.moka-marca > div { display: grid; min-width: 0; }
+.moka-emblema { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--moka-borde); }
+.moka-nombre { font-family: var(--moka-titulos); font-size: 20px; line-height: 1.3; color: var(--moka-texto); }
+.moka-submarca { font-size: 12px; letter-spacing: .02em; font-weight: 500; color: var(--moka-tenue); }
+.moka-version {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--moka-hundido-2); border: 1px solid var(--moka-borde); color: var(--moka-texto);
+  font-family: var(--moka-mono-fuente); font-size: 12px; font-weight: 500;
+}
+.moka-version-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--moka-secundario); }
+
+/* ---------- Pestañas como navegación ---------- */
+.moka-tabs .tab-container button, .moka-subtabs .tab-container button {
+  font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--moka-tenue);
+}
+.moka-tabs .tab-container button.selected { color: var(--moka-primario); }
+.moka-tabs .tab-container button.selected::after { background: var(--moka-primario) !important; height: 2px !important; }
+.moka-subtabs .tab-container button.selected { color: var(--moka-primario); }
+.moka-subtabs .tab-container button.selected::after { background: var(--moka-primario) !important; }
+
+/* ---------- Introducción ---------- */
+.moka-intro-fila { align-items: flex-end !important; padding-top: 12px; }
+.moka-intro { display: grid; gap: 8px; max-width: 46rem; }
+.moka-intro h1 {
+  font-family: var(--moka-titulos); font-weight: 400; font-size: clamp(32px, 4.6vw, 44px); line-height: 1.18;
+  letter-spacing: -.5px; margin: 0; color: var(--moka-texto); text-wrap: balance;
+}
+.moka-intro p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--moka-tenue); text-wrap: pretty; }
+
+/* ---------- Chips y puntos de clase ---------- */
+.moka-chip {
+  display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.6;
+}
+.moka-chip.moka-anticipacion { background: var(--moka-anticipacion-suave); color: var(--moka-anticipacion); }
+.moka-chip.moka-frustracion { background: var(--moka-frustracion-suave); color: var(--moka-frustracion); }
+.moka-chip.moka-neutral { background: var(--moka-neutral-suave); color: var(--moka-tenue); }
+.moka-punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; flex-shrink: 0; }
+.moka-punto.moka-anticipacion, .moka-bar-relleno.moka-anticipacion { background: var(--moka-anticipacion); }
+.moka-punto.moka-frustracion, .moka-bar-relleno.moka-frustracion { background: var(--moka-frustracion); }
+.moka-punto.moka-neutral, .moka-bar-relleno.moka-neutral { background: var(--moka-neutral); }
+.moka-alerta { color: var(--moka-error); }
+.moka-ok { color: var(--moka-secundario); }
+.moka-neutro { color: var(--moka-tenue); }
+
+/* ---------- Tarjeta de la foto ---------- */
+.moka-card {
+  background: var(--moka-superficie) !important; border: 1px solid var(--moka-borde) !important;
+  border-radius: 20px !important; padding: 24px !important; gap: 16px !important;
+}
+.moka-card-cabeza { display: grid; gap: 4px; }
+.moka-card-cabeza-fila { align-items: flex-start !important; flex-wrap: wrap !important; gap: 12px !important; }
+.moka-card-cabeza-fila > .html-container, .moka-card-cabeza-fila > div:first-child { flex: 1 1 260px !important; min-width: 0 !important; }
+.moka-card-cabeza-fila button { border-radius: 12px !important; }
+.moka-botones-foto { gap: 8px !important; flex-grow: 0 !important; }
+.moka-card-cabeza h2 { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--moka-texto); }
+.moka-card-cabeza p { margin: 0; font-size: 14px; color: var(--moka-tenue); }
+.moka-foto { border-radius: 16px !important; overflow: hidden; }
+.moka-camara { border: 1px dashed var(--moka-borde); border-radius: 16px; padding: 12px !important; gap: 10px !important; }
+.moka-camara-pie { align-items: center !important; flex-wrap: wrap !important; gap: 10px !important; }
+.moka-camara-pie > div:first-child { flex: 1 1 240px !important; min-width: 0 !important; }
+.moka-camara-ayuda { margin: 0; font-size: 13px; color: var(--moka-tenue); }
+/* El aviso de conexión segura vive en CAMARA_JS (app.py): Gradio antepone .gradio-container a estas reglas y rompe body.moka-sin-camara. */
+/* Gradio deja fijo «Click to Access Webcam» en inglés: se oculta y se pone el texto en español. */
+.moka-camara [title="grant webcam access"] .wrap { font-size: 0 !important; }
+.moka-camara [title="grant webcam access"] .wrap::after { content: "Toca aquí para abrir la cámara"; font-size: 15px; display: block; margin-top: 6px; }
+.moka-card-cabeza-fila button.secondary { border: 1px solid var(--moka-primario) !important; background: transparent !important; color: var(--moka-primario) !important; }
+.moka-foto img { cursor: crosshair; }
+.moka-ajustes { align-items: center !important; gap: 12px !important; flex-wrap: wrap !important; }
+.moka-recorte img { border-radius: 8px; }
+.moka-card-pie {
+  border-top: 1px solid var(--moka-borde); padding-top: 12px !important; align-items: center !important;
+  flex-wrap: wrap !important; gap: 12px !important;
+}
+.moka-card-pie-texto { margin: 0; font-size: 14px; line-height: 1.5; color: var(--moka-tenue); }
+
+/* ---------- Ejemplos ---------- */
+.moka-ejemplos-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; }
+.moka-analizador { margin-top: 12px; scroll-margin-top: 12px; }
+.moka-ejemplos-cabeza h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--moka-texto); }
+.moka-ejemplos-cabeza span { font-size: 12px; font-weight: 500; color: var(--moka-tenue); }
+.moka-ejemplos { gap: 12px !important; flex-wrap: wrap !important; }
+.moka-ejemplo {
+  background: var(--moka-superficie) !important; border: 1px solid var(--moka-borde) !important; border-radius: 16px !important;
+  padding: 8px !important; gap: 8px !important; justify-content: space-between;
+}
+.moka-ejemplo-cuerpo { display: grid; gap: 6px; }
+.moka-ejemplo-cuerpo img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; display: block; }
+.moka-ejemplo-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; padding: 0 4px; font-size: 15px; }
+.moka-ejemplo-fila .moka-mono { font-size: 12px; }
+.moka-ejemplo-cuerpo p { margin: 0; padding: 0 4px; font-size: 13px; color: var(--moka-tenue); }
+.moka-ejemplo button {
+  background: var(--moka-hundido) !important; border: none !important; color: var(--moka-primario) !important;
+  font-size: 12px !important; border-radius: 8px !important;
+}
+.moka-ejemplo button:hover { background: var(--moka-hundido-2) !important; }
+
+/* ---------- Tarjeta de resultado ---------- */
+.moka-resultado {
+  background: var(--moka-superficie); border: 1px solid var(--moka-borde); border-radius: 20px;
+  padding: 24px; display: grid; gap: 22px; color: var(--moka-texto); align-content: start;
+}
+.moka-estado-rechazo { background: var(--moka-hundido); }
+.moka-res-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.moka-res-titulo { display: grid; gap: 4px; min-width: 0; }
+.moka-res-titulo h2 { margin: 0; font-family: var(--moka-titulos); font-weight: 400; font-size: 24px; line-height: 1.33; text-wrap: balance; }
+.moka-etiqueta { font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--moka-tenue); }
+.moka-insignia {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.moka-insignia-atender { background: var(--moka-error-suave); color: var(--moka-sobre-error-suave); }
+.moka-insignia-calma { background: var(--moka-secundario-suave); color: var(--moka-sobre-secundario-suave); }
+.moka-insignia-rechazo { background: var(--moka-pista); color: var(--moka-tenue); }
+.moka-res-texto { margin: 0; font-size: 14px; line-height: 1.55; color: var(--moka-tenue); }
+
+.moka-medidor { background: var(--moka-hundido); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+.moka-medidor-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.moka-medidor-nombre { font-size: 14px; font-weight: 600; }
+.moka-medidor-valor { font-family: var(--moka-titulos); font-size: 32px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.moka-medidor-pista { position: relative; height: 12px; border-radius: 999px; background: var(--moka-pista); }
+.moka-medidor-relleno { display: block; height: 100%; border-radius: 999px; transition: width .25s cubic-bezier(.2, 0, 0, 1); }
+.moka-medidor-relleno.moka-alerta { background: var(--moka-error); }
+.moka-medidor-relleno.moka-ok { background: var(--moka-secundario); }
+.moka-medidor-pie { font-size: 13px; color: var(--moka-tenue); align-items: center; }
+.moka-medidor-pie .moka-mono { color: var(--moka-secundario); font-size: 13px; }
+.moka-umbral { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--moka-texto); border-radius: 2px; }
+.moka-umbral-mini { display: inline-block; width: 2px; height: 12px; background: var(--moka-texto); vertical-align: middle; margin-right: 4px; }
+
+.moka-seccion { display: grid; gap: 8px; }
+.moka-seccion h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.moka-clases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.moka-clase-fila {
+  display: grid; grid-template-columns: auto minmax(84px, 10.5em) 1fr 2.6em; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 12px; background: var(--moka-hundido); font-size: 14px;
+}
+.moka-clase-top .moka-clase-nombre { font-weight: 700; }
+.moka-clase-fila .moka-mono { text-align: right; }
+.moka-bar-pista { position: relative; height: 8px; border-radius: 999px; background: var(--moka-pista); }
+.moka-bar-relleno { display: block; height: 100%; border-radius: 999px; transition: width .25s cubic-bezier(.2, 0, 0, 1); }
+
+.moka-recuadro { display: flex; align-items: flex-start; gap: 8px; padding: 16px; border-radius: 16px; }
+.moka-recuadro .material-symbols-outlined { font-size: 22px; margin-top: 1px; }
+.moka-recuadro > div { display: grid; gap: 4px; min-width: 0; }
+.moka-recuadro-titulo { font-size: 14px; font-weight: 600; }
+.moka-recuadro p { margin: 0; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.moka-recuadro-calma { background: var(--moka-secundario-suave); color: var(--moka-sobre-secundario-suave); }
+.moka-recuadro-atender { background: var(--moka-aviso-suave); color: var(--moka-sobre-aviso-suave); }
+.moka-recuadro-neutro { background: var(--moka-hundido-2); color: var(--moka-texto); }
+.moka-ms { margin: 0; font-size: 12px; color: var(--moka-tenue); }
+
+.moka-vacia { display: grid; gap: 8px; place-items: center; text-align: center; padding: 48px 10px; color: var(--moka-tenue); }
+.moka-vacia .material-symbols-outlined { font-size: 44px; color: var(--moka-contorno); }
+.moka-vacia h2 { margin: 0; font-family: var(--moka-titulos); font-weight: 400; font-size: 22px; color: var(--moka-texto); }
+.moka-vacia p { margin: 0; max-width: 30ch; line-height: 1.55; }
+
+/* ---------- Franja de contexto y pie ---------- */
+.moka-franja {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+  padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--moka-borde);
+}
+.moka-franja-celda { background: var(--moka-hundido); border-radius: 16px; padding: 16px; display: grid; gap: 4px; align-content: start; }
+.moka-franja-etiqueta { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--moka-secundario); }
+.moka-franja-celda h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--moka-texto); }
+.moka-franja-celda p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--moka-tenue); }
+.moka-pie {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 16px; border-radius: 16px; background: var(--moka-hundido); border: 1px solid var(--moka-borde);
+  font-size: 14px; color: var(--moka-tenue);
+}
+.moka-pie .moka-mono { font-size: 12px; }
+
+/* ---------- Resultados ---------- */
+.moka-texto { max-width: 78ch; line-height: 1.7; }
+.moka-texto h3 { font-family: var(--moka-titulos); font-weight: 400; font-size: 22px; }
+.moka-h3 { font-size: 16px; font-weight: 600; margin: 6px 0 10px; color: var(--moka-texto); }
+.moka-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.moka-stat {
+  background: var(--moka-superficie); border: 1px solid var(--moka-borde); border-radius: 16px; padding: 16px;
+  display: grid; gap: 2px;
+}
+.moka-stat-valor { font-family: var(--moka-titulos); font-size: 32px; line-height: 1.25; color: var(--moka-primario); font-variant-numeric: tabular-nums; }
+.moka-stat-etiqueta { font-size: 14px; font-weight: 600; color: var(--moka-texto); }
+.moka-stat-nota { font-family: var(--moka-mono-fuente); font-size: 12px; color: var(--moka-tenue); }
+
+.moka-hbars { display: grid; gap: 9px; }
+.moka-hbar { display: grid; grid-template-columns: minmax(110px, 17em) 1fr 3.5em; gap: 10px; align-items: center; font-size: 14px; }
+.moka-hbar-etiqueta { min-width: 0; overflow-wrap: anywhere; }
+.moka-hbar-pista { height: 12px; border-radius: 999px; background: var(--moka-pista); }
+.moka-hbar-relleno { display: block; height: 100%; border-radius: 999px; }
+.moka-hbar-relleno.moka-acento { background: var(--moka-primario); }
+.moka-hbar-relleno.moka-gris { background: var(--moka-contorno); opacity: .55; }
+.moka-hbar-valor { text-align: right; font-family: var(--moka-mono-fuente); font-variant-numeric: tabular-nums; }
+.moka-nota { font-size: 13px; color: var(--moka-tenue); margin: 8px 0 0; max-width: 78ch; line-height: 1.5; }
+.moka-aviso { padding: 14px 16px; border-radius: 12px; background: var(--moka-aviso-suave); color: var(--moka-sobre-aviso-suave); }
+
+.moka-tabla-envoltura { overflow-x: auto; }
+.moka-tabla-errores td { white-space: normal !important; vertical-align: top; font-family: inherit !important; }
+.moka-tabla-errores td:nth-child(2) { font-family: var(--moka-mono-fuente) !important; text-align: center; }
+.moka-tenue { color: var(--moka-tenue); font-size: 12px; }
+
+.moka-tabla { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.moka-tabla th { text-align: left; font-size: 12px; letter-spacing: .02em; color: var(--moka-tenue); font-weight: 600; }
+.moka-tabla th, .moka-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--moka-borde); white-space: nowrap; }
+.moka-tabla td { font-family: var(--moka-mono-fuente); }
+.moka-tabla td:first-child, .moka-tabla td .moka-chip, .moka-tabla td .moka-conj { font-family: inherit; }
+.moka-conj { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--moka-hundido-2); font-family: "Instrument Sans", system-ui, sans-serif; }
+.moka-conj-prueba { background: var(--moka-error-suave); color: var(--moka-sobre-error-suave); font-weight: 600; }
+.moka-conj-validacion { background: var(--moka-secundario-suave); color: var(--moka-sobre-secundario-suave); }
+
+.moka-perros { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; }
+.moka-perro { margin: 0; display: grid; gap: 6px; }
+.moka-perro img { width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--moka-borde); }
+.moka-perro figcaption { display: grid; font-size: 14px; }
+.moka-perro figcaption span { font-family: var(--moka-mono-fuente); font-size: 12px; color: var(--moka-tenue); }
+
+
+/* Las figuras de matplotlib tienen fondo blanco: se enmarcan para que no brillen de más en oscuro. */
+.moka-figura img { background: #fff; border-radius: 10px; }
+
+/* ---------- Animaciones ---------- */
+/* Las barras crecen desde la izquierda y las tarjetas de números suben al aparecer. */
+@keyframes moka-crecer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes moka-subir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.moka-hbar-relleno, .moka-bar-relleno, .moka-medidor-relleno {
+  transform-origin: left center; animation: moka-crecer .9s cubic-bezier(.2, 0, 0, 1) both;
+}
+.moka-hbar:nth-child(2) .moka-hbar-relleno, .moka-clase-fila:nth-child(2) .moka-bar-relleno { animation-delay: .08s; }
+.moka-hbar:nth-child(3) .moka-hbar-relleno, .moka-clase-fila:nth-child(3) .moka-bar-relleno { animation-delay: .16s; }
+.moka-hbar:nth-child(4) .moka-hbar-relleno { animation-delay: .24s; }
+.moka-hbar:nth-child(5) .moka-hbar-relleno { animation-delay: .32s; }
+.moka-stat { animation: moka-subir .5s cubic-bezier(.2, 0, 0, 1) both; }
+.moka-stat:nth-child(2) { animation-delay: .06s; } .moka-stat:nth-child(3) { animation-delay: .12s; }
+.moka-stat:nth-child(4) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) {
+  .moka-hbar-relleno, .moka-bar-relleno, .moka-medidor-relleno, .moka-stat { animation: none; }
+}
+/* Las gráficas de Plotly van sobre blanco en ambos temas, como las figuras del notebook. */
+.moka-plot { background: #fff !important; border-radius: 16px !important; overflow: hidden; }
+.form:has(> .moka-radio) { background: transparent; border: 0; box-shadow: none; }
+.moka-radio { border: 1px solid var(--moka-borde, #D7C2BA); border-radius: 12px; }
+
+@media (max-width: 640px) {
+  .moka-plot .modebar-container { display: none; }  /* en el celular estorba al título; se gira con el dedo */
+  .moka-plot .gtitle { font-size: 12px !important; }
+  .moka-card, .moka-resultado { padding: 16px !important; }
+  .moka-card-pie { flex-direction: column !important; align-items: stretch !important; }
+  .moka-card-pie button, .moka-card-cabeza-fila button { width: 100%; }
+  .moka-botones-foto { flex: 1 1 100% !important; }
+  .moka-clase-fila { grid-template-columns: auto 6.5em 1fr 2.4em; font-size: 13px; }
+  .moka-hbar { grid-template-columns: 8.5em 1fr 3em; font-size: 13px; }
+  .moka-ejemplo { min-width: calc(50% - 6px) !important; }
+}
